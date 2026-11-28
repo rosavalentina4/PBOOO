@@ -14,8 +14,8 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_DialogDetailAngsuran(object):
     def setupUi(self, DialogDetailAngsuran):
         DialogDetailAngsuran.setObjectName("DialogDetailAngsuran")
-        DialogDetailAngsuran.resize(490, 500)
-        DialogDetailAngsuran.setMinimumSize(QtCore.QSize(440, 460))
+        DialogDetailAngsuran.resize(530, 560)
+        DialogDetailAngsuran.setMinimumSize(QtCore.QSize(490, 520))
         DialogDetailAngsuran.setStyleSheet("QDialog {\n"
 "    background-color: #F2F6F5;\n"
 "    font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n"
@@ -107,7 +107,8 @@ class Ui_DialogDetailAngsuran(object):
         self.grpDetailAngTagihan.setObjectName("grpDetailAngTagihan")
         self.formDetailAng = QtWidgets.QFormLayout(self.grpDetailAngTagihan)
         self.formDetailAng.setContentsMargins(14, 16, 14, 14)
-        self.formDetailAng.setVerticalSpacing(8)
+        self.formDetailAng.setHorizontalSpacing(16)
+        self.formDetailAng.setVerticalSpacing(10)
         self.formDetailAng.setObjectName("formDetailAng")
         self.lblDetAngIdPinjaman = QtWidgets.QLabel(self.grpDetailAngTagihan)
         self.lblDetAngIdPinjaman.setObjectName("lblDetAngIdPinjaman")
@@ -185,6 +186,10 @@ class Ui_DialogDetailAngsuran(object):
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutDetAngButtons.addItem(spacerItem)
         self.btnTutupDetailAng = QtWidgets.QPushButton(DialogDetailAngsuran)
+        icon = QtGui.QIcon()
+        icon.addFile("images/icon_tutup.png")
+        self.btnTutupDetailAng.setIcon(icon)
+        self.btnTutupDetailAng.setIconSize(QtCore.QSize(16, 16))
         self.btnTutupDetailAng.setObjectName("btnTutupDetailAng")
         self.layoutDetAngButtons.addWidget(self.btnTutupDetailAng)
         self.layoutDetailAngBody.addLayout(self.layoutDetAngButtons)

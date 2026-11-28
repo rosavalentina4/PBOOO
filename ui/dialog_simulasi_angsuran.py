@@ -14,8 +14,8 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_DialogSimulasiAngsuran(object):
     def setupUi(self, DialogSimulasiAngsuran):
         DialogSimulasiAngsuran.setObjectName("DialogSimulasiAngsuran")
-        DialogSimulasiAngsuran.resize(740, 580)
-        DialogSimulasiAngsuran.setMinimumSize(QtCore.QSize(660, 520))
+        DialogSimulasiAngsuran.resize(1000, 620)
+        DialogSimulasiAngsuran.setMinimumSize(QtCore.QSize(900, 560))
         DialogSimulasiAngsuran.setStyleSheet("QDialog {\n"
 "    background-color: #F2F6F5;\n"
 "    font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n"
@@ -108,10 +108,14 @@ class Ui_DialogSimulasiAngsuran(object):
 "    selection-color: #14332E;\n"
 "}\n"
 "\n"
+"QTableWidget::item {\n"
+"    padding: 6px 12px;\n"
+"}\n"
+"\n"
 "QHeaderView::section {\n"
 "    background-color: #E7F0ED;\n"
 "    color: #1B3B36;\n"
-"    padding: 7px 8px;\n"
+"    padding: 8px 14px;\n"
 "    border: none;\n"
 "    border-right: 1px solid #D3E0DC;\n"
 "    border-bottom: 1px solid #C8D7D3;\n"
@@ -182,8 +186,8 @@ class Ui_DialogSimulasiAngsuran(object):
         self.grpParameterSimulasi.setObjectName("grpParameterSimulasi")
         self.gridSimulasiInput = QtWidgets.QGridLayout(self.grpParameterSimulasi)
         self.gridSimulasiInput.setContentsMargins(14, 16, 14, 14)
-        self.gridSimulasiInput.setHorizontalSpacing(12)
-        self.gridSimulasiInput.setVerticalSpacing(10)
+        self.gridSimulasiInput.setHorizontalSpacing(16)
+        self.gridSimulasiInput.setVerticalSpacing(12)
         self.gridSimulasiInput.setObjectName("gridSimulasiInput")
         self.lblSimJenis = QtWidgets.QLabel(self.grpParameterSimulasi)
         self.lblSimJenis.setObjectName("lblSimJenis")
@@ -229,15 +233,23 @@ class Ui_DialogSimulasiAngsuran(object):
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutSimAksiInput.addItem(spacerItem)
         self.btnResetSimulasi = QtWidgets.QPushButton(self.grpParameterSimulasi)
+        icon = QtGui.QIcon()
+        icon.addFile("images/icon_reset.png")
+        self.btnResetSimulasi.setIcon(icon)
+        self.btnResetSimulasi.setIconSize(QtCore.QSize(16, 16))
         self.btnResetSimulasi.setObjectName("btnResetSimulasi")
         self.layoutSimAksiInput.addWidget(self.btnResetSimulasi)
         self.btnHitungSimulasi = QtWidgets.QPushButton(self.grpParameterSimulasi)
+        icon1 = QtGui.QIcon()
+        icon1.addFile("images/icon_hitung_denda.png")
+        self.btnHitungSimulasi.setIcon(icon1)
+        self.btnHitungSimulasi.setIconSize(QtCore.QSize(16, 16))
         self.btnHitungSimulasi.setObjectName("btnHitungSimulasi")
         self.layoutSimAksiInput.addWidget(self.btnHitungSimulasi)
         self.gridSimulasiInput.addLayout(self.layoutSimAksiInput, 2, 0, 1, 4)
         self.layoutSimulasiBody.addWidget(self.grpParameterSimulasi)
         self.layoutSimCards = QtWidgets.QHBoxLayout()
-        self.layoutSimCards.setSpacing(10)
+        self.layoutSimCards.setSpacing(14)
         self.layoutSimCards.setObjectName("layoutSimCards")
         self.cardSimAngsuranBln = QtWidgets.QFrame(DialogSimulasiAngsuran)
         self.cardSimAngsuranBln.setMinimumSize(QtCore.QSize(0, 70))
@@ -296,6 +308,8 @@ class Ui_DialogSimulasiAngsuran(object):
         self.tblSimulasiAngsuran.setAlternatingRowColors(True)
         self.tblSimulasiAngsuran.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
         self.tblSimulasiAngsuran.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
+        self.tblSimulasiAngsuran.setTextElideMode(QtCore.Qt.ElideNone)
+        self.tblSimulasiAngsuran.setHorizontalScrollMode(QtWidgets.QAbstractItemView.ScrollPerPixel)
         self.tblSimulasiAngsuran.setObjectName("tblSimulasiAngsuran")
         self.tblSimulasiAngsuran.setColumnCount(5)
         self.tblSimulasiAngsuran.setRowCount(0)
@@ -309,8 +323,10 @@ class Ui_DialogSimulasiAngsuran(object):
         self.tblSimulasiAngsuran.setHorizontalHeaderItem(3, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblSimulasiAngsuran.setHorizontalHeaderItem(4, item)
-        self.tblSimulasiAngsuran.horizontalHeader().setDefaultSectionSize(125)
+        self.tblSimulasiAngsuran.horizontalHeader().setDefaultSectionSize(188)
+        self.tblSimulasiAngsuran.horizontalHeader().setMinimumSectionSize(140)
         self.tblSimulasiAngsuran.horizontalHeader().setStretchLastSection(True)
+        self.tblSimulasiAngsuran.verticalHeader().setDefaultSectionSize(34)
         self.layoutSimulasiBody.addWidget(self.tblSimulasiAngsuran)
         self.layoutSimButtons = QtWidgets.QHBoxLayout()
         self.layoutSimButtons.setSpacing(8)
@@ -318,9 +334,17 @@ class Ui_DialogSimulasiAngsuran(object):
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutSimButtons.addItem(spacerItem1)
         self.btnTutupSimulasi = QtWidgets.QPushButton(DialogSimulasiAngsuran)
+        icon2 = QtGui.QIcon()
+        icon2.addFile("images/icon_tutup.png")
+        self.btnTutupSimulasi.setIcon(icon2)
+        self.btnTutupSimulasi.setIconSize(QtCore.QSize(16, 16))
         self.btnTutupSimulasi.setObjectName("btnTutupSimulasi")
         self.layoutSimButtons.addWidget(self.btnTutupSimulasi)
         self.btnAjukanDariSimulasi = QtWidgets.QPushButton(DialogSimulasiAngsuran)
+        icon3 = QtGui.QIcon()
+        icon3.addFile("images/icon_ajukan.png")
+        self.btnAjukanDariSimulasi.setIcon(icon3)
+        self.btnAjukanDariSimulasi.setIconSize(QtCore.QSize(16, 16))
         self.btnAjukanDariSimulasi.setObjectName("btnAjukanDariSimulasi")
         self.layoutSimButtons.addWidget(self.btnAjukanDariSimulasi)
         self.layoutSimulasiBody.addLayout(self.layoutSimButtons)

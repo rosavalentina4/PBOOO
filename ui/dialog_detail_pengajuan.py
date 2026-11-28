@@ -14,8 +14,8 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_DialogDetailPengajuan(object):
     def setupUi(self, DialogDetailPengajuan):
         DialogDetailPengajuan.setObjectName("DialogDetailPengajuan")
-        DialogDetailPengajuan.resize(520, 540)
-        DialogDetailPengajuan.setMinimumSize(QtCore.QSize(460, 500))
+        DialogDetailPengajuan.resize(560, 730)
+        DialogDetailPengajuan.setMinimumSize(QtCore.QSize(520, 690))
         DialogDetailPengajuan.setStyleSheet("QDialog {\n"
 "    background-color: #F2F6F5;\n"
 "    font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n"
@@ -107,7 +107,8 @@ class Ui_DialogDetailPengajuan(object):
         self.grpDetailRincian.setObjectName("grpDetailRincian")
         self.formDetailPengajuan = QtWidgets.QFormLayout(self.grpDetailRincian)
         self.formDetailPengajuan.setContentsMargins(14, 16, 14, 14)
-        self.formDetailPengajuan.setVerticalSpacing(8)
+        self.formDetailPengajuan.setHorizontalSpacing(16)
+        self.formDetailPengajuan.setVerticalSpacing(10)
         self.formDetailPengajuan.setObjectName("formDetailPengajuan")
         self.lblDetId = QtWidgets.QLabel(self.grpDetailRincian)
         self.lblDetId.setObjectName("lblDetId")
@@ -155,6 +156,7 @@ class Ui_DialogDetailPengajuan(object):
         self.lblDetKeperluan.setObjectName("lblDetKeperluan")
         self.formDetailPengajuan.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblDetKeperluan)
         self.txtDetKeperluan = QtWidgets.QPlainTextEdit(self.grpDetailRincian)
+        self.txtDetKeperluan.setMinimumSize(QtCore.QSize(0, 56))
         self.txtDetKeperluan.setMaximumSize(QtCore.QSize(16777215, 60))
         self.txtDetKeperluan.setReadOnly(True)
         self.txtDetKeperluan.setObjectName("txtDetKeperluan")
@@ -164,7 +166,8 @@ class Ui_DialogDetailPengajuan(object):
         self.grpDetailVerifikasi.setObjectName("grpDetailVerifikasi")
         self.formDetailVerifikasi = QtWidgets.QFormLayout(self.grpDetailVerifikasi)
         self.formDetailVerifikasi.setContentsMargins(14, 16, 14, 14)
-        self.formDetailVerifikasi.setVerticalSpacing(8)
+        self.formDetailVerifikasi.setHorizontalSpacing(16)
+        self.formDetailVerifikasi.setVerticalSpacing(10)
         self.formDetailVerifikasi.setObjectName("formDetailVerifikasi")
         self.lblDetStatus = QtWidgets.QLabel(self.grpDetailVerifikasi)
         self.lblDetStatus.setObjectName("lblDetStatus")
@@ -184,6 +187,7 @@ class Ui_DialogDetailPengajuan(object):
         self.lblDetCatatan.setObjectName("lblDetCatatan")
         self.formDetailVerifikasi.setWidget(2, QtWidgets.QFormLayout.LabelRole, self.lblDetCatatan)
         self.txtDetCatatan = QtWidgets.QPlainTextEdit(self.grpDetailVerifikasi)
+        self.txtDetCatatan.setMinimumSize(QtCore.QSize(0, 56))
         self.txtDetCatatan.setMaximumSize(QtCore.QSize(16777215, 60))
         self.txtDetCatatan.setReadOnly(True)
         self.txtDetCatatan.setObjectName("txtDetCatatan")
@@ -194,6 +198,10 @@ class Ui_DialogDetailPengajuan(object):
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutDetailPengajuanButtons.addItem(spacerItem)
         self.btnTutupDetailPengajuan = QtWidgets.QPushButton(DialogDetailPengajuan)
+        icon = QtGui.QIcon()
+        icon.addFile("images/icon_tutup.png")
+        self.btnTutupDetailPengajuan.setIcon(icon)
+        self.btnTutupDetailPengajuan.setIconSize(QtCore.QSize(16, 16))
         self.btnTutupDetailPengajuan.setObjectName("btnTutupDetailPengajuan")
         self.layoutDetailPengajuanButtons.addWidget(self.btnTutupDetailPengajuan)
         self.layoutDetailPengajuanBody.addLayout(self.layoutDetailPengajuanButtons)

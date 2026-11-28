@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>540</width>
-    <height>580</height>
+    <width>620</width>
+    <height>780</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>480</width>
-    <height>540</height>
+    <width>600</width>
+    <height>760</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -179,7 +179,7 @@ QPushButton[btnType="neutral"]:hover {
    <item>
     <layout class="QVBoxLayout" name="layoutTambahPengajuanBody">
      <property name="spacing">
-      <number>12</number>
+      <number>16</number>
      </property>
      <property name="leftMargin">
       <number>20</number>
@@ -199,6 +199,9 @@ QPushButton[btnType="neutral"]:hover {
         <string>Data Pengajuan Pinjaman</string>
        </property>
        <layout class="QFormLayout" name="formTambahPengajuan">
+        <property name="horizontalSpacing">
+         <number>16</number>
+        </property>
         <property name="verticalSpacing">
          <number>10</number>
         </property>
@@ -352,6 +355,12 @@ QPushButton[btnType="neutral"]:hover {
         </item>
         <item row="6" column="1">
          <widget class="QPlainTextEdit" name="txtTambahKeperluan">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>72</height>
+           </size>
+          </property>
           <property name="maximumSize">
            <size>
             <width>16777215</width>
@@ -389,8 +398,11 @@ QPushButton[btnType="neutral"]:hover {
         </property>
         <item>
          <layout class="QFormLayout" name="formSimulasiTambah">
+          <property name="horizontalSpacing">
+           <number>16</number>
+          </property>
           <property name="verticalSpacing">
-           <number>8</number>
+           <number>10</number>
           </property>
           <item row="0" column="0">
            <widget class="QLabel" name="lblEstAngsuranPerBulan">
@@ -448,6 +460,21 @@ QPushButton[btnType="neutral"]:hover {
             <property name="text">
              <string>Hitung Simulasi</string>
             </property>
+            <property name="icon">
+             <iconset>images/icon_hitung_denda.png</iconset>
+            </property>
+            <property name="iconSize">
+             <size>
+              <width>16</width>
+              <height>16</height>
+             </size>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>170</width>
+              <height>36</height>
+             </size>
+            </property>
             <property name="btnType" stdset="0">
              <string>secondary</string>
             </property>
@@ -461,7 +488,7 @@ QPushButton[btnType="neutral"]:hover {
      <item>
       <layout class="QHBoxLayout" name="layoutTambahButtons">
        <property name="spacing">
-        <number>8</number>
+        <number>12</number>
        </property>
        <item>
         <spacer name="spacerTambahButtons">
@@ -481,6 +508,21 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Batal</string>
          </property>
+         <property name="icon">
+          <iconset>images/icon_tutup.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+          </size>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>110</width>
+           <height>36</height>
+          </size>
+         </property>
          <property name="btnType" stdset="0">
           <string>neutral</string>
          </property>
@@ -490,6 +532,21 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnKirimPengajuan">
          <property name="text">
           <string>Kirim Pengajuan</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_ajukan.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+          </size>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>36</height>
+          </size>
          </property>
          <property name="btnType" stdset="0">
           <string>primary</string>

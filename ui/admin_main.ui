@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1200</width>
-    <height>720</height>
+    <width>1280</width>
+    <height>760</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -178,10 +178,14 @@ QTableWidget {
     selection-color: #14332E;
 }
 
+QTableWidget::item {
+    padding: 6px 12px;
+}
+
 QHeaderView::section {
     background-color: #E7F0ED;
     color: #1B3B36;
-    padding: 7px 8px;
+    padding: 8px 14px;
     border: none;
     border-right: 1px solid #D3E0DC;
     border-bottom: 1px solid #C8D7D3;
@@ -320,6 +324,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Dashboard</string>
          </property>
+         <property name="icon">
+          <iconset>images/icon_nav_dashboard.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -339,6 +352,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Kelola User</string>
          </property>
+         <property name="icon">
+          <iconset>images/icon_nav_user.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -354,6 +376,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnNavParameter">
          <property name="text">
           <string>Bunga &amp;&amp; Denda</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_nav_parameter.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -371,6 +402,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Laporan</string>
          </property>
+         <property name="icon">
+          <iconset>images/icon_nav_laporan.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -386,6 +426,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnNavTransaksi">
          <property name="text">
           <string>Transaksi Simpanan</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_nav_transaksi.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -422,6 +471,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnLogout">
          <property name="text">
           <string>Logout</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_logout.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
         </widget>
        </item>
@@ -513,7 +571,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutStatCards">
             <property name="spacing">
-             <number>12</number>
+             <number>14</number>
             </property>
             <item>
              <widget class="QFrame" name="frameCardAnggota">
@@ -753,6 +811,15 @@ QPushButton[btnType="neutral"]:hover {
                  <property name="text">
                   <string>Muat Ulang</string>
                  </property>
+                 <property name="icon">
+                  <iconset>images/icon_refresh.png</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>16</width>
+                   <height>16</height>
+                  </size>
+                 </property>
                  <property name="btnType" stdset="0">
                   <string>neutral</string>
                  </property>
@@ -774,11 +841,23 @@ QPushButton[btnType="neutral"]:hover {
                <property name="selectionBehavior">
                 <enum>QAbstractItemView::SelectRows</enum>
                </property>
+               <property name="textElideMode">
+                <enum>Qt::ElideNone</enum>
+               </property>
+               <property name="horizontalScrollMode">
+                <enum>QAbstractItemView::ScrollPerPixel</enum>
+               </property>
+               <attribute name="horizontalHeaderMinimumSectionSize">
+                <number>140</number>
+               </attribute>
                <attribute name="horizontalHeaderDefaultSectionSize">
-                <number>175</number>
+                <number>195</number>
                </attribute>
                <attribute name="horizontalHeaderStretchLastSection">
                 <bool>true</bool>
+               </attribute>
+               <attribute name="verticalHeaderDefaultSectionSize">
+                <number>34</number>
                </attribute>
                <column>
                 <property name="text">
@@ -833,7 +912,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutUserToolbar">
             <property name="spacing">
-             <number>8</number>
+             <number>10</number>
             </property>
             <item>
              <widget class="QLineEdit" name="txtCariUser">
@@ -872,6 +951,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Cari / Muat Ulang</string>
               </property>
+              <property name="icon">
+               <iconset>images/icon_cari.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>neutral</string>
               </property>
@@ -882,7 +970,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutUserBody">
             <property name="spacing">
-             <number>14</number>
+             <number>16</number>
             </property>
             <item>
              <widget class="QTableWidget" name="tblUser">
@@ -898,11 +986,23 @@ QPushButton[btnType="neutral"]:hover {
               <property name="selectionBehavior">
                <enum>QAbstractItemView::SelectRows</enum>
               </property>
+              <property name="textElideMode">
+               <enum>Qt::ElideNone</enum>
+              </property>
+              <property name="horizontalScrollMode">
+               <enum>QAbstractItemView::ScrollPerPixel</enum>
+              </property>
+              <attribute name="horizontalHeaderMinimumSectionSize">
+               <number>115</number>
+              </attribute>
               <attribute name="horizontalHeaderDefaultSectionSize">
-               <number>120</number>
+               <number>150</number>
               </attribute>
               <attribute name="horizontalHeaderStretchLastSection">
                <bool>true</bool>
+              </attribute>
+              <attribute name="verticalHeaderDefaultSectionSize">
+               <number>34</number>
               </attribute>
               <column>
                <property name="text">
@@ -966,6 +1066,9 @@ QPushButton[btnType="neutral"]:hover {
                </property>
                <item>
                 <layout class="QFormLayout" name="formUser">
+                 <property name="horizontalSpacing">
+                  <number>14</number>
+                 </property>
                  <property name="verticalSpacing">
                   <number>10</number>
                  </property>
@@ -1098,6 +1201,15 @@ QPushButton[btnType="neutral"]:hover {
                    <property name="text">
                     <string>Tambah</string>
                    </property>
+                   <property name="icon">
+                    <iconset>images/icon_tambah.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
+                   </property>
                    <property name="btnType" stdset="0">
                     <string>primary</string>
                    </property>
@@ -1107,6 +1219,15 @@ QPushButton[btnType="neutral"]:hover {
                   <widget class="QPushButton" name="btnEditUser">
                    <property name="text">
                     <string>Ubah</string>
+                   </property>
+                   <property name="icon">
+                    <iconset>images/icon_ubah.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
                    </property>
                    <property name="btnType" stdset="0">
                     <string>secondary</string>
@@ -1118,6 +1239,15 @@ QPushButton[btnType="neutral"]:hover {
                    <property name="text">
                     <string>Hapus</string>
                    </property>
+                   <property name="icon">
+                    <iconset>images/icon_hapus.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
+                   </property>
                    <property name="btnType" stdset="0">
                     <string>danger</string>
                    </property>
@@ -1127,6 +1257,15 @@ QPushButton[btnType="neutral"]:hover {
                   <widget class="QPushButton" name="btnResetUser">
                    <property name="text">
                     <string>Reset</string>
+                   </property>
+                   <property name="icon">
+                    <iconset>images/icon_reset.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
                    </property>
                    <property name="btnType" stdset="0">
                     <string>neutral</string>
@@ -1163,7 +1302,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutParamToolbar">
             <property name="spacing">
-             <number>8</number>
+             <number>10</number>
             </property>
             <item>
              <widget class="QLineEdit" name="txtCariParam">
@@ -1177,6 +1316,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Cari / Muat Ulang</string>
               </property>
+              <property name="icon">
+               <iconset>images/icon_cari.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>neutral</string>
               </property>
@@ -1187,7 +1335,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutParamBody">
             <property name="spacing">
-             <number>14</number>
+             <number>16</number>
             </property>
             <item>
              <widget class="QTableWidget" name="tblParameter">
@@ -1203,11 +1351,23 @@ QPushButton[btnType="neutral"]:hover {
               <property name="selectionBehavior">
                <enum>QAbstractItemView::SelectRows</enum>
               </property>
+              <property name="textElideMode">
+               <enum>Qt::ElideNone</enum>
+              </property>
+              <property name="horizontalScrollMode">
+               <enum>QAbstractItemView::ScrollPerPixel</enum>
+              </property>
+              <attribute name="horizontalHeaderMinimumSectionSize">
+               <number>105</number>
+              </attribute>
               <attribute name="horizontalHeaderDefaultSectionSize">
-               <number>96</number>
+               <number>145</number>
               </attribute>
               <attribute name="horizontalHeaderStretchLastSection">
                <bool>true</bool>
+              </attribute>
+              <attribute name="verticalHeaderDefaultSectionSize">
+               <number>34</number>
               </attribute>
               <column>
                <property name="text">
@@ -1276,6 +1436,9 @@ QPushButton[btnType="neutral"]:hover {
                </property>
                <item>
                 <layout class="QFormLayout" name="formParameter">
+                 <property name="horizontalSpacing">
+                  <number>14</number>
+                 </property>
                  <property name="verticalSpacing">
                   <number>10</number>
                  </property>
@@ -1445,6 +1608,15 @@ QPushButton[btnType="neutral"]:hover {
                    <property name="text">
                     <string>Tambah</string>
                    </property>
+                   <property name="icon">
+                    <iconset>images/icon_tambah.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
+                   </property>
                    <property name="btnType" stdset="0">
                     <string>primary</string>
                    </property>
@@ -1454,6 +1626,15 @@ QPushButton[btnType="neutral"]:hover {
                   <widget class="QPushButton" name="btnUbahParam">
                    <property name="text">
                     <string>Ubah</string>
+                   </property>
+                   <property name="icon">
+                    <iconset>images/icon_ubah.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
                    </property>
                    <property name="btnType" stdset="0">
                     <string>secondary</string>
@@ -1465,6 +1646,15 @@ QPushButton[btnType="neutral"]:hover {
                    <property name="text">
                     <string>Hapus</string>
                    </property>
+                   <property name="icon">
+                    <iconset>images/icon_hapus.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
+                   </property>
                    <property name="btnType" stdset="0">
                     <string>danger</string>
                    </property>
@@ -1474,6 +1664,15 @@ QPushButton[btnType="neutral"]:hover {
                   <widget class="QPushButton" name="btnResetParam">
                    <property name="text">
                     <string>Reset</string>
+                   </property>
+                   <property name="icon">
+                    <iconset>images/icon_reset.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
                    </property>
                    <property name="btnType" stdset="0">
                     <string>neutral</string>
@@ -1514,7 +1713,7 @@ QPushButton[btnType="neutral"]:hover {
             </property>
             <layout class="QHBoxLayout" name="layoutFilterLaporan">
              <property name="spacing">
-              <number>10</number>
+              <number>12</number>
              </property>
              <property name="leftMargin">
               <number>14</number>
@@ -1636,6 +1835,15 @@ QPushButton[btnType="neutral"]:hover {
                <property name="text">
                 <string>Tampilkan</string>
                </property>
+               <property name="icon">
+                <iconset>images/icon_tampilkan.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
+               </property>
                <property name="btnType" stdset="0">
                 <string>primary</string>
                </property>
@@ -1676,11 +1884,23 @@ QPushButton[btnType="neutral"]:hover {
                <property name="selectionBehavior">
                 <enum>QAbstractItemView::SelectRows</enum>
                </property>
+               <property name="textElideMode">
+                <enum>Qt::ElideNone</enum>
+               </property>
+               <property name="horizontalScrollMode">
+                <enum>QAbstractItemView::ScrollPerPixel</enum>
+               </property>
+               <attribute name="horizontalHeaderMinimumSectionSize">
+                <number>100</number>
+               </attribute>
                <attribute name="horizontalHeaderDefaultSectionSize">
-                <number>130</number>
+                <number>145</number>
                </attribute>
                <attribute name="horizontalHeaderStretchLastSection">
                 <bool>true</bool>
+               </attribute>
+               <attribute name="verticalHeaderDefaultSectionSize">
+                <number>34</number>
                </attribute>
                <column>
                 <property name="text">
@@ -1752,6 +1972,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Cetak Excel</string>
               </property>
+              <property name="icon">
+               <iconset>images/icon_excel.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>primary</string>
               </property>
@@ -1761,6 +1990,15 @@ QPushButton[btnType="neutral"]:hover {
              <widget class="QPushButton" name="btnCetakPdf">
               <property name="text">
                <string>Cetak PDF</string>
+              </property>
+              <property name="icon">
+               <iconset>images/icon_pdf.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
               </property>
               <property name="btnType" stdset="0">
                <string>secondary</string>
@@ -1796,7 +2034,7 @@ QPushButton[btnType="neutral"]:hover {
             </property>
             <layout class="QHBoxLayout" name="layoutFilterTransaksi">
              <property name="spacing">
-              <number>10</number>
+              <number>12</number>
              </property>
              <property name="leftMargin">
               <number>14</number>
@@ -1907,6 +2145,15 @@ QPushButton[btnType="neutral"]:hover {
                <property name="text">
                 <string>Tampilkan</string>
                </property>
+               <property name="icon">
+                <iconset>images/icon_tampilkan.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
+               </property>
                <property name="btnType" stdset="0">
                 <string>primary</string>
                </property>
@@ -1929,11 +2176,23 @@ QPushButton[btnType="neutral"]:hover {
             <property name="selectionBehavior">
              <enum>QAbstractItemView::SelectRows</enum>
             </property>
+            <property name="textElideMode">
+             <enum>Qt::ElideNone</enum>
+            </property>
+            <property name="horizontalScrollMode">
+             <enum>QAbstractItemView::ScrollPerPixel</enum>
+            </property>
+            <attribute name="horizontalHeaderMinimumSectionSize">
+             <number>105</number>
+            </attribute>
             <attribute name="horizontalHeaderDefaultSectionSize">
-             <number>118</number>
+             <number>150</number>
             </attribute>
             <attribute name="horizontalHeaderStretchLastSection">
              <bool>true</bool>
+            </attribute>
+            <attribute name="verticalHeaderDefaultSectionSize">
+             <number>34</number>
             </attribute>
             <column>
              <property name="text">

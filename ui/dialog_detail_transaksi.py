@@ -14,8 +14,8 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_DialogDetailTransaksi(object):
     def setupUi(self, DialogDetailTransaksi):
         DialogDetailTransaksi.setObjectName("DialogDetailTransaksi")
-        DialogDetailTransaksi.resize(470, 440)
-        DialogDetailTransaksi.setMinimumSize(QtCore.QSize(420, 400))
+        DialogDetailTransaksi.resize(520, 520)
+        DialogDetailTransaksi.setMinimumSize(QtCore.QSize(480, 480))
         DialogDetailTransaksi.setStyleSheet("QDialog {\n"
 "    background-color: #F2F6F5;\n"
 "    font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n"
@@ -107,7 +107,8 @@ class Ui_DialogDetailTransaksi(object):
         self.grpDetailTrans.setObjectName("grpDetailTrans")
         self.formDetailTrans = QtWidgets.QFormLayout(self.grpDetailTrans)
         self.formDetailTrans.setContentsMargins(14, 16, 14, 14)
-        self.formDetailTrans.setVerticalSpacing(8)
+        self.formDetailTrans.setHorizontalSpacing(16)
+        self.formDetailTrans.setVerticalSpacing(10)
         self.formDetailTrans.setObjectName("formDetailTrans")
         self.lblDetTransId = QtWidgets.QLabel(self.grpDetailTrans)
         self.lblDetTransId.setObjectName("lblDetTransId")
@@ -162,6 +163,7 @@ class Ui_DialogDetailTransaksi(object):
         self.lblDetTransKet.setObjectName("lblDetTransKet")
         self.formDetailTrans.setWidget(7, QtWidgets.QFormLayout.LabelRole, self.lblDetTransKet)
         self.txtDetTransKet = QtWidgets.QPlainTextEdit(self.grpDetailTrans)
+        self.txtDetTransKet.setMinimumSize(QtCore.QSize(0, 60))
         self.txtDetTransKet.setMaximumSize(QtCore.QSize(16777215, 60))
         self.txtDetTransKet.setReadOnly(True)
         self.txtDetTransKet.setObjectName("txtDetTransKet")
@@ -172,6 +174,10 @@ class Ui_DialogDetailTransaksi(object):
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutDetTransButtons.addItem(spacerItem)
         self.btnTutupDetailTrans = QtWidgets.QPushButton(DialogDetailTransaksi)
+        icon = QtGui.QIcon()
+        icon.addFile("images/icon_tutup.png")
+        self.btnTutupDetailTrans.setIcon(icon)
+        self.btnTutupDetailTrans.setIconSize(QtCore.QSize(16, 16))
         self.btnTutupDetailTrans.setObjectName("btnTutupDetailTrans")
         self.layoutDetTransButtons.addWidget(self.btnTutupDetailTrans)
         self.layoutDetailTransBody.addLayout(self.layoutDetTransButtons)
