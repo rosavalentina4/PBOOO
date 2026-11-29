@@ -1076,6 +1076,15 @@ QPushButton[btnType="neutral"]:hover {
                </property>
                <item>
                 <layout class="QFormLayout" name="formAnggota">
+                 <property name="fieldGrowthPolicy">
+                  <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                 </property>
+                 <property name="labelAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="formAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+                 </property>
                  <property name="horizontalSpacing">
                   <number>14</number>
                  </property>
@@ -1526,6 +1535,15 @@ QPushButton[btnType="neutral"]:hover {
                </property>
                <item>
                 <layout class="QFormLayout" name="formVerifikasi">
+                 <property name="fieldGrowthPolicy">
+                  <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                 </property>
+                 <property name="labelAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="formAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+                 </property>
                  <property name="horizontalSpacing">
                   <number>14</number>
                  </property>
@@ -2031,6 +2049,15 @@ QPushButton[btnType="neutral"]:hover {
                </property>
                <item>
                 <layout class="QFormLayout" name="formSimpanan">
+                 <property name="fieldGrowthPolicy">
+                  <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                 </property>
+                 <property name="labelAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="formAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+                 </property>
                  <property name="horizontalSpacing">
                   <number>14</number>
                  </property>
@@ -2469,6 +2496,15 @@ QPushButton[btnType="neutral"]:hover {
                </property>
                <item>
                 <layout class="QFormLayout" name="formAngsuran">
+                 <property name="fieldGrowthPolicy">
+                  <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                 </property>
+                 <property name="labelAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                 </property>
+                 <property name="formAlignment">
+                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+                 </property>
                  <property name="horizontalSpacing">
                   <number>14</number>
                  </property>

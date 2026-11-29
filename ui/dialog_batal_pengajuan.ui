@@ -194,6 +194,15 @@ QPushButton[btnType="neutral"]:hover {
         <string>Detail Pengajuan yang Akan Dibatalkan</string>
        </property>
        <layout class="QFormLayout" name="formBatal">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
         <property name="horizontalSpacing">
          <number>16</number>
         </property>

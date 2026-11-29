@@ -129,6 +129,9 @@ class Ui_DialogProfilAnggota(object):
         self.grpDataAnggotaProfil = QtWidgets.QGroupBox(DialogProfilAnggota)
         self.grpDataAnggotaProfil.setObjectName("grpDataAnggotaProfil")
         self.formProfilData = QtWidgets.QFormLayout(self.grpDataAnggotaProfil)
+        self.formProfilData.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
+        self.formProfilData.setLabelAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
+        self.formProfilData.setFormAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignTop)
         self.formProfilData.setContentsMargins(14, 16, 14, 14)
         self.formProfilData.setHorizontalSpacing(16)
         self.formProfilData.setVerticalSpacing(10)
@@ -181,6 +184,9 @@ class Ui_DialogProfilAnggota(object):
         self.grpUbahPassword = QtWidgets.QGroupBox(DialogProfilAnggota)
         self.grpUbahPassword.setObjectName("grpUbahPassword")
         self.formUbahPassword = QtWidgets.QFormLayout(self.grpUbahPassword)
+        self.formUbahPassword.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
+        self.formUbahPassword.setLabelAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
+        self.formUbahPassword.setFormAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignTop)
         self.formUbahPassword.setContentsMargins(14, 16, 14, 14)
         self.formUbahPassword.setHorizontalSpacing(16)
         self.formUbahPassword.setVerticalSpacing(10)
@@ -227,7 +233,7 @@ class Ui_DialogProfilAnggota(object):
     def retranslateUi(self, DialogProfilAnggota):
         _translate = QtCore.QCoreApplication.translate
         DialogProfilAnggota.setWindowTitle(_translate("DialogProfilAnggota", "Profil Anggota"))
-        self.lblDialogTitle.setText(_translate("DialogProfilAnggota", "Profil && Keamanan Akun Anggota"))
+        self.lblDialogTitle.setText(_translate("DialogProfilAnggota", "Profil & Keamanan Akun Anggota"))
         self.lblDialogSubtitle.setText(_translate("DialogProfilAnggota", "Lihat informasi keanggotaan dan ubah password akun Anda."))
         self.grpDataAnggotaProfil.setTitle(_translate("DialogProfilAnggota", "Data Anggota"))
         self.lblProfilId.setText(_translate("DialogProfilAnggota", "ID Anggota"))

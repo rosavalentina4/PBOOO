@@ -163,6 +163,15 @@ QPushButton[btnType="neutral"]:hover {
         <string>Informasi Pengajuan</string>
        </property>
        <layout class="QFormLayout" name="formDetailPengajuan">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
         <property name="horizontalSpacing">
          <number>16</number>
         </property>
@@ -300,6 +309,15 @@ QPushButton[btnType="neutral"]:hover {
         <string>Status Verifikasi</string>
        </property>
        <layout class="QFormLayout" name="formDetailVerifikasi">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
         <property name="horizontalSpacing">
          <number>16</number>
         </property>

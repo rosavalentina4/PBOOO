@@ -106,6 +106,9 @@ class Ui_DialogDetailAngsuran(object):
         self.grpDetailAngTagihan = QtWidgets.QGroupBox(DialogDetailAngsuran)
         self.grpDetailAngTagihan.setObjectName("grpDetailAngTagihan")
         self.formDetailAng = QtWidgets.QFormLayout(self.grpDetailAngTagihan)
+        self.formDetailAng.setFieldGrowthPolicy(QtWidgets.QFormLayout.AllNonFixedFieldsGrow)
+        self.formDetailAng.setLabelAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignVCenter)
+        self.formDetailAng.setFormAlignment(QtCore.Qt.AlignLeading|QtCore.Qt.AlignLeft|QtCore.Qt.AlignTop)
         self.formDetailAng.setContentsMargins(14, 16, 14, 14)
         self.formDetailAng.setHorizontalSpacing(16)
         self.formDetailAng.setVerticalSpacing(10)
@@ -201,7 +204,7 @@ class Ui_DialogDetailAngsuran(object):
     def retranslateUi(self, DialogDetailAngsuran):
         _translate = QtCore.QCoreApplication.translate
         DialogDetailAngsuran.setWindowTitle(_translate("DialogDetailAngsuran", "Detail Angsuran & Denda"))
-        self.lblDialogTitle.setText(_translate("DialogDetailAngsuran", "Detail Jadwal Angsuran && Denda"))
+        self.lblDialogTitle.setText(_translate("DialogDetailAngsuran", "Detail Jadwal Angsuran & Denda"))
         self.lblDialogSubtitle.setText(_translate("DialogDetailAngsuran", "Rincian tagihan pokok, bunga, keterlambatan, dan status pembayaran."))
         self.grpDetailAngTagihan.setTitle(_translate("DialogDetailAngsuran", "Rincian Tagihan Angsuran"))
         self.lblDetAngIdPinjaman.setText(_translate("DialogDetailAngsuran", "ID Pinjaman"))

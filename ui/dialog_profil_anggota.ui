@@ -186,6 +186,15 @@ QPushButton[btnType=&quot;neutral&quot;]:hover {
         <string>Data Anggota</string>
        </property>
        <layout class="QFormLayout" name="formProfilData">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
         <property name="horizontalSpacing">
          <number>16</number>
         </property>
@@ -309,6 +318,15 @@ QPushButton[btnType=&quot;neutral&quot;]:hover {
         <string>Ubah Password</string>
        </property>
        <layout class="QFormLayout" name="formUbahPassword">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
         <property name="horizontalSpacing">
          <number>16</number>
         </property>
