@@ -1,0 +1,493 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>PetugasDialogDetailPengajuan</class>
+ <widget class="QDialog" name="PetugasDialogDetailPengajuan">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>620</width>
+    <height>650</height>
+    </rect>
+   </property>
+  <property name="minimumSize">
+   <size>
+    <width>560</width>
+    <height>600</height>
+    </size>
+   </property>
+  <property name="windowTitle">
+   <string>Detail Pengajuan Pinjaman</string>
+   </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background-color: #F2F6F5;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1E2D2B;
+    font-size: 13px;
+}
+
+QFrame#frameDialogHeader {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #D9E4E1;
+}
+
+QLabel#lblDialogTitle {
+    color: #1B3B36;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+QLabel#lblDialogSubtitle {
+    color: #5C706C;
+    font-size: 12px;
+}
+
+QGroupBox {
+    background-color: #FFFFFF;
+    border: 1px solid #D9E4E1;
+    border-radius: 8px;
+    margin-top: 10px;
+    padding-top: 14px;
+    font-weight: bold;
+    color: #1B3B36;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 6px;
+    background-color: #FFFFFF;
+    color: #1F4E46;
+}
+
+QLabel {
+    color: #1E2D2B;
+}
+
+QLineEdit, QPlainTextEdit {
+    background-color: #EEF3F1;
+    border: 1px solid #C8D7D3;
+    border-radius: 5px;
+    padding: 6px 8px;
+    color: #364A47;
+    font-size: 13px;
+}
+
+QPushButton[btnType="primary"] {
+    background-color: #266D61;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+
+QPushButton[btnType="primary"]:hover {
+    background-color: #1F5B51;
+}
+
+QPushButton[btnType="danger"] {
+    background-color: #C24141;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-weight: bold;
+}
+
+QPushButton[btnType="danger"]:hover {
+    background-color: #9E3030;
+}
+
+QPushButton[btnType="neutral"] {
+    background-color: #EDF3F1;
+    color: #2B423E;
+    border: 1px solid #C8D7D3;
+    border-radius: 5px;
+    padding: 7px 14px;
+}
+
+QPushButton[btnType="neutral"]:hover {
+    background-color: #DFEAE6;
+}</string>
+   </property>
+  <layout class="QVBoxLayout" name="layoutDetPengRoot">
+   <property name="spacing">
+    <number>0</number>
+    </property>
+   <property name="leftMargin">
+    <number>0</number>
+    </property>
+   <property name="topMargin">
+    <number>0</number>
+    </property>
+   <property name="rightMargin">
+    <number>0</number>
+    </property>
+   <property name="bottomMargin">
+    <number>0</number>
+    </property>
+   <item>
+    <widget class="QFrame" name="frameDialogHeader">
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+      </property>
+     <layout class="QVBoxLayout" name="layoutDialogHeader">
+      <property name="spacing">
+       <number>2</number>
+       </property>
+      <property name="leftMargin">
+       <number>20</number>
+       </property>
+      <property name="topMargin">
+       <number>14</number>
+       </property>
+      <property name="rightMargin">
+       <number>20</number>
+       </property>
+      <property name="bottomMargin">
+       <number>14</number>
+       </property>
+      <item>
+       <widget class="QLabel" name="lblDialogTitle">
+        <property name="text">
+         <string>Detail Pengajuan Pinjaman Anggota</string>
+         </property>
+        </widget>
+       </item>
+      <item>
+       <widget class="QLabel" name="lblDialogSubtitle">
+        <property name="text">
+         <string>Tinjau data pemohon, saldo simpanan, dan rincian pinjaman sebelum verifikasi.</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   <item>
+    <layout class="QVBoxLayout" name="layoutDetPengBody">
+     <property name="spacing">
+      <number>10</number>
+      </property>
+     <property name="leftMargin">
+      <number>20</number>
+      </property>
+     <property name="topMargin">
+      <number>14</number>
+      </property>
+     <property name="rightMargin">
+      <number>20</number>
+      </property>
+     <property name="bottomMargin">
+      <number>18</number>
+      </property>
+     <item>
+      <widget class="QGroupBox" name="grpDetPemohon">
+       <property name="title">
+        <string>Informasi Pemohon</string>
+        </property>
+       <layout class="QFormLayout" name="formDetPemohon">
+        <property name="verticalSpacing">
+         <number>10</number>
+         </property>
+        <property name="leftMargin">
+         <number>14</number>
+         </property>
+        <property name="topMargin">
+         <number>16</number>
+         </property>
+        <property name="rightMargin">
+         <number>14</number>
+         </property>
+        <property name="bottomMargin">
+         <number>12</number>
+         </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="lblDetPengAnggota">
+          <property name="text">
+           <string>ID &amp;&amp; Nama Anggota</string>
+           </property>
+          </widget>
+         </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="txtDetPengAnggota">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="lblDetPengSaldo">
+          <property name="text">
+           <string>Saldo Simpanan Anggota</string>
+           </property>
+          </widget>
+         </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="txtDetPengSaldo">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="lblDetPengTunggakan">
+          <property name="text">
+           <string>Pinjaman Aktif / Tunggakan</string>
+           </property>
+          </widget>
+         </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="txtDetPengTunggakan">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+         </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+         </property>
+        <property name="horizontalSpacing">
+         <number>16</number>
+         </property>
+        </layout>
+       </widget>
+      </item>
+     <item>
+      <widget class="QGroupBox" name="grpDetPengPinjaman">
+       <property name="title">
+        <string>Rincian Pengajuan</string>
+        </property>
+       <layout class="QFormLayout" name="formDetPengPinjaman">
+        <property name="verticalSpacing">
+         <number>10</number>
+         </property>
+        <property name="leftMargin">
+         <number>14</number>
+         </property>
+        <property name="topMargin">
+         <number>16</number>
+         </property>
+        <property name="rightMargin">
+         <number>14</number>
+         </property>
+        <property name="bottomMargin">
+         <number>12</number>
+         </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="lblDetPengId">
+          <property name="text">
+           <string>ID &amp;&amp; Tanggal Pengajuan</string>
+           </property>
+          </widget>
+         </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="txtDetPengIdTgl">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="lblDetPengJenis">
+          <property name="text">
+           <string>Jenis Pinjaman</string>
+           </property>
+          </widget>
+         </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="txtDetPengJenis">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="lblDetPengJumlah">
+          <property name="text">
+           <string>Jumlah Diajukan</string>
+           </property>
+          </widget>
+         </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="txtDetPengJumlah">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="lblDetPengTenorBunga">
+          <property name="text">
+           <string>Tenor &amp;&amp; Suku Bunga</string>
+           </property>
+          </widget>
+         </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="txtDetPengTenorBunga">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="lblDetPengAngsuran">
+          <property name="text">
+           <string>Estimasi Angsuran / Bln</string>
+           </property>
+          </widget>
+         </item>
+        <item row="4" column="1">
+         <widget class="QLineEdit" name="txtDetPengAngsuran">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="lblDetPengStatus">
+          <property name="text">
+           <string>Status Saat Ini</string>
+           </property>
+          </widget>
+         </item>
+        <item row="5" column="1">
+         <widget class="QLineEdit" name="txtDetPengStatus">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        <item row="6" column="0">
+         <widget class="QLabel" name="lblDetPengKeperluan">
+          <property name="text">
+           <string>Keperluan</string>
+           </property>
+          </widget>
+         </item>
+        <item row="6" column="1">
+         <widget class="QPlainTextEdit" name="txtDetPengKeperluan">
+          <property name="readOnly">
+           <bool>true</bool>
+           </property>
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>56</height>
+            </size>
+           </property>
+          <property name="maximumSize">
+           <size>
+            <width>16777215</width>
+            <height>76</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+         </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+         </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+         </property>
+        <property name="horizontalSpacing">
+         <number>16</number>
+         </property>
+        </layout>
+       </widget>
+      </item>
+     <item>
+      <layout class="QHBoxLayout" name="layoutDetPengButtons">
+       <property name="spacing">
+        <number>8</number>
+        </property>
+       <item>
+        <spacer name="spacerDetPeng">
+         <property name="orientation">
+          <enum>Qt::Horizontal</enum>
+          </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>40</width>
+           <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       <item>
+        <widget class="QPushButton" name="btnTutupDetPeng">
+         <property name="text">
+          <string>Tutup</string>
+          </property>
+         <property name="btnType" stdset="0">
+          <string>neutral</string>
+          </property>
+         <property name="icon">
+          <iconset>images/icon_tutup.png</iconset>
+          </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       <item>
+        <widget class="QPushButton" name="btnTolakDariDetail">
+         <property name="text">
+          <string>Tolak Pengajuan</string>
+          </property>
+         <property name="btnType" stdset="0">
+          <string>danger</string>
+          </property>
+         <property name="icon">
+          <iconset>images/icon_tolak.png</iconset>
+          </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       <item>
+        <widget class="QPushButton" name="btnSetujuiDariDetail">
+         <property name="text">
+          <string>Setujui Pengajuan</string>
+          </property>
+         <property name="btnType" stdset="0">
+          <string>primary</string>
+          </property>
+         <property name="icon">
+          <iconset>images/icon_setujui.png</iconset>
+          </property>
+         <property name="iconSize">
+          <size>
+           <width>16</width>
+           <height>16</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </item>
+   </layout>
+  </widget>
+ <resources />
+ <connections />
+ </ui>
