@@ -404,13 +404,6 @@ class Ui_LaporanWindow(object):
         self.cmbTipeLaporan.addItem("")
         self.cmbTipeLaporan.addItem("")
         self.layoutFilterLaporan.addWidget(self.cmbTipeLaporan)
-        self.btnTampilkanLaporan = QtWidgets.QPushButton(self.grpFilterLaporan)
-        icon6 = QtGui.QIcon()
-        icon6.addFile("../images/icon_cari.png")
-        self.btnTampilkanLaporan.setIcon(icon6)
-        self.btnTampilkanLaporan.setIconSize(QtCore.QSize(16, 16))
-        self.btnTampilkanLaporan.setObjectName("btnTampilkanLaporan")
-        self.layoutFilterLaporan.addWidget(self.btnTampilkanLaporan)
         self.layoutLaporan.addWidget(self.grpFilterLaporan)
         self.grpDetailLaporan = QtWidgets.QGroupBox(self.pageLaporan)
         self.grpDetailLaporan.setObjectName("grpDetailLaporan")
@@ -460,6 +453,10 @@ class Ui_LaporanWindow(object):
         self.retranslateUi(LaporanWindow)
         QtCore.QMetaObject.connectSlotsByName(LaporanWindow)
 
+        # Kolom tabel laporan berubah mengikuti Tipe Laporan
+        from laporan_kolom import pasang_kolom_laporan
+        pasang_kolom_laporan(self)
+
     def retranslateUi(self, LaporanWindow):
         _translate = QtCore.QCoreApplication.translate
         LaporanWindow.setWindowTitle(_translate("LaporanWindow", "Sistem Informasi Koperasi Simpan Pinjam - Laporan"))
@@ -484,8 +481,6 @@ class Ui_LaporanWindow(object):
         self.cmbTipeLaporan.setItemText(1, _translate("LaporanWindow", "Laporan Simpanan"))
         self.cmbTipeLaporan.setItemText(2, _translate("LaporanWindow", "Laporan Pinjaman"))
         self.cmbTipeLaporan.setItemText(3, _translate("LaporanWindow", "Laporan Angsuran"))
-        self.btnTampilkanLaporan.setText(_translate("LaporanWindow", "Tampilkan"))
-        self.btnTampilkanLaporan.setProperty("btnType", _translate("LaporanWindow", "primary"))
         self.grpDetailLaporan.setTitle(_translate("LaporanWindow", "Detail Laporan"))
         item = self.tblLaporan.horizontalHeaderItem(0)
         item.setText(_translate("LaporanWindow", "No"))
