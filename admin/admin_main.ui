@@ -1857,7 +1857,7 @@ QPushButton[btnType="neutral"]:hover {
                 <string>Tampilkan</string>
                </property>
                <property name="icon">
-                <iconset>../images/icon_cari.png</iconset>
+                <iconset>../images/icon_cek.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -2167,7 +2167,7 @@ QPushButton[btnType="neutral"]:hover {
                 <string>Tampilkan</string>
                </property>
                <property name="icon">
-                <iconset>../images/icon_cari.png</iconset>
+                <iconset>../images/icon_cek.png</iconset>
                </property>
                <property name="iconSize">
                 <size>

@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_DialogBatalPengajuan(object):
@@ -188,11 +192,11 @@ class Ui_DialogBatalPengajuan(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnKembaliBatal = QtGui.QIcon()
-        icon_btnKembaliBatal.addFile("../images/icon_kembali.png")
+        icon_btnKembaliBatal.addFile(os.path.join(_IMG, "icon_kembali.png"))
         self.btnKembaliBatal.setIcon(icon_btnKembaliBatal)
         self.btnKembaliBatal.setIconSize(QtCore.QSize(16, 16))
         icon_btnKonfirmasiBatal = QtGui.QIcon()
-        icon_btnKonfirmasiBatal.addFile("../images/icon_tolak.png")
+        icon_btnKonfirmasiBatal.addFile(os.path.join(_IMG, "icon_tolak.png"))
         self.btnKonfirmasiBatal.setIcon(icon_btnKonfirmasiBatal)
         self.btnKonfirmasiBatal.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogBatalPengajuan)

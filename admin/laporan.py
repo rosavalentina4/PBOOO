@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_LaporanWindow(object):
@@ -276,7 +280,7 @@ class Ui_LaporanWindow(object):
         self.layoutSidebar.addWidget(self.lineSidebarTop)
         self.btnNavDashboard = QtWidgets.QPushButton(self.frameSidebar)
         icon = QtGui.QIcon()
-        icon.addFile("../images/icon_nav_dashboard.png")
+        icon.addFile(os.path.join(_IMG, "icon_nav_dashboard.png"))
         self.btnNavDashboard.setIcon(icon)
         self.btnNavDashboard.setIconSize(QtCore.QSize(18, 18))
         self.btnNavDashboard.setCheckable(True)
@@ -286,7 +290,7 @@ class Ui_LaporanWindow(object):
         self.layoutSidebar.addWidget(self.btnNavDashboard)
         self.btnNavUser = QtWidgets.QPushButton(self.frameSidebar)
         icon1 = QtGui.QIcon()
-        icon1.addFile("../images/icon_nav_user.png")
+        icon1.addFile(os.path.join(_IMG, "icon_nav_user.png"))
         self.btnNavUser.setIcon(icon1)
         self.btnNavUser.setIconSize(QtCore.QSize(18, 18))
         self.btnNavUser.setCheckable(True)
@@ -296,7 +300,7 @@ class Ui_LaporanWindow(object):
         self.layoutSidebar.addWidget(self.btnNavUser)
         self.btnNavParameter = QtWidgets.QPushButton(self.frameSidebar)
         icon2 = QtGui.QIcon()
-        icon2.addFile("../images/icon_nav_parameter.png")
+        icon2.addFile(os.path.join(_IMG, "icon_nav_parameter.png"))
         self.btnNavParameter.setIcon(icon2)
         self.btnNavParameter.setIconSize(QtCore.QSize(18, 18))
         self.btnNavParameter.setCheckable(True)
@@ -306,7 +310,7 @@ class Ui_LaporanWindow(object):
         self.layoutSidebar.addWidget(self.btnNavParameter)
         self.btnNavLaporan = QtWidgets.QPushButton(self.frameSidebar)
         icon3 = QtGui.QIcon()
-        icon3.addFile("../images/icon_nav_laporan.png")
+        icon3.addFile(os.path.join(_IMG, "icon_nav_laporan.png"))
         self.btnNavLaporan.setIcon(icon3)
         self.btnNavLaporan.setIconSize(QtCore.QSize(18, 18))
         self.btnNavLaporan.setCheckable(True)
@@ -317,7 +321,7 @@ class Ui_LaporanWindow(object):
         self.layoutSidebar.addWidget(self.btnNavLaporan)
         self.btnNavTransaksi = QtWidgets.QPushButton(self.frameSidebar)
         icon4 = QtGui.QIcon()
-        icon4.addFile("../images/icon_nav_transaksi.png")
+        icon4.addFile(os.path.join(_IMG, "icon_nav_transaksi.png"))
         self.btnNavTransaksi.setIcon(icon4)
         self.btnNavTransaksi.setIconSize(QtCore.QSize(18, 18))
         self.btnNavTransaksi.setCheckable(True)
@@ -332,7 +336,7 @@ class Ui_LaporanWindow(object):
         self.layoutSidebar.addWidget(self.lblUserInfo)
         self.btnLogout = QtWidgets.QPushButton(self.frameSidebar)
         icon5 = QtGui.QIcon()
-        icon5.addFile("../images/icon_logout.png")
+        icon5.addFile(os.path.join(_IMG, "icon_logout.png"))
         self.btnLogout.setIcon(icon5)
         self.btnLogout.setIconSize(QtCore.QSize(18, 18))
         self.btnLogout.setObjectName("btnLogout")

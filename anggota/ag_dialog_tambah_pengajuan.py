@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_DialogTambahPengajuan(object):
@@ -270,15 +274,15 @@ class Ui_DialogTambahPengajuan(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnHitungSimulasiTambah = QtGui.QIcon()
-        icon_btnHitungSimulasiTambah.addFile("../images/icon_hitung_denda.png")
+        icon_btnHitungSimulasiTambah.addFile(os.path.join(_IMG, "icon_hitung_denda.png"))
         self.btnHitungSimulasiTambah.setIcon(icon_btnHitungSimulasiTambah)
         self.btnHitungSimulasiTambah.setIconSize(QtCore.QSize(16, 16))
         icon_btnBatalTambah = QtGui.QIcon()
-        icon_btnBatalTambah.addFile("../images/icon_tutup.png")
+        icon_btnBatalTambah.addFile(os.path.join(_IMG, "icon_tutup.png"))
         self.btnBatalTambah.setIcon(icon_btnBatalTambah)
         self.btnBatalTambah.setIconSize(QtCore.QSize(16, 16))
         icon_btnKirimPengajuan = QtGui.QIcon()
-        icon_btnKirimPengajuan.addFile("../images/icon_ajukan.png")
+        icon_btnKirimPengajuan.addFile(os.path.join(_IMG, "icon_ajukan.png"))
         self.btnKirimPengajuan.setIcon(icon_btnKirimPengajuan)
         self.btnKirimPengajuan.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogTambahPengajuan)

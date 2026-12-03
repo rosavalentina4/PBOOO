@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_DialogDetailPengajuan(object):
@@ -211,7 +215,7 @@ class Ui_DialogDetailPengajuan(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnTutupDetailPengajuan = QtGui.QIcon()
-        icon_btnTutupDetailPengajuan.addFile("../images/icon_tutup.png")
+        icon_btnTutupDetailPengajuan.addFile(os.path.join(_IMG, "icon_tutup.png"))
         self.btnTutupDetailPengajuan.setIcon(icon_btnTutupDetailPengajuan)
         self.btnTutupDetailPengajuan.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogDetailPengajuan)

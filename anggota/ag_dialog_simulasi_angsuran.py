@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_DialogSimulasiAngsuran(object):
@@ -342,19 +346,19 @@ class Ui_DialogSimulasiAngsuran(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnResetSimulasi = QtGui.QIcon()
-        icon_btnResetSimulasi.addFile("../images/icon_reset.png")
+        icon_btnResetSimulasi.addFile(os.path.join(_IMG, "icon_reset.png"))
         self.btnResetSimulasi.setIcon(icon_btnResetSimulasi)
         self.btnResetSimulasi.setIconSize(QtCore.QSize(16, 16))
         icon_btnHitungSimulasi = QtGui.QIcon()
-        icon_btnHitungSimulasi.addFile("../images/icon_hitung_denda.png")
+        icon_btnHitungSimulasi.addFile(os.path.join(_IMG, "icon_hitung_denda.png"))
         self.btnHitungSimulasi.setIcon(icon_btnHitungSimulasi)
         self.btnHitungSimulasi.setIconSize(QtCore.QSize(16, 16))
         icon_btnTutupSimulasi = QtGui.QIcon()
-        icon_btnTutupSimulasi.addFile("../images/icon_tutup.png")
+        icon_btnTutupSimulasi.addFile(os.path.join(_IMG, "icon_tutup.png"))
         self.btnTutupSimulasi.setIcon(icon_btnTutupSimulasi)
         self.btnTutupSimulasi.setIconSize(QtCore.QSize(16, 16))
         icon_btnAjukanDariSimulasi = QtGui.QIcon()
-        icon_btnAjukanDariSimulasi.addFile("../images/icon_ajukan.png")
+        icon_btnAjukanDariSimulasi.addFile(os.path.join(_IMG, "icon_ajukan.png"))
         self.btnAjukanDariSimulasi.setIcon(icon_btnAjukanDariSimulasi)
         self.btnAjukanDariSimulasi.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogSimulasiAngsuran)

@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_AnggotaRiwayatTransaksiWindow(object):
@@ -397,27 +401,27 @@ class Ui_AnggotaRiwayatTransaksiWindow(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnNavDashboard = QtGui.QIcon()
-        icon_btnNavDashboard.addFile("../images/icon_nav_dashboard.png")
+        icon_btnNavDashboard.addFile(os.path.join(_IMG, "icon_nav_dashboard.png"))
         self.btnNavDashboard.setIcon(icon_btnNavDashboard)
         self.btnNavDashboard.setIconSize(QtCore.QSize(18, 18))
         icon_btnNavPengajuan = QtGui.QIcon()
-        icon_btnNavPengajuan.addFile("../images/icon_nav_verifikasi.png")
+        icon_btnNavPengajuan.addFile(os.path.join(_IMG, "icon_nav_verifikasi.png"))
         self.btnNavPengajuan.setIcon(icon_btnNavPengajuan)
         self.btnNavPengajuan.setIconSize(QtCore.QSize(18, 18))
         icon_btnNavRiwayat = QtGui.QIcon()
-        icon_btnNavRiwayat.addFile("../images/icon_nav_transaksi.png")
+        icon_btnNavRiwayat.addFile(os.path.join(_IMG, "icon_nav_transaksi.png"))
         self.btnNavRiwayat.setIcon(icon_btnNavRiwayat)
         self.btnNavRiwayat.setIconSize(QtCore.QSize(18, 18))
         icon_btnNavJadwal = QtGui.QIcon()
-        icon_btnNavJadwal.addFile("../images/icon_nav_angsuran.png")
+        icon_btnNavJadwal.addFile(os.path.join(_IMG, "icon_nav_angsuran.png"))
         self.btnNavJadwal.setIcon(icon_btnNavJadwal)
         self.btnNavJadwal.setIconSize(QtCore.QSize(18, 18))
         icon_btnLogout = QtGui.QIcon()
-        icon_btnLogout.addFile("../images/icon_logout.png")
+        icon_btnLogout.addFile(os.path.join(_IMG, "icon_logout.png"))
         self.btnLogout.setIcon(icon_btnLogout)
         self.btnLogout.setIconSize(QtCore.QSize(18, 18))
         icon_btnTampilkanRiwayat = QtGui.QIcon()
-        icon_btnTampilkanRiwayat.addFile("../images/icon_cari.png")
+        icon_btnTampilkanRiwayat.addFile(os.path.join(_IMG, "icon_cari.png"))
         self.btnTampilkanRiwayat.setIcon(icon_btnTampilkanRiwayat)
         self.btnTampilkanRiwayat.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(AnggotaRiwayatTransaksiWindow)

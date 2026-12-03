@@ -638,7 +638,7 @@ QPushButton[btnType="neutral"]:hover {
                 </size>
                </property>
                <property name="btnType" stdset="0">
-                <string>neutral</string>
+                <string>secondary</string>
                </property>
               </widget>
              </item>

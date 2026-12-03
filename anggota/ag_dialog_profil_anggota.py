@@ -9,6 +9,10 @@
 
 
 from PyQt5 import QtCore, QtGui, QtWidgets
+import os
+
+# Folder images (sejajar dengan folder halaman) - tetap terbaca dari folder mana pun program dijalankan
+_IMG = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
 
 
 class Ui_DialogProfilAnggota(object):
@@ -232,11 +236,11 @@ class Ui_DialogProfilAnggota(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnTutupProfil = QtGui.QIcon()
-        icon_btnTutupProfil.addFile("../images/icon_tutup.png")
+        icon_btnTutupProfil.addFile(os.path.join(_IMG, "icon_tutup.png"))
         self.btnTutupProfil.setIcon(icon_btnTutupProfil)
         self.btnTutupProfil.setIconSize(QtCore.QSize(16, 16))
         icon_btnSimpanPassword = QtGui.QIcon()
-        icon_btnSimpanPassword.addFile("../images/icon_simpan.png")
+        icon_btnSimpanPassword.addFile(os.path.join(_IMG, "icon_simpan.png"))
         self.btnSimpanPassword.setIcon(icon_btnSimpanPassword)
         self.btnSimpanPassword.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogProfilAnggota)
