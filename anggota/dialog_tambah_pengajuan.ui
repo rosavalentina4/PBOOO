@@ -89,7 +89,8 @@ QPushButton[btnType="primary"] {
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 18px;
+    margin: 4px;
     font-weight: bold;
 }
 
@@ -102,7 +103,8 @@ QPushButton[btnType="secondary"] {
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 18px;
+    margin: 4px;
     font-weight: bold;
 }
 
@@ -115,7 +117,8 @@ QPushButton[btnType="neutral"] {
     color: #2B423E;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 18px;
+    margin: 4px;
 }
 
 QPushButton[btnType="neutral"]:hover {
@@ -460,6 +463,12 @@ QPushButton[btnType="neutral"]:hover {
         </item>
         <item>
          <layout class="QHBoxLayout" name="layoutSimulasiTambahBtn">
+          <property name="spacing">
+           <number>14</number>
+          </property>
+          <property name="topMargin">
+           <number>6</number>
+          </property>
           <item>
            <spacer name="spacerSimulasiTambah">
             <property name="orientation">
@@ -489,8 +498,8 @@ QPushButton[btnType="neutral"]:hover {
             </property>
             <property name="minimumSize">
              <size>
-              <width>170</width>
-              <height>36</height>
+              <width>180</width>
+              <height>40</height>
              </size>
             </property>
             <property name="btnType" stdset="0">
@@ -506,7 +515,10 @@ QPushButton[btnType="neutral"]:hover {
      <item>
       <layout class="QHBoxLayout" name="layoutTambahButtons">
        <property name="spacing">
-        <number>12</number>
+        <number>16</number>
+       </property>
+       <property name="topMargin">
+        <number>8</number>
        </property>
        <item>
         <spacer name="spacerTambahButtons">
@@ -537,8 +549,8 @@ QPushButton[btnType="neutral"]:hover {
          </property>
          <property name="minimumSize">
           <size>
-           <width>110</width>
-           <height>36</height>
+           <width>120</width>
+           <height>40</height>
           </size>
          </property>
          <property name="btnType" stdset="0">
@@ -562,8 +574,8 @@ QPushButton[btnType="neutral"]:hover {
          </property>
          <property name="minimumSize">
           <size>
-           <width>160</width>
-           <height>36</height>
+           <width>170</width>
+           <height>40</height>
           </size>
          </property>
          <property name="btnType" stdset="0">

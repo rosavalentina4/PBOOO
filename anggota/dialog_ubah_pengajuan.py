@@ -85,7 +85,8 @@ class Ui_DialogUbahPengajuan(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 18px;\n"
+"    margin: 4px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -98,7 +99,8 @@ class Ui_DialogUbahPengajuan(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 18px;\n"
+"    margin: 4px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -111,7 +113,8 @@ class Ui_DialogUbahPengajuan(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 18px;\n"
+"    margin: 4px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -235,6 +238,8 @@ class Ui_DialogUbahPengajuan(object):
         self.formUbahSimulasi.setWidget(1, QtWidgets.QFormLayout.FieldRole, self.txtUbahEstTotal)
         self.layoutUbahSimulasi.addLayout(self.formUbahSimulasi)
         self.layoutUbahHitungBtn = QtWidgets.QHBoxLayout()
+        self.layoutUbahHitungBtn.setContentsMargins(-1, 6, -1, -1)
+        self.layoutUbahHitungBtn.setSpacing(14)
         self.layoutUbahHitungBtn.setObjectName("layoutUbahHitungBtn")
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutUbahHitungBtn.addItem(spacerItem)
@@ -243,13 +248,14 @@ class Ui_DialogUbahPengajuan(object):
         icon.addFile("images/icon_hitung_denda.png")
         self.btnHitungUlangPengajuan.setIcon(icon)
         self.btnHitungUlangPengajuan.setIconSize(QtCore.QSize(16, 16))
-        self.btnHitungUlangPengajuan.setMinimumSize(QtCore.QSize(200, 36))
+        self.btnHitungUlangPengajuan.setMinimumSize(QtCore.QSize(210, 40))
         self.btnHitungUlangPengajuan.setObjectName("btnHitungUlangPengajuan")
         self.layoutUbahHitungBtn.addWidget(self.btnHitungUlangPengajuan)
         self.layoutUbahSimulasi.addLayout(self.layoutUbahHitungBtn)
         self.layoutUbahPengajuanBody.addWidget(self.grpUbahSimulasi)
         self.layoutUbahButtons = QtWidgets.QHBoxLayout()
-        self.layoutUbahButtons.setSpacing(12)
+        self.layoutUbahButtons.setContentsMargins(-1, 8, -1, -1)
+        self.layoutUbahButtons.setSpacing(16)
         self.layoutUbahButtons.setObjectName("layoutUbahButtons")
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutUbahButtons.addItem(spacerItem1)
@@ -258,7 +264,7 @@ class Ui_DialogUbahPengajuan(object):
         icon1.addFile("images/icon_tutup.png")
         self.btnBatalUbah.setIcon(icon1)
         self.btnBatalUbah.setIconSize(QtCore.QSize(16, 16))
-        self.btnBatalUbah.setMinimumSize(QtCore.QSize(110, 36))
+        self.btnBatalUbah.setMinimumSize(QtCore.QSize(120, 40))
         self.btnBatalUbah.setObjectName("btnBatalUbah")
         self.layoutUbahButtons.addWidget(self.btnBatalUbah)
         self.btnSimpanUbah = QtWidgets.QPushButton(DialogUbahPengajuan)
@@ -266,7 +272,7 @@ class Ui_DialogUbahPengajuan(object):
         icon2.addFile("images/icon_simpan.png")
         self.btnSimpanUbah.setIcon(icon2)
         self.btnSimpanUbah.setIconSize(QtCore.QSize(16, 16))
-        self.btnSimpanUbah.setMinimumSize(QtCore.QSize(170, 36))
+        self.btnSimpanUbah.setMinimumSize(QtCore.QSize(180, 40))
         self.btnSimpanUbah.setObjectName("btnSimpanUbah")
         self.layoutUbahButtons.addWidget(self.btnSimpanUbah)
         self.layoutUbahPengajuanBody.addLayout(self.layoutUbahButtons)

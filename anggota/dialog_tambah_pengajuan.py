@@ -85,7 +85,8 @@ class Ui_DialogTambahPengajuan(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 18px;\n"
+"    margin: 4px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -98,7 +99,8 @@ class Ui_DialogTambahPengajuan(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 18px;\n"
+"    margin: 4px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -111,7 +113,8 @@ class Ui_DialogTambahPengajuan(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 18px;\n"
+"    margin: 4px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -237,6 +240,8 @@ class Ui_DialogTambahPengajuan(object):
         self.formSimulasiTambah.setWidget(1, QtWidgets.QFormLayout.FieldRole, self.txtTambahEstTotal)
         self.layoutSimulasiTambah.addLayout(self.formSimulasiTambah)
         self.layoutSimulasiTambahBtn = QtWidgets.QHBoxLayout()
+        self.layoutSimulasiTambahBtn.setContentsMargins(-1, 6, -1, -1)
+        self.layoutSimulasiTambahBtn.setSpacing(14)
         self.layoutSimulasiTambahBtn.setObjectName("layoutSimulasiTambahBtn")
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutSimulasiTambahBtn.addItem(spacerItem)
@@ -245,13 +250,14 @@ class Ui_DialogTambahPengajuan(object):
         icon.addFile("images/icon_hitung_denda.png")
         self.btnHitungSimulasiTambah.setIcon(icon)
         self.btnHitungSimulasiTambah.setIconSize(QtCore.QSize(16, 16))
-        self.btnHitungSimulasiTambah.setMinimumSize(QtCore.QSize(170, 36))
+        self.btnHitungSimulasiTambah.setMinimumSize(QtCore.QSize(180, 40))
         self.btnHitungSimulasiTambah.setObjectName("btnHitungSimulasiTambah")
         self.layoutSimulasiTambahBtn.addWidget(self.btnHitungSimulasiTambah)
         self.layoutSimulasiTambah.addLayout(self.layoutSimulasiTambahBtn)
         self.layoutTambahPengajuanBody.addWidget(self.grpRingkasanSimulasiTambah)
         self.layoutTambahButtons = QtWidgets.QHBoxLayout()
-        self.layoutTambahButtons.setSpacing(12)
+        self.layoutTambahButtons.setContentsMargins(-1, 8, -1, -1)
+        self.layoutTambahButtons.setSpacing(16)
         self.layoutTambahButtons.setObjectName("layoutTambahButtons")
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutTambahButtons.addItem(spacerItem1)
@@ -260,7 +266,7 @@ class Ui_DialogTambahPengajuan(object):
         icon1.addFile("images/icon_tutup.png")
         self.btnBatalTambah.setIcon(icon1)
         self.btnBatalTambah.setIconSize(QtCore.QSize(16, 16))
-        self.btnBatalTambah.setMinimumSize(QtCore.QSize(110, 36))
+        self.btnBatalTambah.setMinimumSize(QtCore.QSize(120, 40))
         self.btnBatalTambah.setObjectName("btnBatalTambah")
         self.layoutTambahButtons.addWidget(self.btnBatalTambah)
         self.btnKirimPengajuan = QtWidgets.QPushButton(DialogTambahPengajuan)
@@ -268,7 +274,7 @@ class Ui_DialogTambahPengajuan(object):
         icon2.addFile("images/icon_ajukan.png")
         self.btnKirimPengajuan.setIcon(icon2)
         self.btnKirimPengajuan.setIconSize(QtCore.QSize(16, 16))
-        self.btnKirimPengajuan.setMinimumSize(QtCore.QSize(160, 36))
+        self.btnKirimPengajuan.setMinimumSize(QtCore.QSize(170, 40))
         self.btnKirimPengajuan.setObjectName("btnKirimPengajuan")
         self.layoutTambahButtons.addWidget(self.btnKirimPengajuan)
         self.layoutTambahPengajuanBody.addLayout(self.layoutTambahButtons)
