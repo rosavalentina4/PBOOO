@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'laporan.ui'
+# Form implementation generated from reading ui file 'transaksi_simpanan.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.11
 #
@@ -11,12 +11,12 @@
 from PyQt5 import QtCore, QtGui, QtWidgets
 
 
-class Ui_LaporanWindow(object):
-    def setupUi(self, LaporanWindow):
-        LaporanWindow.setObjectName("LaporanWindow")
-        LaporanWindow.resize(1200, 720)
-        LaporanWindow.setMinimumSize(QtCore.QSize(1024, 640))
-        LaporanWindow.setStyleSheet("QMainWindow, QWidget#centralwidget {\n"
+class Ui_TransaksiSimpananWindow(object):
+    def setupUi(self, TransaksiSimpananWindow):
+        TransaksiSimpananWindow.setObjectName("TransaksiSimpananWindow")
+        TransaksiSimpananWindow.resize(1200, 720)
+        TransaksiSimpananWindow.setMinimumSize(QtCore.QSize(1024, 640))
+        TransaksiSimpananWindow.setStyleSheet("QMainWindow, QWidget#centralwidget {\n"
 "    background-color: #F2F6F5;\n"
 "    font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n"
 "    color: #1E2D2B;\n"
@@ -146,10 +146,6 @@ class Ui_LaporanWindow(object):
 "    color: #1F4E46;\n"
 "}\n"
 "\n"
-"QLabel {\n"
-"    color: #1E2D2B;\n"
-"}\n"
-"\n"
 "/* Inputs */\n"
 "QLineEdit, QComboBox, QDateEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit {\n"
 "    background-color: #F9FBFA;\n"
@@ -198,8 +194,7 @@ class Ui_LaporanWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 8px 16px;\n"
-"    margin: 3px;\n"
+"    padding: 7px 14px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -212,8 +207,7 @@ class Ui_LaporanWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 8px 16px;\n"
-"    margin: 3px;\n"
+"    padding: 7px 14px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -226,8 +220,7 @@ class Ui_LaporanWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 8px 16px;\n"
-"    margin: 3px;\n"
+"    padding: 7px 14px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -240,14 +233,13 @@ class Ui_LaporanWindow(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 8px 16px;\n"
-"    margin: 3px;\n"
+"    padding: 7px 14px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
 "    background-color: #DFEAE6;\n"
 "}")
-        self.centralwidget = QtWidgets.QWidget(LaporanWindow)
+        self.centralwidget = QtWidgets.QWidget(TransaksiSimpananWindow)
         self.centralwidget.setObjectName("centralwidget")
         self.layoutRoot = QtWidgets.QHBoxLayout(self.centralwidget)
         self.layoutRoot.setContentsMargins(0, 0, 0, 0)
@@ -275,32 +267,52 @@ class Ui_LaporanWindow(object):
         self.lineSidebarTop.setObjectName("lineSidebarTop")
         self.layoutSidebar.addWidget(self.lineSidebarTop)
         self.btnNavDashboard = QtWidgets.QPushButton(self.frameSidebar)
+        icon = QtGui.QIcon()
+        icon.addFile("images/icon_nav_dashboard.png")
+        self.btnNavDashboard.setIcon(icon)
+        self.btnNavDashboard.setIconSize(QtCore.QSize(18, 18))
         self.btnNavDashboard.setCheckable(True)
         self.btnNavDashboard.setAutoExclusive(True)
         self.btnNavDashboard.setProperty("navButton", True)
         self.btnNavDashboard.setObjectName("btnNavDashboard")
         self.layoutSidebar.addWidget(self.btnNavDashboard)
         self.btnNavUser = QtWidgets.QPushButton(self.frameSidebar)
+        icon1 = QtGui.QIcon()
+        icon1.addFile("images/icon_nav_user.png")
+        self.btnNavUser.setIcon(icon1)
+        self.btnNavUser.setIconSize(QtCore.QSize(18, 18))
         self.btnNavUser.setCheckable(True)
         self.btnNavUser.setAutoExclusive(True)
         self.btnNavUser.setProperty("navButton", True)
         self.btnNavUser.setObjectName("btnNavUser")
         self.layoutSidebar.addWidget(self.btnNavUser)
         self.btnNavParameter = QtWidgets.QPushButton(self.frameSidebar)
+        icon2 = QtGui.QIcon()
+        icon2.addFile("images/icon_nav_parameter.png")
+        self.btnNavParameter.setIcon(icon2)
+        self.btnNavParameter.setIconSize(QtCore.QSize(18, 18))
         self.btnNavParameter.setCheckable(True)
         self.btnNavParameter.setAutoExclusive(True)
         self.btnNavParameter.setProperty("navButton", True)
         self.btnNavParameter.setObjectName("btnNavParameter")
         self.layoutSidebar.addWidget(self.btnNavParameter)
         self.btnNavLaporan = QtWidgets.QPushButton(self.frameSidebar)
+        icon3 = QtGui.QIcon()
+        icon3.addFile("images/icon_nav_laporan.png")
+        self.btnNavLaporan.setIcon(icon3)
+        self.btnNavLaporan.setIconSize(QtCore.QSize(18, 18))
         self.btnNavLaporan.setCheckable(True)
-        self.btnNavLaporan.setChecked(True)
         self.btnNavLaporan.setAutoExclusive(True)
         self.btnNavLaporan.setProperty("navButton", True)
         self.btnNavLaporan.setObjectName("btnNavLaporan")
         self.layoutSidebar.addWidget(self.btnNavLaporan)
         self.btnNavTransaksi = QtWidgets.QPushButton(self.frameSidebar)
+        icon4 = QtGui.QIcon()
+        icon4.addFile("images/icon_nav_transaksi.png")
+        self.btnNavTransaksi.setIcon(icon4)
+        self.btnNavTransaksi.setIconSize(QtCore.QSize(18, 18))
         self.btnNavTransaksi.setCheckable(True)
+        self.btnNavTransaksi.setChecked(True)
         self.btnNavTransaksi.setAutoExclusive(True)
         self.btnNavTransaksi.setProperty("navButton", True)
         self.btnNavTransaksi.setObjectName("btnNavTransaksi")
@@ -311,6 +323,10 @@ class Ui_LaporanWindow(object):
         self.lblUserInfo.setObjectName("lblUserInfo")
         self.layoutSidebar.addWidget(self.lblUserInfo)
         self.btnLogout = QtWidgets.QPushButton(self.frameSidebar)
+        icon5 = QtGui.QIcon()
+        icon5.addFile("images/icon_logout.png")
+        self.btnLogout.setIcon(icon5)
+        self.btnLogout.setIconSize(QtCore.QSize(18, 18))
         self.btnLogout.setObjectName("btnLogout")
         self.layoutSidebar.addWidget(self.btnLogout)
         self.layoutRoot.addWidget(self.frameSidebar)
@@ -334,153 +350,140 @@ class Ui_LaporanWindow(object):
         self.lblHeaderInfo.setObjectName("lblHeaderInfo")
         self.layoutHeader.addWidget(self.lblHeaderInfo)
         self.layoutContent.addWidget(self.frameHeader)
-        self.pageLaporan = QtWidgets.QWidget(self.centralwidget)
-        self.pageLaporan.setObjectName("pageLaporan")
-        self.layoutLaporan = QtWidgets.QVBoxLayout(self.pageLaporan)
-        self.layoutLaporan.setContentsMargins(20, 18, 20, 18)
-        self.layoutLaporan.setSpacing(12)
-        self.layoutLaporan.setObjectName("layoutLaporan")
-        self.grpFilterLaporan = QtWidgets.QGroupBox(self.pageLaporan)
-        self.grpFilterLaporan.setObjectName("grpFilterLaporan")
-        self.layoutFilterLaporan = QtWidgets.QHBoxLayout(self.grpFilterLaporan)
-        self.layoutFilterLaporan.setContentsMargins(14, 14, 14, 12)
-        self.layoutFilterLaporan.setSpacing(12)
-        self.layoutFilterLaporan.setObjectName("layoutFilterLaporan")
-        self.lblDariTanggal = QtWidgets.QLabel(self.grpFilterLaporan)
-        self.lblDariTanggal.setObjectName("lblDariTanggal")
-        self.layoutFilterLaporan.addWidget(self.lblDariTanggal)
-        self.dateDari = QtWidgets.QDateEdit(self.grpFilterLaporan)
-        self.dateDari.setMinimumSize(QtCore.QSize(125, 0))
-        self.dateDari.setDate(QtCore.QDate(2026, 1, 1))
-        self.dateDari.setCalendarPopup(True)
-        self.dateDari.setObjectName("dateDari")
-        self.layoutFilterLaporan.addWidget(self.dateDari)
-        self.lblSampaiTanggal = QtWidgets.QLabel(self.grpFilterLaporan)
-        self.lblSampaiTanggal.setObjectName("lblSampaiTanggal")
-        self.layoutFilterLaporan.addWidget(self.lblSampaiTanggal)
-        self.dateSampai = QtWidgets.QDateEdit(self.grpFilterLaporan)
-        self.dateSampai.setMinimumSize(QtCore.QSize(125, 0))
-        self.dateSampai.setDate(QtCore.QDate(2026, 12, 31))
-        self.dateSampai.setCalendarPopup(True)
-        self.dateSampai.setObjectName("dateSampai")
-        self.layoutFilterLaporan.addWidget(self.dateSampai)
-        self.lblTipeLaporan = QtWidgets.QLabel(self.grpFilterLaporan)
-        self.lblTipeLaporan.setObjectName("lblTipeLaporan")
-        self.layoutFilterLaporan.addWidget(self.lblTipeLaporan)
-        self.cmbTipeLaporan = QtWidgets.QComboBox(self.grpFilterLaporan)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.cmbTipeLaporan.sizePolicy().hasHeightForWidth())
-        self.cmbTipeLaporan.setSizePolicy(sizePolicy)
-        self.cmbTipeLaporan.setMinimumSize(QtCore.QSize(180, 0))
-        self.cmbTipeLaporan.setObjectName("cmbTipeLaporan")
-        self.cmbTipeLaporan.addItem("")
-        self.cmbTipeLaporan.addItem("")
-        self.cmbTipeLaporan.addItem("")
-        self.cmbTipeLaporan.addItem("")
-        self.layoutFilterLaporan.addWidget(self.cmbTipeLaporan)
-        self.btnTampilkanLaporan = QtWidgets.QPushButton(self.grpFilterLaporan)
-        self.btnTampilkanLaporan.setObjectName("btnTampilkanLaporan")
-        self.layoutFilterLaporan.addWidget(self.btnTampilkanLaporan)
-        self.layoutLaporan.addWidget(self.grpFilterLaporan)
-        self.grpDetailLaporan = QtWidgets.QGroupBox(self.pageLaporan)
-        self.grpDetailLaporan.setObjectName("grpDetailLaporan")
-        self.layoutDetailLaporan = QtWidgets.QVBoxLayout(self.grpDetailLaporan)
-        self.layoutDetailLaporan.setContentsMargins(12, 14, 12, 12)
-        self.layoutDetailLaporan.setObjectName("layoutDetailLaporan")
-        self.tblLaporan = QtWidgets.QTableWidget(self.grpDetailLaporan)
-        self.tblLaporan.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
-        self.tblLaporan.setAlternatingRowColors(True)
-        self.tblLaporan.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
-        self.tblLaporan.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
-        self.tblLaporan.setObjectName("tblLaporan")
-        self.tblLaporan.setColumnCount(7)
-        self.tblLaporan.setRowCount(0)
+        self.pageTransaksi = QtWidgets.QWidget(self.centralwidget)
+        self.pageTransaksi.setObjectName("pageTransaksi")
+        self.layoutTransaksi = QtWidgets.QVBoxLayout(self.pageTransaksi)
+        self.layoutTransaksi.setContentsMargins(20, 18, 20, 18)
+        self.layoutTransaksi.setSpacing(12)
+        self.layoutTransaksi.setObjectName("layoutTransaksi")
+        self.grpFilterTransaksi = QtWidgets.QGroupBox(self.pageTransaksi)
+        self.grpFilterTransaksi.setObjectName("grpFilterTransaksi")
+        self.layoutFilterTransaksi = QtWidgets.QHBoxLayout(self.grpFilterTransaksi)
+        self.layoutFilterTransaksi.setContentsMargins(14, 14, 14, 12)
+        self.layoutFilterTransaksi.setSpacing(10)
+        self.layoutFilterTransaksi.setObjectName("layoutFilterTransaksi")
+        self.lblTrxDari = QtWidgets.QLabel(self.grpFilterTransaksi)
+        self.lblTrxDari.setObjectName("lblTrxDari")
+        self.layoutFilterTransaksi.addWidget(self.lblTrxDari)
+        self.dateTransaksiDari = QtWidgets.QDateEdit(self.grpFilterTransaksi)
+        self.dateTransaksiDari.setMinimumSize(QtCore.QSize(125, 0))
+        self.dateTransaksiDari.setDate(QtCore.QDate(2026, 1, 1))
+        self.dateTransaksiDari.setCalendarPopup(True)
+        self.dateTransaksiDari.setObjectName("dateTransaksiDari")
+        self.layoutFilterTransaksi.addWidget(self.dateTransaksiDari)
+        self.lblTrxSampai = QtWidgets.QLabel(self.grpFilterTransaksi)
+        self.lblTrxSampai.setObjectName("lblTrxSampai")
+        self.layoutFilterTransaksi.addWidget(self.lblTrxSampai)
+        self.dateTransaksiSampai = QtWidgets.QDateEdit(self.grpFilterTransaksi)
+        self.dateTransaksiSampai.setMinimumSize(QtCore.QSize(125, 0))
+        self.dateTransaksiSampai.setDate(QtCore.QDate(2026, 12, 31))
+        self.dateTransaksiSampai.setCalendarPopup(True)
+        self.dateTransaksiSampai.setObjectName("dateTransaksiSampai")
+        self.layoutFilterTransaksi.addWidget(self.dateTransaksiSampai)
+        self.cmbJenisTransaksi = QtWidgets.QComboBox(self.grpFilterTransaksi)
+        self.cmbJenisTransaksi.setMinimumSize(QtCore.QSize(130, 0))
+        self.cmbJenisTransaksi.setObjectName("cmbJenisTransaksi")
+        self.cmbJenisTransaksi.addItem("")
+        self.cmbJenisTransaksi.addItem("")
+        self.cmbJenisTransaksi.addItem("")
+        self.layoutFilterTransaksi.addWidget(self.cmbJenisTransaksi)
+        self.txtCariTransaksi = QtWidgets.QLineEdit(self.grpFilterTransaksi)
+        self.txtCariTransaksi.setObjectName("txtCariTransaksi")
+        self.layoutFilterTransaksi.addWidget(self.txtCariTransaksi)
+        self.btnFilterTransaksi = QtWidgets.QPushButton(self.grpFilterTransaksi)
+        icon6 = QtGui.QIcon()
+        icon6.addFile("images/icon_cari.png")
+        self.btnFilterTransaksi.setIcon(icon6)
+        self.btnFilterTransaksi.setIconSize(QtCore.QSize(16, 16))
+        self.btnFilterTransaksi.setObjectName("btnFilterTransaksi")
+        self.layoutFilterTransaksi.addWidget(self.btnFilterTransaksi)
+        self.layoutTransaksi.addWidget(self.grpFilterTransaksi)
+        self.tblTransaksi = QtWidgets.QTableWidget(self.pageTransaksi)
+        self.tblTransaksi.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
+        self.tblTransaksi.setAlternatingRowColors(True)
+        self.tblTransaksi.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
+        self.tblTransaksi.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
+        self.tblTransaksi.setObjectName("tblTransaksi")
+        self.tblTransaksi.setColumnCount(8)
+        self.tblTransaksi.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(0, item)
+        self.tblTransaksi.setHorizontalHeaderItem(0, item)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(1, item)
+        self.tblTransaksi.setHorizontalHeaderItem(1, item)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(2, item)
+        self.tblTransaksi.setHorizontalHeaderItem(2, item)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(3, item)
+        self.tblTransaksi.setHorizontalHeaderItem(3, item)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(4, item)
+        self.tblTransaksi.setHorizontalHeaderItem(4, item)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(5, item)
+        self.tblTransaksi.setHorizontalHeaderItem(5, item)
         item = QtWidgets.QTableWidgetItem()
-        self.tblLaporan.setHorizontalHeaderItem(6, item)
-        self.tblLaporan.horizontalHeader().setDefaultSectionSize(130)
-        self.tblLaporan.horizontalHeader().setStretchLastSection(True)
-        self.layoutDetailLaporan.addWidget(self.tblLaporan)
-        self.layoutLaporan.addWidget(self.grpDetailLaporan)
-        self.layoutLaporanBottom = QtWidgets.QHBoxLayout()
-        self.layoutLaporanBottom.setSpacing(10)
-        self.layoutLaporanBottom.setObjectName("layoutLaporanBottom")
-        self.lblRingkasanLaporan = QtWidgets.QLabel(self.pageLaporan)
-        self.lblRingkasanLaporan.setStyleSheet("font-weight: bold; color: #1B3B36;")
-        self.lblRingkasanLaporan.setObjectName("lblRingkasanLaporan")
-        self.layoutLaporanBottom.addWidget(self.lblRingkasanLaporan)
-        spacerItem2 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-        self.layoutLaporanBottom.addItem(spacerItem2)
-        self.layoutLaporan.addLayout(self.layoutLaporanBottom)
-        self.layoutContent.addWidget(self.pageLaporan)
+        self.tblTransaksi.setHorizontalHeaderItem(6, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblTransaksi.setHorizontalHeaderItem(7, item)
+        self.tblTransaksi.horizontalHeader().setDefaultSectionSize(118)
+        self.tblTransaksi.horizontalHeader().setStretchLastSection(True)
+        self.layoutTransaksi.addWidget(self.tblTransaksi)
+        self.lblTotalTransaksi = QtWidgets.QLabel(self.pageTransaksi)
+        self.lblTotalTransaksi.setObjectName("lblTotalTransaksi")
+        self.layoutTransaksi.addWidget(self.lblTotalTransaksi)
+        self.layoutContent.addWidget(self.pageTransaksi)
         self.layoutRoot.addLayout(self.layoutContent)
-        LaporanWindow.setCentralWidget(self.centralwidget)
+        TransaksiSimpananWindow.setCentralWidget(self.centralwidget)
 
-        self.retranslateUi(LaporanWindow)
-        QtCore.QMetaObject.connectSlotsByName(LaporanWindow)
+        self.retranslateUi(TransaksiSimpananWindow)
+        QtCore.QMetaObject.connectSlotsByName(TransaksiSimpananWindow)
 
-    def retranslateUi(self, LaporanWindow):
+    def retranslateUi(self, TransaksiSimpananWindow):
         _translate = QtCore.QCoreApplication.translate
-        LaporanWindow.setWindowTitle(_translate("LaporanWindow", "Sistem Informasi Koperasi Simpan Pinjam - Laporan"))
-        self.lblAppTitle.setText(_translate("LaporanWindow", "KOPERASI"))
-        self.lblAppSubtitle.setText(_translate("LaporanWindow", "Simpan Pinjam • Admin"))
-        self.btnNavDashboard.setText(_translate("LaporanWindow", "Dashboard"))
-        self.btnNavUser.setText(_translate("LaporanWindow", "Kelola User"))
-        self.btnNavParameter.setText(_translate("LaporanWindow", "Bunga && Denda"))
-        self.btnNavLaporan.setText(_translate("LaporanWindow", "Laporan"))
-        self.btnNavTransaksi.setText(_translate("LaporanWindow", "Transaksi Simpanan"))
-        self.lblUserInfo.setText(_translate("LaporanWindow", "Login sebagai: Admin"))
-        self.btnLogout.setText(_translate("LaporanWindow", "Logout"))
-        self.lblPageTitle.setText(_translate("LaporanWindow", "Laporan Keuangan"))
-        self.lblHeaderInfo.setText(_translate("LaporanWindow", "Sistem Informasi Koperasi Simpan Pinjam"))
-        self.grpFilterLaporan.setTitle(_translate("LaporanWindow", "Periode && Jenis Laporan"))
-        self.lblDariTanggal.setText(_translate("LaporanWindow", "Dari"))
-        self.dateDari.setDisplayFormat(_translate("LaporanWindow", "dd-MMM-yyyy"))
-        self.lblSampaiTanggal.setText(_translate("LaporanWindow", "Sampai"))
-        self.dateSampai.setDisplayFormat(_translate("LaporanWindow", "dd-MMM-yyyy"))
-        self.lblTipeLaporan.setText(_translate("LaporanWindow", "Tipe Laporan"))
-        self.cmbTipeLaporan.setItemText(0, _translate("LaporanWindow", "Laporan Anggota"))
-        self.cmbTipeLaporan.setItemText(1, _translate("LaporanWindow", "Laporan Simpanan"))
-        self.cmbTipeLaporan.setItemText(2, _translate("LaporanWindow", "Laporan Pinjaman"))
-        self.cmbTipeLaporan.setItemText(3, _translate("LaporanWindow", "Laporan Angsuran"))
-        self.btnTampilkanLaporan.setText(_translate("LaporanWindow", "Tampilkan"))
-        self.btnTampilkanLaporan.setProperty("btnType", _translate("LaporanWindow", "primary"))
-        self.grpDetailLaporan.setTitle(_translate("LaporanWindow", "Detail Laporan"))
-        item = self.tblLaporan.horizontalHeaderItem(0)
-        item.setText(_translate("LaporanWindow", "No"))
-        item = self.tblLaporan.horizontalHeaderItem(1)
-        item.setText(_translate("LaporanWindow", "Tanggal"))
-        item = self.tblLaporan.horizontalHeaderItem(2)
-        item.setText(_translate("LaporanWindow", "Kode / ID"))
-        item = self.tblLaporan.horizontalHeaderItem(3)
-        item.setText(_translate("LaporanWindow", "Nama Anggota"))
-        item = self.tblLaporan.horizontalHeaderItem(4)
-        item.setText(_translate("LaporanWindow", "Keterangan"))
-        item = self.tblLaporan.horizontalHeaderItem(5)
-        item.setText(_translate("LaporanWindow", "Nominal"))
-        item = self.tblLaporan.horizontalHeaderItem(6)
-        item.setText(_translate("LaporanWindow", "Status"))
-        self.lblRingkasanLaporan.setText(_translate("LaporanWindow", "Total Data: 0  |  Total Nominal: Rp 0"))
+        TransaksiSimpananWindow.setWindowTitle(_translate("TransaksiSimpananWindow", "Sistem Informasi Koperasi Simpan Pinjam - Transaksi Simpanan"))
+        self.lblAppTitle.setText(_translate("TransaksiSimpananWindow", "KOPERASI"))
+        self.lblAppSubtitle.setText(_translate("TransaksiSimpananWindow", "Simpan Pinjam • Admin"))
+        self.btnNavDashboard.setText(_translate("TransaksiSimpananWindow", "Dashboard"))
+        self.btnNavUser.setText(_translate("TransaksiSimpananWindow", "Kelola User"))
+        self.btnNavParameter.setText(_translate("TransaksiSimpananWindow", "Bunga && Denda"))
+        self.btnNavLaporan.setText(_translate("TransaksiSimpananWindow", "Laporan"))
+        self.btnNavTransaksi.setText(_translate("TransaksiSimpananWindow", "Transaksi Simpanan"))
+        self.lblUserInfo.setText(_translate("TransaksiSimpananWindow", "Login sebagai: Admin"))
+        self.btnLogout.setText(_translate("TransaksiSimpananWindow", "Logout"))
+        self.lblPageTitle.setText(_translate("TransaksiSimpananWindow", "Transaksi Simpanan"))
+        self.lblHeaderInfo.setText(_translate("TransaksiSimpananWindow", "Sistem Informasi Koperasi Simpan Pinjam"))
+        self.grpFilterTransaksi.setTitle(_translate("TransaksiSimpananWindow", "Filter Riwayat Transaksi Simpanan (Mode Lihat Admin)"))
+        self.lblTrxDari.setText(_translate("TransaksiSimpananWindow", "Dari"))
+        self.dateTransaksiDari.setDisplayFormat(_translate("TransaksiSimpananWindow", "dd-MMM-yyyy"))
+        self.lblTrxSampai.setText(_translate("TransaksiSimpananWindow", "Sampai"))
+        self.dateTransaksiSampai.setDisplayFormat(_translate("TransaksiSimpananWindow", "dd-MMM-yyyy"))
+        self.cmbJenisTransaksi.setItemText(0, _translate("TransaksiSimpananWindow", "Semua Jenis"))
+        self.cmbJenisTransaksi.setItemText(1, _translate("TransaksiSimpananWindow", "Setoran"))
+        self.cmbJenisTransaksi.setItemText(2, _translate("TransaksiSimpananWindow", "Penarikan"))
+        self.txtCariTransaksi.setPlaceholderText(_translate("TransaksiSimpananWindow", "Cari ID atau nama anggota..."))
+        self.btnFilterTransaksi.setText(_translate("TransaksiSimpananWindow", "Tampilkan"))
+        self.btnFilterTransaksi.setProperty("btnType", _translate("TransaksiSimpananWindow", "primary"))
+        item = self.tblTransaksi.horizontalHeaderItem(0)
+        item.setText(_translate("TransaksiSimpananWindow", "ID Transaksi"))
+        item = self.tblTransaksi.horizontalHeaderItem(1)
+        item.setText(_translate("TransaksiSimpananWindow", "Tanggal"))
+        item = self.tblTransaksi.horizontalHeaderItem(2)
+        item.setText(_translate("TransaksiSimpananWindow", "ID Anggota"))
+        item = self.tblTransaksi.horizontalHeaderItem(3)
+        item.setText(_translate("TransaksiSimpananWindow", "Nama Anggota"))
+        item = self.tblTransaksi.horizontalHeaderItem(4)
+        item.setText(_translate("TransaksiSimpananWindow", "Jenis Transaksi"))
+        item = self.tblTransaksi.horizontalHeaderItem(5)
+        item.setText(_translate("TransaksiSimpananWindow", "Nominal"))
+        item = self.tblTransaksi.horizontalHeaderItem(6)
+        item.setText(_translate("TransaksiSimpananWindow", "Saldo Akhir"))
+        item = self.tblTransaksi.horizontalHeaderItem(7)
+        item.setText(_translate("TransaksiSimpananWindow", "Petugas"))
+        self.lblTotalTransaksi.setText(_translate("TransaksiSimpananWindow", "Total Transaksi: 0  |  Total Setoran: Rp 0  |  Total Penarikan: Rp 0"))
 
 
 if __name__ == "__main__":
     import sys
     app = QtWidgets.QApplication(sys.argv)
-    LaporanWindow = QtWidgets.QMainWindow()
-    ui = Ui_LaporanWindow()
-    ui.setupUi(LaporanWindow)
-    LaporanWindow.show()
+    TransaksiSimpananWindow = QtWidgets.QMainWindow()
+    ui = Ui_TransaksiSimpananWindow()
+    ui.setupUi(TransaksiSimpananWindow)
+    TransaksiSimpananWindow.show()
     sys.exit(app.exec_())

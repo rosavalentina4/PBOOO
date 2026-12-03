@@ -230,6 +230,15 @@ class Ui_DialogProfilAnggota(object):
         self.layoutProfilBody.addLayout(self.layoutProfilButtons)
         self.layoutProfilRoot.addLayout(self.layoutProfilBody)
 
+        # Icon tombol (folder images sejajar dengan folder anggota)
+        icon_btnTutupProfil = QtGui.QIcon()
+        icon_btnTutupProfil.addFile("../images/icon_tutup.png")
+        self.btnTutupProfil.setIcon(icon_btnTutupProfil)
+        self.btnTutupProfil.setIconSize(QtCore.QSize(16, 16))
+        icon_btnSimpanPassword = QtGui.QIcon()
+        icon_btnSimpanPassword.addFile("../images/icon_simpan.png")
+        self.btnSimpanPassword.setIcon(icon_btnSimpanPassword)
+        self.btnSimpanPassword.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogProfilAnggota)
         QtCore.QMetaObject.connectSlotsByName(DialogProfilAnggota)
 

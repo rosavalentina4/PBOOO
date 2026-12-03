@@ -343,6 +343,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Dashboard &amp;&amp; Saldo</string>
          </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_dashboard.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -362,6 +371,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Pengajuan Pinjaman</string>
          </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_verifikasi.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -378,6 +396,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Riwayat Transaksi</string>
          </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_transaksi.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -393,6 +420,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnNavAngsuran">
          <property name="text">
           <string>Jadwal Angsuran</string>
+         </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_angsuran.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -429,6 +465,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnLogout">
          <property name="text">
           <string>Logout</string>
+         </property>
+         <property name="icon">
+          <iconset>../images/icon_logout.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
         </widget>
        </item>
@@ -583,6 +628,15 @@ QPushButton[btnType="neutral"]:hover {
                <property name="text">
                 <string>Profil Saya</string>
                </property>
+               <property name="icon">
+                <iconset>../images/icon_nav_user.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
+               </property>
                <property name="btnType" stdset="0">
                 <string>neutral</string>
                </property>
@@ -593,6 +647,15 @@ QPushButton[btnType="neutral"]:hover {
                <property name="text">
                 <string>Simulasi Pinjaman</string>
                </property>
+               <property name="icon">
+                <iconset>../images/icon_hitung_denda.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
+               </property>
                <property name="btnType" stdset="0">
                 <string>secondary</string>
                </property>
@@ -602,6 +665,15 @@ QPushButton[btnType="neutral"]:hover {
               <widget class="QPushButton" name="btnRefreshDashboard">
                <property name="text">
                 <string>Muat Ulang</string>
+               </property>
+               <property name="icon">
+                <iconset>../images/icon_refresh.png</iconset>
+               </property>
+               <property name="iconSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
                </property>
                <property name="btnType" stdset="0">
                 <string>neutral</string>
@@ -972,6 +1044,15 @@ QPushButton[btnType="neutral"]:hover {
                  <property name="text">
                   <string>+ Ajukan Pinjaman Baru</string>
                  </property>
+                 <property name="icon">
+                  <iconset>../images/icon_ajukan.png</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>16</width>
+                   <height>16</height>
+                  </size>
+                 </property>
                  <property name="btnType" stdset="0">
                   <string>primary</string>
                  </property>
@@ -1067,6 +1148,15 @@ QPushButton[btnType="neutral"]:hover {
                   <widget class="QPushButton" name="btnDashLihatSemuaAngsuran">
                    <property name="text">
                     <string>Lihat Semua Jadwal Angsuran</string>
+                   </property>
+                   <property name="icon">
+                    <iconset>../images/icon_cari.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
                    </property>
                    <property name="btnType" stdset="0">
                     <string>neutral</string>
@@ -1174,6 +1264,15 @@ QPushButton[btnType="neutral"]:hover {
                  <property name="text">
                   <string>Lihat Semua Riwayat Transaksi</string>
                  </property>
+                 <property name="icon">
+                  <iconset>../images/icon_cari.png</iconset>
+                 </property>
+                 <property name="iconSize">
+                  <size>
+                   <width>16</width>
+                   <height>16</height>
+                  </size>
+                 </property>
                  <property name="btnType" stdset="0">
                   <string>neutral</string>
                  </property>
@@ -1256,6 +1355,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Cari / Muat Ulang</string>
               </property>
+              <property name="icon">
+               <iconset>../images/icon_cari.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>neutral</string>
               </property>
@@ -1266,6 +1374,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Hitung Simulasi</string>
               </property>
+              <property name="icon">
+               <iconset>../images/icon_hitung_denda.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>secondary</string>
               </property>
@@ -1275,6 +1392,15 @@ QPushButton[btnType="neutral"]:hover {
              <widget class="QPushButton" name="btnTambahPengajuan">
               <property name="text">
                <string>+ Ajukan Pinjaman</string>
+              </property>
+              <property name="icon">
+               <iconset>../images/icon_ajukan.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
               </property>
               <property name="btnType" stdset="0">
                <string>primary</string>
@@ -1518,6 +1644,15 @@ QPushButton[btnType="neutral"]:hover {
                    <property name="text">
                     <string>Lihat Detail</string>
                    </property>
+                   <property name="icon">
+                    <iconset>../images/icon_cari.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
+                   </property>
                    <property name="btnType" stdset="0">
                     <string>neutral</string>
                    </property>
@@ -1528,6 +1663,15 @@ QPushButton[btnType="neutral"]:hover {
                    <property name="text">
                     <string>Ubah Pengajuan</string>
                    </property>
+                   <property name="icon">
+                    <iconset>../images/icon_ubah.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
+                   </property>
                    <property name="btnType" stdset="0">
                     <string>secondary</string>
                    </property>
@@ -1537,6 +1681,15 @@ QPushButton[btnType="neutral"]:hover {
                   <widget class="QPushButton" name="btnBatalkanPengajuan">
                    <property name="text">
                     <string>Batalkan Pengajuan</string>
+                   </property>
+                   <property name="icon">
+                    <iconset>../images/icon_tolak.png</iconset>
+                   </property>
+                   <property name="iconSize">
+                    <size>
+                     <width>16</width>
+                     <height>16</height>
+                    </size>
                    </property>
                    <property name="btnType" stdset="0">
                     <string>danger</string>
@@ -1831,6 +1984,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Filter</string>
               </property>
+              <property name="icon">
+               <iconset>../images/icon_cek.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>primary</string>
               </property>
@@ -1840,6 +2002,15 @@ QPushButton[btnType="neutral"]:hover {
              <widget class="QPushButton" name="btnResetTransaksi">
               <property name="text">
                <string>Reset</string>
+              </property>
+              <property name="icon">
+               <iconset>../images/icon_reset.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
               </property>
               <property name="btnType" stdset="0">
                <string>neutral</string>
@@ -1934,6 +2105,15 @@ QPushButton[btnType="neutral"]:hover {
              <widget class="QPushButton" name="btnDetailTransaksi">
               <property name="text">
                <string>Lihat Detail Transaksi</string>
+              </property>
+              <property name="icon">
+               <iconset>../images/icon_cek.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
               </property>
               <property name="btnType" stdset="0">
                <string>secondary</string>
@@ -2204,6 +2384,15 @@ QPushButton[btnType="neutral"]:hover {
               <property name="text">
                <string>Muat Ulang</string>
               </property>
+              <property name="icon">
+               <iconset>../images/icon_refresh.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
+              </property>
               <property name="btnType" stdset="0">
                <string>neutral</string>
               </property>
@@ -2213,6 +2402,15 @@ QPushButton[btnType="neutral"]:hover {
              <widget class="QPushButton" name="btnDetailAngsuran">
               <property name="text">
                <string>Detail Angsuran &amp;&amp; Denda</string>
+              </property>
+              <property name="icon">
+               <iconset>../images/icon_cek.png</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>16</width>
+                <height>16</height>
+               </size>
               </property>
               <property name="btnType" stdset="0">
                <string>secondary</string>

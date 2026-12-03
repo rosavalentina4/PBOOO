@@ -365,7 +365,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Dashboard &amp;&amp; Saldo</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_nav_dashboard.png</iconset>
+          <iconset>../images/icon_nav_dashboard.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -390,7 +390,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Pengajuan Pinjaman</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_nav_pengajuan.png</iconset>
+          <iconset>../images/icon_nav_verifikasi.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -418,7 +418,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Riwayat Transaksi</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_nav_riwayat.png</iconset>
+          <iconset>../images/icon_nav_transaksi.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -443,7 +443,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Jadwal Angsuran</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_nav_jadwal.png</iconset>
+          <iconset>../images/icon_nav_angsuran.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -488,7 +488,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Logout</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_logout.png</iconset>
+          <iconset>../images/icon_logout.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -626,7 +626,7 @@ QPushButton[btnType="neutral"]:hover {
               <string>Cari / Muat Ulang</string>
              </property>
              <property name="icon">
-              <iconset>images/icon_cari.png</iconset>
+              <iconset>../images/icon_cari.png</iconset>
              </property>
              <property name="iconSize">
               <size>
@@ -719,7 +719,7 @@ QPushButton[btnType="neutral"]:hover {
               <string>Lihat Detail</string>
              </property>
              <property name="icon">
-              <iconset>images/icon_cek.png</iconset>
+              <iconset>../images/icon_cek.png</iconset>
              </property>
              <property name="iconSize">
               <size>
@@ -751,7 +751,7 @@ QPushButton[btnType="neutral"]:hover {
               <string>Tambah</string>
              </property>
              <property name="icon">
-              <iconset>images/icon_tambah.png</iconset>
+              <iconset>../images/icon_tambah.png</iconset>
              </property>
              <property name="iconSize">
               <size>
@@ -770,7 +770,7 @@ QPushButton[btnType="neutral"]:hover {
               <string>Ubah</string>
              </property>
              <property name="icon">
-              <iconset>images/icon_ubah.png</iconset>
+              <iconset>../images/icon_ubah.png</iconset>
              </property>
              <property name="iconSize">
               <size>
@@ -789,7 +789,7 @@ QPushButton[btnType="neutral"]:hover {
               <string>Hapus</string>
              </property>
              <property name="icon">
-              <iconset>images/icon_hapus.png</iconset>
+              <iconset>../images/icon_hapus.png</iconset>
              </property>
              <property name="iconSize">
               <size>

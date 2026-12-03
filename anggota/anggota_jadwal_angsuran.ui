@@ -327,6 +327,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Dashboard &amp;&amp; Saldo</string>
          </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_dashboard.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -342,6 +351,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnNavPengajuan">
          <property name="text">
           <string>Pengajuan Pinjaman</string>
+         </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_verifikasi.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -359,6 +377,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Riwayat Transaksi</string>
          </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_transaksi.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -374,6 +401,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnNavJadwal">
          <property name="text">
           <string>Jadwal Angsuran</string>
+         </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_angsuran.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -413,6 +449,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnLogout">
          <property name="text">
           <string>Logout</string>
+         </property>
+         <property name="icon">
+          <iconset>../images/icon_logout.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
         </widget>
        </item>
@@ -708,6 +753,15 @@ QPushButton[btnType="neutral"]:hover {
             <widget class="QPushButton" name="btnRefreshJadwal">
              <property name="text">
               <string>Cari / Muat Ulang</string>
+             </property>
+             <property name="icon">
+              <iconset>../images/icon_cari.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
              </property>
              <property name="btnType" stdset="0">
               <string>neutral</string>

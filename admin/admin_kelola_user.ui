@@ -331,21 +331,20 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Dashboard</string>
          </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="autoExclusive">
-          <bool>true</bool>
-         </property>
          <property name="icon">
-          <iconset>
-           <normaloff>icons/dashboard.png</normaloff>icons/dashboard.png</iconset>
+          <iconset>../images/icon_nav_dashboard.png</iconset>
          </property>
          <property name="iconSize">
           <size>
            <width>18</width>
            <height>18</height>
           </size>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
          </property>
          <property name="navButton" stdset="0">
           <bool>true</bool>
@@ -357,6 +356,15 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Kelola User</string>
          </property>
+         <property name="icon">
+          <iconset>../images/icon_nav_user.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
          <property name="checkable">
           <bool>true</bool>
          </property>
@@ -365,16 +373,6 @@ QPushButton[btnType="neutral"]:hover {
          </property>
          <property name="autoExclusive">
           <bool>true</bool>
-         </property>
-         <property name="icon">
-          <iconset>
-           <normaloff>icons/user.png</normaloff>icons/user.png</iconset>
-         </property>
-         <property name="iconSize">
-          <size>
-           <width>18</width>
-           <height>18</height>
-          </size>
          </property>
          <property name="navButton" stdset="0">
           <bool>true</bool>
@@ -386,21 +384,20 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Bunga &amp;&amp; Denda</string>
          </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="autoExclusive">
-          <bool>true</bool>
-         </property>
          <property name="icon">
-          <iconset>
-           <normaloff>icons/percent.png</normaloff>icons/percent.png</iconset>
+          <iconset>../images/icon_nav_parameter.png</iconset>
          </property>
          <property name="iconSize">
           <size>
            <width>18</width>
            <height>18</height>
           </size>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
          </property>
          <property name="navButton" stdset="0">
           <bool>true</bool>
@@ -412,21 +409,20 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Laporan</string>
          </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="autoExclusive">
-          <bool>true</bool>
-         </property>
          <property name="icon">
-          <iconset>
-           <normaloff>icons/laporan.png</normaloff>icons/laporan.png</iconset>
+          <iconset>../images/icon_nav_laporan.png</iconset>
          </property>
          <property name="iconSize">
           <size>
            <width>18</width>
            <height>18</height>
           </size>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
          </property>
          <property name="navButton" stdset="0">
           <bool>true</bool>
@@ -438,21 +434,20 @@ QPushButton[btnType="neutral"]:hover {
          <property name="text">
           <string>Transaksi Simpanan</string>
          </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="autoExclusive">
-          <bool>true</bool>
-         </property>
          <property name="icon">
-          <iconset>
-           <normaloff>icons/transaksi.png</normaloff>icons/transaksi.png</iconset>
+          <iconset>../images/icon_nav_transaksi.png</iconset>
          </property>
          <property name="iconSize">
           <size>
            <width>18</width>
            <height>18</height>
           </size>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
          </property>
          <property name="navButton" stdset="0">
           <bool>true</bool>
@@ -485,8 +480,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Logout</string>
          </property>
          <property name="icon">
-          <iconset>
-           <normaloff>icons/logout.png</normaloff>icons/logout.png</iconset>
+          <iconset>../images/icon_logout.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -619,13 +613,12 @@ QPushButton[btnType="neutral"]:hover {
               <string>Cari / Muat Ulang</string>
              </property>
              <property name="icon">
-              <iconset>
-               <normaloff>icons/search.png</normaloff>icons/search.png</iconset>
+              <iconset>../images/icon_cari.png</iconset>
              </property>
              <property name="iconSize">
               <size>
-               <width>18</width>
-               <height>18</height>
+               <width>16</width>
+               <height>16</height>
               </size>
              </property>
              <property name="btnType" stdset="0">
@@ -870,13 +863,12 @@ QPushButton[btnType="neutral"]:hover {
                    <string>Tambah</string>
                   </property>
                   <property name="icon">
-                   <iconset>
-                    <normaloff>icons/tambah.png</normaloff>icons/tambah.png</iconset>
+                   <iconset>../images/icon_tambah.png</iconset>
                   </property>
                   <property name="iconSize">
                    <size>
-                    <width>18</width>
-                    <height>18</height>
+                    <width>16</width>
+                    <height>16</height>
                    </size>
                   </property>
                   <property name="btnType" stdset="0">
@@ -890,13 +882,12 @@ QPushButton[btnType="neutral"]:hover {
                    <string>Ubah</string>
                   </property>
                   <property name="icon">
-                   <iconset>
-                    <normaloff>icons/ubah.png</normaloff>icons/ubah.png</iconset>
+                   <iconset>../images/icon_ubah.png</iconset>
                   </property>
                   <property name="iconSize">
                    <size>
-                    <width>18</width>
-                    <height>18</height>
+                    <width>16</width>
+                    <height>16</height>
                    </size>
                   </property>
                   <property name="btnType" stdset="0">
@@ -910,13 +901,12 @@ QPushButton[btnType="neutral"]:hover {
                    <string>Hapus</string>
                   </property>
                   <property name="icon">
-                   <iconset>
-                    <normaloff>icons/hapus.png</normaloff>icons/hapus.png</iconset>
+                   <iconset>../images/icon_hapus.png</iconset>
                   </property>
                   <property name="iconSize">
                    <size>
-                    <width>18</width>
-                    <height>18</height>
+                    <width>16</width>
+                    <height>16</height>
                    </size>
                   </property>
                   <property name="btnType" stdset="0">
@@ -930,13 +920,12 @@ QPushButton[btnType="neutral"]:hover {
                    <string>Reset</string>
                   </property>
                   <property name="icon">
-                   <iconset>
-                    <normaloff>icons/reset.png</normaloff>icons/reset.png</iconset>
+                   <iconset>../images/icon_reset.png</iconset>
                   </property>
                   <property name="iconSize">
                    <size>
-                    <width>18</width>
-                    <height>18</height>
+                    <width>16</width>
+                    <height>16</height>
                    </size>
                   </property>
                   <property name="btnType" stdset="0">

@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>DialogBatalPengajuan</class>
- <widget class="QDialog" name="DialogBatalPengajuan">
+ <class>DialogProfilAnggota</class>
+ <widget class="QDialog" name="DialogProfilAnggota">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>560</width>
-    <height>430</height>
+    <width>540</width>
+    <height>650</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>520</width>
-    <height>400</height>
+    <width>500</width>
+    <height>610</height>
    </size>
   </property>
   <property name="windowTitle">
-   <string>Batalkan Pengajuan Pinjaman</string>
+   <string>Profil Anggota</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QDialog {
     background-color: #F2F6F5;
-    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-family: &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, Arial, sans-serif;
     color: #1E2D2B;
     font-size: 13px;
 }
@@ -61,11 +61,6 @@ QGroupBox::title {
     color: #1F4E46;
 }
 
-QLabel#lblPeringatanBatal {
-    color: #9E3030;
-    font-size: 12px;
-}
-
 QLabel {
     color: #1E2D2B;
 }
@@ -79,18 +74,18 @@ QLineEdit, QPlainTextEdit {
     font-size: 13px;
 }
 
-QPlainTextEdit:focus {
+QLineEdit:focus, QPlainTextEdit:focus {
     border: 1px solid #2A7B6F;
     background-color: #FFFFFF;
 }
 
-QLineEdit:read-only {
+QLineEdit:read-only, QPlainTextEdit:read-only {
     background-color: #EEF3F1;
     color: #5C706C;
 }
 
-QPushButton[btnType="danger"] {
-    background-color: #C24141;
+QPushButton[btnType=&quot;primary&quot;] {
+    background-color: #266D61;
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
@@ -99,11 +94,11 @@ QPushButton[btnType="danger"] {
     font-weight: bold;
 }
 
-QPushButton[btnType="danger"]:hover {
-    background-color: #9E3030;
+QPushButton[btnType=&quot;primary&quot;]:hover {
+    background-color: #1F5B51;
 }
 
-QPushButton[btnType="neutral"] {
+QPushButton[btnType=&quot;neutral&quot;] {
     background-color: #EDF3F1;
     color: #2B423E;
     border: 1px solid #C8D7D3;
@@ -112,11 +107,11 @@ QPushButton[btnType="neutral"] {
     margin: 3px;
 }
 
-QPushButton[btnType="neutral"]:hover {
+QPushButton[btnType=&quot;neutral&quot;]:hover {
     background-color: #DFEAE6;
 }</string>
   </property>
-  <layout class="QVBoxLayout" name="layoutBatalRoot">
+  <layout class="QVBoxLayout" name="layoutProfilRoot">
    <property name="spacing">
     <number>0</number>
    </property>
@@ -156,17 +151,14 @@ QPushButton[btnType="neutral"]:hover {
       <item>
        <widget class="QLabel" name="lblDialogTitle">
         <property name="text">
-         <string>Batalkan Pengajuan Pinjaman</string>
+         <string>Profil &amp;&amp; Keamanan Akun Anggota</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QLabel" name="lblDialogSubtitle">
         <property name="text">
-         <string>Konfirmasi pembatalan pengajuan pinjaman yang sedang menunggu verifikasi.</string>
-        </property>
-        <property name="wordWrap">
-         <bool>true</bool>
+         <string>Lihat informasi keanggotaan dan ubah password akun Anda.</string>
         </property>
        </widget>
       </item>
@@ -174,7 +166,7 @@ QPushButton[btnType="neutral"]:hover {
     </widget>
    </item>
    <item>
-    <layout class="QVBoxLayout" name="layoutBatalBody">
+    <layout class="QVBoxLayout" name="layoutProfilBody">
      <property name="spacing">
       <number>12</number>
      </property>
@@ -191,11 +183,11 @@ QPushButton[btnType="neutral"]:hover {
       <number>18</number>
      </property>
      <item>
-      <widget class="QGroupBox" name="grpKonfirmasiBatal">
+      <widget class="QGroupBox" name="grpDataAnggotaProfil">
        <property name="title">
-        <string>Detail Pengajuan yang Akan Dibatalkan</string>
+        <string>Data Anggota</string>
        </property>
-       <layout class="QFormLayout" name="formBatal">
+       <layout class="QFormLayout" name="formProfilData">
         <property name="fieldGrowthPolicy">
          <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
         </property>
@@ -209,7 +201,7 @@ QPushButton[btnType="neutral"]:hover {
          <number>16</number>
         </property>
         <property name="verticalSpacing">
-         <number>12</number>
+         <number>10</number>
         </property>
         <property name="leftMargin">
          <number>14</number>
@@ -224,56 +216,98 @@ QPushButton[btnType="neutral"]:hover {
          <number>14</number>
         </property>
         <item row="0" column="0">
-         <widget class="QLabel" name="lblBatalId">
+         <widget class="QLabel" name="lblProfilId">
           <property name="text">
-           <string>ID Pengajuan</string>
+           <string>ID Anggota</string>
           </property>
          </widget>
         </item>
         <item row="0" column="1">
-         <widget class="QLineEdit" name="txtBatalId">
+         <widget class="QLineEdit" name="txtProfilId">
           <property name="readOnly">
            <bool>true</bool>
           </property>
          </widget>
         </item>
         <item row="1" column="0">
-         <widget class="QLabel" name="lblBatalJumlah">
+         <widget class="QLabel" name="lblProfilNama">
           <property name="text">
-           <string>Jumlah Pinjaman</string>
+           <string>Nama Lengkap</string>
           </property>
          </widget>
         </item>
         <item row="1" column="1">
-         <widget class="QLineEdit" name="txtBatalJumlah">
+         <widget class="QLineEdit" name="txtProfilNama">
           <property name="readOnly">
            <bool>true</bool>
           </property>
          </widget>
         </item>
         <item row="2" column="0">
-         <widget class="QLabel" name="lblBatalAlasan">
+         <widget class="QLabel" name="lblProfilNik">
           <property name="text">
-           <string>Alasan Pembatalan</string>
+           <string>NIK</string>
           </property>
          </widget>
         </item>
         <item row="2" column="1">
-         <widget class="QPlainTextEdit" name="txtBatalAlasan">
+         <widget class="QLineEdit" name="txtProfilNik">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="lblProfilTelp">
+          <property name="text">
+           <string>No. Telepon</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
+         <widget class="QLineEdit" name="txtProfilTelp">
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="lblProfilAlamat">
+          <property name="text">
+           <string>Alamat</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QPlainTextEdit" name="txtProfilAlamat">
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>76</height>
+            <height>56</height>
            </size>
           </property>
           <property name="maximumSize">
            <size>
             <width>16777215</width>
-            <height>76</height>
+            <height>56</height>
            </size>
           </property>
-          <property name="placeholderText">
-           <string>Tuliskan alasan pembatalan (opsional)...</string>
+          <property name="readOnly">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="lblProfilStatus">
+          <property name="text">
+           <string>Status Keanggotaan</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QLineEdit" name="txtProfilStatus">
+          <property name="readOnly">
+           <bool>true</bool>
           </property>
          </widget>
         </item>
@@ -281,17 +315,94 @@ QPushButton[btnType="neutral"]:hover {
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="lblPeringatanBatal">
-       <property name="text">
-        <string>Perhatian: Pengajuan yang sudah dibatalkan tidak dapat diajukan ulang dengan ID yang sama.</string>
+      <widget class="QGroupBox" name="grpUbahPassword">
+       <property name="title">
+        <string>Ubah Password</string>
        </property>
-       <property name="wordWrap">
-        <bool>true</bool>
-       </property>
+       <layout class="QFormLayout" name="formUbahPassword">
+        <property name="fieldGrowthPolicy">
+         <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+        </property>
+        <property name="labelAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+        </property>
+        <property name="formAlignment">
+         <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+        </property>
+        <property name="horizontalSpacing">
+         <number>16</number>
+        </property>
+        <property name="verticalSpacing">
+         <number>10</number>
+        </property>
+        <property name="leftMargin">
+         <number>14</number>
+        </property>
+        <property name="topMargin">
+         <number>16</number>
+        </property>
+        <property name="rightMargin">
+         <number>14</number>
+        </property>
+        <property name="bottomMargin">
+         <number>14</number>
+        </property>
+        <item row="0" column="0">
+         <widget class="QLabel" name="lblPassLama">
+          <property name="text">
+           <string>Password Lama</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="txtPassLama">
+          <property name="echoMode">
+           <enum>QLineEdit::Normal</enum>
+          </property>
+          <property name="placeholderText">
+           <string>Masukkan password saat ini</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="lblPassBaru">
+          <property name="text">
+           <string>Password Baru</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="txtPassBaru">
+          <property name="echoMode">
+           <enum>QLineEdit::Normal</enum>
+          </property>
+          <property name="placeholderText">
+           <string>Masukkan password baru</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="lblPassKonfirmasi">
+          <property name="text">
+           <string>Konfirmasi Password</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QLineEdit" name="txtPassKonfirmasi">
+          <property name="echoMode">
+           <enum>QLineEdit::Normal</enum>
+          </property>
+          <property name="placeholderText">
+           <string>Ulangi password baru</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="layoutBatalButtons">
+      <layout class="QHBoxLayout" name="layoutProfilButtons">
        <property name="spacing">
         <number>14</number>
        </property>
@@ -299,7 +410,7 @@ QPushButton[btnType="neutral"]:hover {
         <number>6</number>
        </property>
        <item>
-        <spacer name="spacerBatalButtons">
+        <spacer name="spacerProfilButtons">
          <property name="orientation">
           <enum>Qt::Horizontal</enum>
          </property>
@@ -312,12 +423,12 @@ QPushButton[btnType="neutral"]:hover {
         </spacer>
        </item>
        <item>
-        <widget class="QPushButton" name="btnKembaliBatal">
+        <widget class="QPushButton" name="btnTutupProfil">
          <property name="text">
-          <string>Kembali</string>
+          <string>Tutup</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_kembali.png</iconset>
+          <iconset>../images/icon_tutup.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -331,12 +442,12 @@ QPushButton[btnType="neutral"]:hover {
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="btnKonfirmasiBatal">
+        <widget class="QPushButton" name="btnSimpanPassword">
          <property name="text">
-          <string>Ya, Batalkan Pengajuan</string>
+          <string>Simpan Password</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_tolak.png</iconset>
+          <iconset>../images/icon_simpan.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -345,7 +456,7 @@ QPushButton[btnType="neutral"]:hover {
           </size>
          </property>
          <property name="btnType" stdset="0">
-          <string>danger</string>
+          <string>primary</string>
          </property>
         </widget>
        </item>

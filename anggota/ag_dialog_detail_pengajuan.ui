@@ -414,7 +414,7 @@ QPushButton[btnType="neutral"]:hover {
           <string>Tutup</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_tutup.png</iconset>
+          <iconset>../images/icon_tutup.png</iconset>
          </property>
          <property name="iconSize">
           <size>

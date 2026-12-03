@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>DialogUbahPengajuan</class>
- <widget class="QDialog" name="DialogUbahPengajuan">
+ <class>DialogTambahPengajuan</class>
+ <widget class="QDialog" name="DialogTambahPengajuan">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -17,7 +17,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Ubah Pengajuan Pinjaman</string>
+   <string>Ajukan Pinjaman Baru</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QDialog {
@@ -65,7 +65,7 @@ QLabel {
     color: #1E2D2B;
 }
 
-QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit {
+QLineEdit, QComboBox, QDateEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit {
     background-color: #F9FBFA;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
@@ -74,7 +74,7 @@ QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QPlainTextEdit {
     font-size: 13px;
 }
 
-QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QPlainTextEdit:focus {
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus, QPlainTextEdit:focus {
     border: 1px solid #2A7B6F;
     background-color: #FFFFFF;
 }
@@ -82,20 +82,6 @@ QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QPlainTe
 QLineEdit:read-only {
     background-color: #EEF3F1;
     color: #5C706C;
-}
-
-QPushButton[btnType="secondary"] {
-    background-color: #2A6F8E;
-    color: #FFFFFF;
-    border: none;
-    border-radius: 5px;
-    padding: 8px 18px;
-    margin: 4px;
-    font-weight: bold;
-}
-
-QPushButton[btnType="secondary"]:hover {
-    background-color: #215973;
 }
 
 QPushButton[btnType="primary"] {
@@ -112,6 +98,20 @@ QPushButton[btnType="primary"]:hover {
     background-color: #1F5B51;
 }
 
+QPushButton[btnType="secondary"] {
+    background-color: #2A6F8E;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    margin: 4px;
+    font-weight: bold;
+}
+
+QPushButton[btnType="secondary"]:hover {
+    background-color: #215973;
+}
+
 QPushButton[btnType="neutral"] {
     background-color: #EDF3F1;
     color: #2B423E;
@@ -125,7 +125,7 @@ QPushButton[btnType="neutral"]:hover {
     background-color: #DFEAE6;
 }</string>
   </property>
-  <layout class="QVBoxLayout" name="layoutUbahPengajuanRoot">
+  <layout class="QVBoxLayout" name="layoutTambahPengajuanRoot">
    <property name="spacing">
     <number>0</number>
    </property>
@@ -165,14 +165,14 @@ QPushButton[btnType="neutral"]:hover {
       <item>
        <widget class="QLabel" name="lblDialogTitle">
         <property name="text">
-         <string>Ubah Pengajuan Pinjaman</string>
+         <string>Ajukan Pinjaman Baru</string>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QLabel" name="lblDialogSubtitle">
         <property name="text">
-         <string>Perubahan hanya dapat dilakukan selama status masih Menunggu Verifikasi.</string>
+         <string>Lengkapi data pengajuan dan cek simulasi angsuran sebelum mengirim.</string>
         </property>
        </widget>
       </item>
@@ -180,7 +180,7 @@ QPushButton[btnType="neutral"]:hover {
     </widget>
    </item>
    <item>
-    <layout class="QVBoxLayout" name="layoutUbahPengajuanBody">
+    <layout class="QVBoxLayout" name="layoutTambahPengajuanBody">
      <property name="spacing">
       <number>16</number>
      </property>
@@ -197,11 +197,11 @@ QPushButton[btnType="neutral"]:hover {
       <number>18</number>
      </property>
      <item>
-      <widget class="QGroupBox" name="grpUbahDataPengajuan">
+      <widget class="QGroupBox" name="grpDataPengajuan">
        <property name="title">
-        <string>Edit Data Pengajuan</string>
+        <string>Data Pengajuan Pinjaman</string>
        </property>
-       <layout class="QFormLayout" name="formUbahPengajuan">
+       <layout class="QFormLayout" name="formTambahPengajuan">
         <property name="fieldGrowthPolicy">
          <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
         </property>
@@ -230,42 +230,48 @@ QPushButton[btnType="neutral"]:hover {
          <number>14</number>
         </property>
         <item row="0" column="0">
-         <widget class="QLabel" name="lblUbahId">
+         <widget class="QLabel" name="lblTambahId">
           <property name="text">
            <string>ID Pengajuan</string>
           </property>
          </widget>
         </item>
         <item row="0" column="1">
-         <widget class="QLineEdit" name="txtUbahId">
+         <widget class="QLineEdit" name="txtTambahId">
           <property name="readOnly">
            <bool>true</bool>
+          </property>
+          <property name="placeholderText">
+           <string>Otomatis</string>
           </property>
          </widget>
         </item>
         <item row="1" column="0">
-         <widget class="QLabel" name="lblUbahTanggal">
+         <widget class="QLabel" name="lblTambahTanggal">
           <property name="text">
            <string>Tanggal Pengajuan</string>
           </property>
          </widget>
         </item>
         <item row="1" column="1">
-         <widget class="QLineEdit" name="txtUbahTanggal">
-          <property name="readOnly">
+         <widget class="QDateEdit" name="dtTambahTanggal">
+          <property name="calendarPopup">
            <bool>true</bool>
+          </property>
+          <property name="displayFormat">
+           <string>dd/MM/yyyy</string>
           </property>
          </widget>
         </item>
         <item row="2" column="0">
-         <widget class="QLabel" name="lblUbahJenis">
+         <widget class="QLabel" name="lblTambahJenis">
           <property name="text">
            <string>Jenis / Parameter</string>
           </property>
          </widget>
         </item>
         <item row="2" column="1">
-         <widget class="QComboBox" name="cmbUbahJenis">
+         <widget class="QComboBox" name="cmbTambahJenis">
           <item>
            <property name="text">
             <string>Pinjaman Reguler</string>
@@ -284,28 +290,31 @@ QPushButton[btnType="neutral"]:hover {
          </widget>
         </item>
         <item row="3" column="0">
-         <widget class="QLabel" name="lblUbahBunga">
+         <widget class="QLabel" name="lblTambahBunga">
           <property name="text">
            <string>Suku Bunga / Bln</string>
           </property>
          </widget>
         </item>
         <item row="3" column="1">
-         <widget class="QLineEdit" name="txtUbahBunga">
+         <widget class="QLineEdit" name="txtTambahBunga">
+          <property name="text">
+           <string>1.50 %</string>
+          </property>
           <property name="readOnly">
            <bool>true</bool>
           </property>
          </widget>
         </item>
         <item row="4" column="0">
-         <widget class="QLabel" name="lblUbahJumlah">
+         <widget class="QLabel" name="lblTambahJumlah">
           <property name="text">
            <string>Jumlah Pinjaman</string>
           </property>
          </widget>
         </item>
         <item row="4" column="1">
-         <widget class="QDoubleSpinBox" name="spnUbahJumlah">
+         <widget class="QDoubleSpinBox" name="spnTambahJumlah">
           <property name="prefix">
            <string>Rp </string>
           </property>
@@ -321,17 +330,20 @@ QPushButton[btnType="neutral"]:hover {
           <property name="singleStep">
            <double>500000.000000000000000</double>
           </property>
+          <property name="value">
+           <double>5000000.000000000000000</double>
+          </property>
          </widget>
         </item>
         <item row="5" column="0">
-         <widget class="QLabel" name="lblUbahTenor">
+         <widget class="QLabel" name="lblTambahTenor">
           <property name="text">
            <string>Tenor (Bulan)</string>
           </property>
          </widget>
         </item>
         <item row="5" column="1">
-         <widget class="QSpinBox" name="spnUbahTenor">
+         <widget class="QSpinBox" name="spnTambahTenor">
           <property name="suffix">
            <string> bulan</string>
           </property>
@@ -341,17 +353,20 @@ QPushButton[btnType="neutral"]:hover {
           <property name="maximum">
            <number>120</number>
           </property>
+          <property name="value">
+           <number>12</number>
+          </property>
          </widget>
         </item>
         <item row="6" column="0">
-         <widget class="QLabel" name="lblUbahKeperluan">
+         <widget class="QLabel" name="lblTambahKeperluan">
           <property name="text">
            <string>Keperluan Pinjaman</string>
           </property>
          </widget>
         </item>
         <item row="6" column="1">
-         <widget class="QPlainTextEdit" name="txtUbahKeperluan">
+         <widget class="QPlainTextEdit" name="txtTambahKeperluan">
           <property name="minimumSize">
            <size>
             <width>0</width>
@@ -364,17 +379,20 @@ QPushButton[btnType="neutral"]:hover {
             <height>72</height>
            </size>
           </property>
+          <property name="placeholderText">
+           <string>Tuliskan tujuan / keperluan pengajuan pinjaman...</string>
+          </property>
          </widget>
         </item>
        </layout>
       </widget>
      </item>
      <item>
-      <widget class="QGroupBox" name="grpUbahSimulasi">
+      <widget class="QGroupBox" name="grpRingkasanSimulasiTambah">
        <property name="title">
-        <string>Estimasi Angsuran Baru</string>
+        <string>Ringkasan Simulasi Angsuran</string>
        </property>
-       <layout class="QVBoxLayout" name="layoutUbahSimulasi">
+       <layout class="QVBoxLayout" name="layoutSimulasiTambah">
         <property name="spacing">
          <number>10</number>
         </property>
@@ -391,7 +409,7 @@ QPushButton[btnType="neutral"]:hover {
          <number>14</number>
         </property>
         <item>
-         <layout class="QFormLayout" name="formUbahSimulasi">
+         <layout class="QFormLayout" name="formSimulasiTambah">
           <property name="fieldGrowthPolicy">
            <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
           </property>
@@ -408,14 +426,14 @@ QPushButton[btnType="neutral"]:hover {
            <number>10</number>
           </property>
           <item row="0" column="0">
-           <widget class="QLabel" name="lblUbahEstAngsuran">
+           <widget class="QLabel" name="lblEstAngsuranPerBulan">
             <property name="text">
              <string>Estimasi Angsuran / Bln</string>
             </property>
            </widget>
           </item>
           <item row="0" column="1">
-           <widget class="QLineEdit" name="txtUbahEstAngsuran">
+           <widget class="QLineEdit" name="txtTambahEstAngsuran">
             <property name="text">
              <string>Rp 0</string>
             </property>
@@ -425,14 +443,14 @@ QPushButton[btnType="neutral"]:hover {
            </widget>
           </item>
           <item row="1" column="0">
-           <widget class="QLabel" name="lblUbahEstTotal">
+           <widget class="QLabel" name="lblEstTotalBayar">
             <property name="text">
              <string>Estimasi Total Pengembalian</string>
             </property>
            </widget>
           </item>
           <item row="1" column="1">
-           <widget class="QLineEdit" name="txtUbahEstTotal">
+           <widget class="QLineEdit" name="txtTambahEstTotal">
             <property name="text">
              <string>Rp 0</string>
             </property>
@@ -444,7 +462,7 @@ QPushButton[btnType="neutral"]:hover {
          </layout>
         </item>
         <item>
-         <layout class="QHBoxLayout" name="layoutUbahHitungBtn">
+         <layout class="QHBoxLayout" name="layoutSimulasiTambahBtn">
           <property name="spacing">
            <number>14</number>
           </property>
@@ -452,7 +470,7 @@ QPushButton[btnType="neutral"]:hover {
            <number>6</number>
           </property>
           <item>
-           <spacer name="spacerUbahHitung">
+           <spacer name="spacerSimulasiTambah">
             <property name="orientation">
              <enum>Qt::Horizontal</enum>
             </property>
@@ -465,12 +483,12 @@ QPushButton[btnType="neutral"]:hover {
            </spacer>
           </item>
           <item>
-           <widget class="QPushButton" name="btnHitungUlangPengajuan">
+           <widget class="QPushButton" name="btnHitungSimulasiTambah">
             <property name="text">
-             <string>Hitung Ulang Simulasi</string>
+             <string>Hitung Simulasi</string>
             </property>
             <property name="icon">
-             <iconset>images/icon_hitung_denda.png</iconset>
+             <iconset>../images/icon_hitung_denda.png</iconset>
             </property>
             <property name="iconSize">
              <size>
@@ -480,12 +498,12 @@ QPushButton[btnType="neutral"]:hover {
             </property>
             <property name="minimumSize">
              <size>
-              <width>210</width>
+              <width>180</width>
               <height>40</height>
              </size>
             </property>
             <property name="btnType" stdset="0">
-             <string>primary</string>
+             <string>secondary</string>
             </property>
            </widget>
           </item>
@@ -495,7 +513,7 @@ QPushButton[btnType="neutral"]:hover {
       </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="layoutUbahButtons">
+      <layout class="QHBoxLayout" name="layoutTambahButtons">
        <property name="spacing">
         <number>16</number>
        </property>
@@ -503,7 +521,7 @@ QPushButton[btnType="neutral"]:hover {
         <number>8</number>
        </property>
        <item>
-        <spacer name="spacerUbahButtons">
+        <spacer name="spacerTambahButtons">
          <property name="orientation">
           <enum>Qt::Horizontal</enum>
          </property>
@@ -516,12 +534,12 @@ QPushButton[btnType="neutral"]:hover {
         </spacer>
        </item>
        <item>
-        <widget class="QPushButton" name="btnBatalUbah">
+        <widget class="QPushButton" name="btnBatalTambah">
          <property name="text">
           <string>Batal</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_tutup.png</iconset>
+          <iconset>../images/icon_tutup.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -541,12 +559,12 @@ QPushButton[btnType="neutral"]:hover {
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="btnSimpanUbah">
+        <widget class="QPushButton" name="btnKirimPengajuan">
          <property name="text">
-          <string>Simpan Perubahan</string>
+          <string>Kirim Pengajuan</string>
          </property>
          <property name="icon">
-          <iconset>images/icon_simpan.png</iconset>
+          <iconset>../images/icon_ajukan.png</iconset>
          </property>
          <property name="iconSize">
           <size>
@@ -556,12 +574,12 @@ QPushButton[btnType="neutral"]:hover {
          </property>
          <property name="minimumSize">
           <size>
-           <width>180</width>
+           <width>170</width>
            <height>40</height>
           </size>
          </property>
          <property name="btnType" stdset="0">
-          <string>secondary</string>
+          <string>primary</string>
          </property>
         </widget>
        </item>
