@@ -1,0 +1,301 @@
+import calendar
+from datetime import date, datetime
+from model.connectiondb import get_connection
+
+
+def _tambah_bulan(tgl_awal, jumlah_bulan):
+    """Tambah jumlah_bulan ke objek date dengan aman (menjaga akhir bulan)."""
+    bulan_total = tgl_awal.month - 1 + jumlah_bulan
+    tahun = tgl_awal.year + bulan_total // 12
+    bulan = bulan_total % 12 + 1
+    hari_maks = calendar.monthrange(tahun, bulan)[1]
+    hari = min(tgl_awal.day, hari_maks)
+    return date(tahun, bulan, hari)
+
+
+class PengajuanPinjaman:
+    """Model untuk tabel pengajuan_pinjaman serta proses persetujuan menjadi pinjaman + jadwal angsuran."""
+
+    def select_data_tabel(self, status="Semua Status", keyword="", id_anggota=None):
+        """Ambil daftar pengajuan pinjaman untuk Petugas atau Anggota tertentu."""
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            sql = (
+                "SELECT pg.id_pengajuan, pg.kode_pengajuan, pg.id_anggota, a.kode_anggota, "
+                "u.nama_lengkap AS nama_anggota, pg.id_parameter, pr.nama_parameter, "
+                "pg.tanggal_pengajuan, pg.jumlah, pg.tenor, pg.suku_bunga, "
+                "pg.est_angsuran, pg.est_total_kembali, pg.keperluan, pg.status, "
+                "pg.id_petugas, pg.tanggal_verifikasi, pg.tanggal_mulai_angsuran, "
+                "pg.catatan_petugas, pg.alasan_batal "
+                "FROM pengajuan_pinjaman pg "
+                "JOIN anggota a ON a.id_anggota = pg.id_anggota "
+                "JOIN users u ON u.id_user = a.id_user "
+                "JOIN parameter_pinjaman pr ON pr.id_parameter = pg.id_parameter "
+                "WHERE 1=1"
+            )
+            params = []
+
+            if id_anggota is not None:
+                sql += " AND pg.id_anggota = %s"
+                params.append(int(id_anggota))
+
+            st = str(status or "").strip().lower()
+            if st == "menunggu verifikasi":
+                st = "menunggu"
+            if st in ("menunggu", "disetujui", "ditolak", "dibatalkan"):
+                sql += " AND pg.status = %s"
+                params.append(st)
+
+            kw = str(keyword or "").strip()
+            if kw:
+                sql += (
+                    " AND (pg.kode_pengajuan LIKE %s OR u.nama_lengkap LIKE %s "
+                    "OR a.kode_anggota LIKE %s OR pg.keperluan LIKE %s OR pr.nama_parameter LIKE %s)"
+                )
+                like = f"%{kw}%"
+                params.extend([like, like, like, like, like])
+
+            sql += " ORDER BY pg.tanggal_pengajuan DESC, pg.id_pengajuan DESC"
+            cursor.execute(sql, tuple(params))
+            return cursor.fetchall()
+        finally:
+            cursor.close()
+            conn.close()
+
+    def get_by_id(self, id_pengajuan):
+        """Ambil satu pengajuan pinjaman lengkap berdasarkan id_pengajuan."""
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            sql = (
+                "SELECT pg.*, a.kode_anggota, u.nama_lengkap AS nama_anggota, "
+                "pr.nama_parameter, pr.tarif_denda, pr.tenor_maks "
+                "FROM pengajuan_pinjaman pg "
+                "JOIN anggota a ON a.id_anggota = pg.id_anggota "
+                "JOIN users u ON u.id_user = a.id_user "
+                "JOIN parameter_pinjaman pr ON pr.id_parameter = pg.id_parameter "
+                "WHERE pg.id_pengajuan = %s LIMIT 1"
+            )
+            cursor.execute(sql, (int(id_pengajuan),))
+            return cursor.fetchone()
+        finally:
+            cursor.close()
+            conn.close()
+
+    def get_terakhir_anggota(self, id_anggota):
+        """Ambil 1 pengajuan pinjaman terbaru milik anggota."""
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute(
+                "SELECT kode_pengajuan, status FROM pengajuan_pinjaman "
+                "WHERE id_anggota = %s ORDER BY id_pengajuan DESC LIMIT 1",
+                (int(id_anggota),),
+            )
+            return cursor.fetchone()
+        finally:
+            cursor.close()
+            conn.close()
+
+    def insert_data(self, id_anggota, id_parameter, tanggal_pengajuan, jumlah, tenor, suku_bunga, est_angsuran, est_total_kembali, keperluan):
+        """Ajukan pinjaman baru dengan status awal menunggu."""
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            sql = (
+                "INSERT INTO pengajuan_pinjaman "
+                "(id_anggota, id_parameter, tanggal_pengajuan, jumlah, tenor, suku_bunga, "
+                "est_angsuran, est_total_kembali, keperluan, status) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, 'menunggu')"
+            )
+            cursor.execute(
+                sql,
+                (
+                    int(id_anggota),
+                    int(id_parameter),
+                    tanggal_pengajuan,
+                    float(jumlah),
+                    int(tenor),
+                    float(suku_bunga),
+                    float(est_angsuran),
+                    float(est_total_kembali),
+                    keperluan.strip(),
+                ),
+            )
+            conn.commit()
+            return cursor.lastrowid
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cursor.close()
+            conn.close()
+
+    def update_data(self, id_pengajuan, id_parameter, jumlah, tenor, suku_bunga, est_angsuran, est_total_kembali, keperluan):
+        """Ubah pengajuan pinjaman (hanya jika status masih menunggu)."""
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            sql = (
+                "UPDATE pengajuan_pinjaman SET id_parameter = %s, jumlah = %s, tenor = %s, "
+                "suku_bunga = %s, est_angsuran = %s, est_total_kembali = %s, keperluan = %s "
+                "WHERE id_pengajuan = %s AND status = 'menunggu'"
+            )
+            cursor.execute(
+                sql,
+                (
+                    int(id_parameter),
+                    float(jumlah),
+                    int(tenor),
+                    float(suku_bunga),
+                    float(est_angsuran),
+                    float(est_total_kembali),
+                    keperluan.strip(),
+                    int(id_pengajuan),
+                ),
+            )
+            if cursor.rowcount == 0:
+                raise ValueError("Pengajuan tidak dapat diubah karena status bukan lagi Menunggu.")
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cursor.close()
+            conn.close()
+
+    def batalkan_data(self, id_pengajuan, alasan_batal=""):
+        """Batalkan pengajuan pinjaman yang berstatus menunggu."""
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            sql = (
+                "UPDATE pengajuan_pinjaman SET status = 'dibatalkan', alasan_batal = %s "
+                "WHERE id_pengajuan = %s AND status = 'menunggu'"
+            )
+            cursor.execute(sql, (alasan_batal.strip() or None, int(id_pengajuan)))
+            if cursor.rowcount == 0:
+                raise ValueError("Hanya pengajuan berstatus Menunggu yang dapat dibatalkan.")
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cursor.close()
+            conn.close()
+
+    def setujui_pengajuan(self, id_pengajuan, id_petugas, tanggal_mulai_angsuran, catatan_petugas=""):
+        """Setujui pengajuan, buat record pinjaman, dan generate jadwal angsuran bulanan."""
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute(
+                "SELECT pg.*, pr.tarif_denda "
+                "FROM pengajuan_pinjaman pg "
+                "JOIN parameter_pinjaman pr ON pr.id_parameter = pg.id_parameter "
+                "WHERE pg.id_pengajuan = %s LIMIT 1",
+                (int(id_pengajuan),),
+            )
+            pg = cursor.fetchone()
+            if not pg:
+                raise ValueError("Data pengajuan tidak ditemukan.")
+            if pg["status"] != "menunggu":
+                raise ValueError("Hanya pengajuan berstatus Menunggu yang dapat disetujui.")
+
+            if isinstance(tanggal_mulai_angsuran, str):
+                tgl_mulai = datetime.strptime(tanggal_mulai_angsuran, "%Y-%m-%d").date()
+            else:
+                tgl_mulai = tanggal_mulai_angsuran
+
+            hari_ini = date.today().isoformat()
+            jumlah = float(pg["jumlah"])
+            tenor = int(pg["tenor"])
+            suku_bunga = float(pg["suku_bunga"])
+            tarif_denda = float(pg["tarif_denda"])
+
+            pokok_bln = round(jumlah / tenor, 2)
+            bunga_bln = round(jumlah * (suku_bunga / 100.0), 2)
+            angsuran_bln = round(pokok_bln + bunga_bln, 2)
+            total_kewajiban = round(jumlah + (bunga_bln * tenor), 2)
+
+            cursor.execute(
+                "UPDATE pengajuan_pinjaman "
+                "SET status = 'disetujui', id_petugas = %s, tanggal_verifikasi = %s, "
+                "tanggal_mulai_angsuran = %s, catatan_petugas = %s "
+                "WHERE id_pengajuan = %s",
+                (
+                    int(id_petugas),
+                    hari_ini,
+                    tgl_mulai.isoformat(),
+                    catatan_petugas.strip() or None,
+                    int(id_pengajuan),
+                ),
+            )
+
+            cursor.execute(
+                "INSERT INTO pinjaman "
+                "(id_pengajuan, id_anggota, jumlah_pinjaman, tenor, suku_bunga, tarif_denda, "
+                "angsuran_per_bulan, total_kewajiban, tanggal_cair, tanggal_mulai_angsuran, status) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, 'aktif')",
+                (
+                    int(id_pengajuan),
+                    int(pg["id_anggota"]),
+                    jumlah,
+                    tenor,
+                    suku_bunga,
+                    tarif_denda,
+                    angsuran_bln,
+                    total_kewajiban,
+                    hari_ini,
+                    tgl_mulai.isoformat(),
+                ),
+            )
+            id_pinjaman = cursor.lastrowid
+
+            sisa_pokok = jumlah
+            for ke in range(1, tenor + 1):
+                if ke == tenor:
+                    pokok_ke = round(sisa_pokok, 2)
+                else:
+                    pokok_ke = pokok_bln
+                    sisa_pokok = round(sisa_pokok - pokok_ke, 2)
+
+                tgl_tempo = _tambah_bulan(tgl_mulai, ke - 1)
+                cursor.execute(
+                    "INSERT INTO angsuran "
+                    "(id_pinjaman, angsuran_ke, tgl_jatuh_tempo, nominal_pokok, nominal_bunga, status) "
+                    "VALUES (%s, %s, %s, %s, %s, 'belum_lunas')",
+                    (id_pinjaman, ke, tgl_tempo.isoformat(), pokok_ke, bunga_bln),
+                )
+
+            conn.commit()
+            return id_pinjaman
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cursor.close()
+            conn.close()
+
+    def tolak_pengajuan(self, id_pengajuan, id_petugas, catatan_petugas):
+        """Tolak pengajuan pinjaman berstatus menunggu beserta alasan penolakan."""
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            hari_ini = date.today().isoformat()
+            cursor.execute(
+                "UPDATE pengajuan_pinjaman "
+                "SET status = 'ditolak', id_petugas = %s, tanggal_verifikasi = %s, catatan_petugas = %s "
+                "WHERE id_pengajuan = %s AND status = 'menunggu'",
+                (int(id_petugas), hari_ini, catatan_petugas.strip(), int(id_pengajuan)),
+            )
+            if cursor.rowcount == 0:
+                raise ValueError("Hanya pengajuan berstatus Menunggu yang dapat ditolak.")
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cursor.close()
+            conn.close()
