@@ -56,6 +56,8 @@ class Ui_PetugasDataAnggotaWindow(object):
 "    border-radius: 6px;\n"
 "    text-align: left;\n"
 "    padding: 10px 14px;\n"
+"    margin-top: 3px;\n"
+"    margin-bottom: 3px;\n"
 "    font-size: 13px;\n"
 "    font-weight: 500;\n"
 "}\n"
@@ -78,6 +80,7 @@ class Ui_PetugasDataAnggotaWindow(object):
 "    border: 1px solid #30665D;\n"
 "    border-radius: 6px;\n"
 "    padding: 9px 14px;\n"
+"    margin-top: 8px;\n"
 "    font-size: 13px;\n"
 "    font-weight: bold;\n"
 "}\n"
@@ -195,7 +198,8 @@ class Ui_PetugasDataAnggotaWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -208,7 +212,8 @@ class Ui_PetugasDataAnggotaWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -221,7 +226,8 @@ class Ui_PetugasDataAnggotaWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -234,7 +240,8 @@ class Ui_PetugasDataAnggotaWindow(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -253,7 +260,7 @@ class Ui_PetugasDataAnggotaWindow(object):
         self.frameSidebar.setObjectName("frameSidebar")
         self.layoutSidebar = QtWidgets.QVBoxLayout(self.frameSidebar)
         self.layoutSidebar.setContentsMargins(14, 20, 14, 16)
-        self.layoutSidebar.setSpacing(6)
+        self.layoutSidebar.setSpacing(12)
         self.layoutSidebar.setObjectName("layoutSidebar")
         self.lblAppTitle = QtWidgets.QLabel(self.frameSidebar)
         self.lblAppTitle.setObjectName("lblAppTitle")
@@ -334,7 +341,7 @@ class Ui_PetugasDataAnggotaWindow(object):
         self.layoutDataAnggota.setSpacing(12)
         self.layoutDataAnggota.setObjectName("layoutDataAnggota")
         self.layoutAnggotaToolbar = QtWidgets.QHBoxLayout()
-        self.layoutAnggotaToolbar.setSpacing(8)
+        self.layoutAnggotaToolbar.setSpacing(14)
         self.layoutAnggotaToolbar.setObjectName("layoutAnggotaToolbar")
         self.txtCariAnggota = QtWidgets.QLineEdit(self.pageDataAnggota)
         self.txtCariAnggota.setObjectName("txtCariAnggota")
@@ -456,7 +463,9 @@ class Ui_PetugasDataAnggotaWindow(object):
         spacerItem2 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormAnggotaWrap.addItem(spacerItem2)
         self.layoutAnggotaButtons = QtWidgets.QGridLayout()
-        self.layoutAnggotaButtons.setSpacing(8)
+        self.layoutAnggotaButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutAnggotaButtons.setHorizontalSpacing(14)
+        self.layoutAnggotaButtons.setVerticalSpacing(12)
         self.layoutAnggotaButtons.setObjectName("layoutAnggotaButtons")
         self.btnTambahAnggota = QtWidgets.QPushButton(self.grpFormAnggota)
         self.btnTambahAnggota.setObjectName("btnTambahAnggota")

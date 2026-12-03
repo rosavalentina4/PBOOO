@@ -56,6 +56,8 @@ class Ui_PetugasMainWindow(object):
 "    border-radius: 6px;\n"
 "    text-align: left;\n"
 "    padding: 10px 14px;\n"
+"    margin-top: 3px;\n"
+"    margin-bottom: 3px;\n"
 "    font-size: 13px;\n"
 "    font-weight: 500;\n"
 "}\n"
@@ -78,6 +80,7 @@ class Ui_PetugasMainWindow(object):
 "    border: 1px solid #30665D;\n"
 "    border-radius: 6px;\n"
 "    padding: 9px 14px;\n"
+"    margin-top: 8px;\n"
 "    font-size: 13px;\n"
 "    font-weight: bold;\n"
 "}\n"
@@ -195,7 +198,8 @@ class Ui_PetugasMainWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -208,7 +212,8 @@ class Ui_PetugasMainWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -221,7 +226,8 @@ class Ui_PetugasMainWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -234,7 +240,8 @@ class Ui_PetugasMainWindow(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -253,7 +260,7 @@ class Ui_PetugasMainWindow(object):
         self.frameSidebar.setObjectName("frameSidebar")
         self.layoutSidebar = QtWidgets.QVBoxLayout(self.frameSidebar)
         self.layoutSidebar.setContentsMargins(14, 20, 14, 16)
-        self.layoutSidebar.setSpacing(6)
+        self.layoutSidebar.setSpacing(12)
         self.layoutSidebar.setObjectName("layoutSidebar")
         self.lblAppTitle = QtWidgets.QLabel(self.frameSidebar)
         self.lblAppTitle.setObjectName("lblAppTitle")
@@ -434,6 +441,7 @@ class Ui_PetugasMainWindow(object):
         self.layoutDashboardTable.setSpacing(10)
         self.layoutDashboardTable.setObjectName("layoutDashboardTable")
         self.layoutDashboardFilter = QtWidgets.QHBoxLayout()
+        self.layoutDashboardFilter.setSpacing(12)
         self.layoutDashboardFilter.setObjectName("layoutDashboardFilter")
         self.lblDashInfo = QtWidgets.QLabel(self.grpDashboardRingkasan)
         self.lblDashInfo.setObjectName("lblDashInfo")
@@ -484,7 +492,7 @@ class Ui_PetugasMainWindow(object):
         self.layoutDataAnggota.setSpacing(12)
         self.layoutDataAnggota.setObjectName("layoutDataAnggota")
         self.layoutAnggotaToolbar = QtWidgets.QHBoxLayout()
-        self.layoutAnggotaToolbar.setSpacing(10)
+        self.layoutAnggotaToolbar.setSpacing(14)
         self.layoutAnggotaToolbar.setObjectName("layoutAnggotaToolbar")
         self.txtCariAnggota = QtWidgets.QLineEdit(self.pageDataAnggota)
         self.txtCariAnggota.setObjectName("txtCariAnggota")
@@ -615,7 +623,9 @@ class Ui_PetugasMainWindow(object):
         spacerItem3 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormAnggotaWrap.addItem(spacerItem3)
         self.layoutAnggotaButtons = QtWidgets.QGridLayout()
-        self.layoutAnggotaButtons.setSpacing(8)
+        self.layoutAnggotaButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutAnggotaButtons.setHorizontalSpacing(14)
+        self.layoutAnggotaButtons.setVerticalSpacing(12)
         self.layoutAnggotaButtons.setObjectName("layoutAnggotaButtons")
         self.btnTambahAnggota = QtWidgets.QPushButton(self.grpFormAnggota)
         icon8 = QtGui.QIcon()
@@ -656,7 +666,7 @@ class Ui_PetugasMainWindow(object):
         self.layoutVerifikasi.setSpacing(12)
         self.layoutVerifikasi.setObjectName("layoutVerifikasi")
         self.layoutVerifToolbar = QtWidgets.QHBoxLayout()
-        self.layoutVerifToolbar.setSpacing(10)
+        self.layoutVerifToolbar.setSpacing(14)
         self.layoutVerifToolbar.setObjectName("layoutVerifToolbar")
         self.txtCariPengajuan = QtWidgets.QLineEdit(self.pageVerifikasiPinjaman)
         self.txtCariPengajuan.setObjectName("txtCariPengajuan")
@@ -731,7 +741,7 @@ class Ui_PetugasMainWindow(object):
         self.lblVerifAnggota.setObjectName("lblVerifAnggota")
         self.formVerifikasi.setWidget(1, QtWidgets.QFormLayout.LabelRole, self.lblVerifAnggota)
         self.layoutVerifAnggota = QtWidgets.QHBoxLayout()
-        self.layoutVerifAnggota.setSpacing(8)
+        self.layoutVerifAnggota.setSpacing(10)
         self.layoutVerifAnggota.setObjectName("layoutVerifAnggota")
         self.txtVerifAnggota = QtWidgets.QLineEdit(self.grpDetailPengajuan)
         self.txtVerifAnggota.setReadOnly(True)
@@ -793,7 +803,8 @@ class Ui_PetugasMainWindow(object):
         spacerItem4 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormVerifWrap.addItem(spacerItem4)
         self.layoutVerifButtons = QtWidgets.QHBoxLayout()
-        self.layoutVerifButtons.setSpacing(8)
+        self.layoutVerifButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutVerifButtons.setSpacing(14)
         self.layoutVerifButtons.setObjectName("layoutVerifButtons")
         self.btnSetujuiPinjaman = QtWidgets.QPushButton(self.grpDetailPengajuan)
         icon13 = QtGui.QIcon()
@@ -823,7 +834,7 @@ class Ui_PetugasMainWindow(object):
         self.grpFilterSimpanan.setObjectName("grpFilterSimpanan")
         self.layoutFilterSimpanan = QtWidgets.QHBoxLayout(self.grpFilterSimpanan)
         self.layoutFilterSimpanan.setContentsMargins(14, 14, 14, 12)
-        self.layoutFilterSimpanan.setSpacing(12)
+        self.layoutFilterSimpanan.setSpacing(14)
         self.layoutFilterSimpanan.setObjectName("layoutFilterSimpanan")
         self.lblSimpDari = QtWidgets.QLabel(self.grpFilterSimpanan)
         self.lblSimpDari.setObjectName("lblSimpDari")
@@ -917,7 +928,7 @@ class Ui_PetugasMainWindow(object):
         self.lblSimpIdAnggota.setObjectName("lblSimpIdAnggota")
         self.formSimpanan.setWidget(1, QtWidgets.QFormLayout.LabelRole, self.lblSimpIdAnggota)
         self.layoutCekSaldo = QtWidgets.QHBoxLayout()
-        self.layoutCekSaldo.setSpacing(8)
+        self.layoutCekSaldo.setSpacing(10)
         self.layoutCekSaldo.setObjectName("layoutCekSaldo")
         self.txtSimpananIdAnggota = QtWidgets.QLineEdit(self.grpFormSimpanan)
         self.txtSimpananIdAnggota.setObjectName("txtSimpananIdAnggota")
@@ -980,7 +991,8 @@ class Ui_PetugasMainWindow(object):
         spacerItem5 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormSimpananWrap.addItem(spacerItem5)
         self.layoutSimpananButtons = QtWidgets.QHBoxLayout()
-        self.layoutSimpananButtons.setSpacing(8)
+        self.layoutSimpananButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutSimpananButtons.setSpacing(14)
         self.layoutSimpananButtons.setObjectName("layoutSimpananButtons")
         self.btnSimpanTransaksiSimpanan = QtWidgets.QPushButton(self.grpFormSimpanan)
         icon17 = QtGui.QIcon()
@@ -1005,7 +1017,7 @@ class Ui_PetugasMainWindow(object):
         self.layoutAngsuran.setSpacing(12)
         self.layoutAngsuran.setObjectName("layoutAngsuran")
         self.layoutAngsuranToolbar = QtWidgets.QHBoxLayout()
-        self.layoutAngsuranToolbar.setSpacing(10)
+        self.layoutAngsuranToolbar.setSpacing(14)
         self.layoutAngsuranToolbar.setObjectName("layoutAngsuranToolbar")
         self.txtCariAngsuran = QtWidgets.QLineEdit(self.pageKelolaAngsuran)
         self.txtCariAngsuran.setObjectName("txtCariAngsuran")
@@ -1120,7 +1132,7 @@ class Ui_PetugasMainWindow(object):
         self.lblAngsTerlambat.setObjectName("lblAngsTerlambat")
         self.formAngsuran.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblAngsTerlambat)
         self.layoutHitungDenda = QtWidgets.QHBoxLayout()
-        self.layoutHitungDenda.setSpacing(8)
+        self.layoutHitungDenda.setSpacing(10)
         self.layoutHitungDenda.setObjectName("layoutHitungDenda")
         self.spnHariTerlambat = QtWidgets.QSpinBox(self.grpFormAngsuran)
         self.spnHariTerlambat.setMaximumSize(QtCore.QSize(88, 16777215))
@@ -1167,7 +1179,9 @@ class Ui_PetugasMainWindow(object):
         spacerItem6 = QtWidgets.QSpacerItem(20, 8, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormAngsuranWrap.addItem(spacerItem6)
         self.layoutAngsuranButtons = QtWidgets.QGridLayout()
-        self.layoutAngsuranButtons.setSpacing(8)
+        self.layoutAngsuranButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutAngsuranButtons.setHorizontalSpacing(14)
+        self.layoutAngsuranButtons.setVerticalSpacing(12)
         self.layoutAngsuranButtons.setObjectName("layoutAngsuranButtons")
         self.btnCatatAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
         icon19 = QtGui.QIcon()

@@ -128,7 +128,8 @@ class Ui_DialogSimulasiAngsuran(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -141,7 +142,8 @@ class Ui_DialogSimulasiAngsuran(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -154,7 +156,8 @@ class Ui_DialogSimulasiAngsuran(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -229,6 +232,8 @@ class Ui_DialogSimulasiAngsuran(object):
         self.spnSimTenor.setObjectName("spnSimTenor")
         self.gridSimulasiInput.addWidget(self.spnSimTenor, 1, 3, 1, 1)
         self.layoutSimAksiInput = QtWidgets.QHBoxLayout()
+        self.layoutSimAksiInput.setContentsMargins(-1, 4, -1, -1)
+        self.layoutSimAksiInput.setSpacing(14)
         self.layoutSimAksiInput.setObjectName("layoutSimAksiInput")
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutSimAksiInput.addItem(spacerItem)
@@ -329,7 +334,8 @@ class Ui_DialogSimulasiAngsuran(object):
         self.tblSimulasiAngsuran.verticalHeader().setDefaultSectionSize(34)
         self.layoutSimulasiBody.addWidget(self.tblSimulasiAngsuran)
         self.layoutSimButtons = QtWidgets.QHBoxLayout()
-        self.layoutSimButtons.setSpacing(8)
+        self.layoutSimButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutSimButtons.setSpacing(14)
         self.layoutSimButtons.setObjectName("layoutSimButtons")
         spacerItem1 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutSimButtons.addItem(spacerItem1)

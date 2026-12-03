@@ -56,6 +56,8 @@ class Ui_BungaDendaWindow(object):
 "    border-radius: 6px;\n"
 "    text-align: left;\n"
 "    padding: 10px 14px;\n"
+"    margin-top: 3px;\n"
+"    margin-bottom: 3px;\n"
 "    font-size: 13px;\n"
 "    font-weight: 500;\n"
 "}\n"
@@ -78,6 +80,7 @@ class Ui_BungaDendaWindow(object):
 "    border: 1px solid #30665D;\n"
 "    border-radius: 6px;\n"
 "    padding: 9px 14px;\n"
+"    margin-top: 8px;\n"
 "    font-size: 13px;\n"
 "    font-weight: bold;\n"
 "}\n"
@@ -195,7 +198,8 @@ class Ui_BungaDendaWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -208,7 +212,8 @@ class Ui_BungaDendaWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -221,7 +226,8 @@ class Ui_BungaDendaWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -234,7 +240,8 @@ class Ui_BungaDendaWindow(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -253,7 +260,7 @@ class Ui_BungaDendaWindow(object):
         self.frameSidebar.setObjectName("frameSidebar")
         self.layoutSidebar = QtWidgets.QVBoxLayout(self.frameSidebar)
         self.layoutSidebar.setContentsMargins(14, 20, 14, 16)
-        self.layoutSidebar.setSpacing(6)
+        self.layoutSidebar.setSpacing(12)
         self.layoutSidebar.setObjectName("layoutSidebar")
         self.lblAppTitle = QtWidgets.QLabel(self.frameSidebar)
         self.lblAppTitle.setObjectName("lblAppTitle")
@@ -334,7 +341,7 @@ class Ui_BungaDendaWindow(object):
         self.layoutParameter.setSpacing(12)
         self.layoutParameter.setObjectName("layoutParameter")
         self.layoutParamToolbar = QtWidgets.QHBoxLayout()
-        self.layoutParamToolbar.setSpacing(8)
+        self.layoutParamToolbar.setSpacing(14)
         self.layoutParamToolbar.setObjectName("layoutParamToolbar")
         self.txtCariParam = QtWidgets.QLineEdit(self.pageParameter)
         self.txtCariParam.setObjectName("txtCariParam")
@@ -442,7 +449,9 @@ class Ui_BungaDendaWindow(object):
         spacerItem2 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormParamWrap.addItem(spacerItem2)
         self.layoutParamButtons = QtWidgets.QGridLayout()
-        self.layoutParamButtons.setSpacing(8)
+        self.layoutParamButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutParamButtons.setHorizontalSpacing(14)
+        self.layoutParamButtons.setVerticalSpacing(12)
         self.layoutParamButtons.setObjectName("layoutParamButtons")
         self.btnTambahParam = QtWidgets.QPushButton(self.grpFormParam)
         self.btnTambahParam.setObjectName("btnTambahParam")

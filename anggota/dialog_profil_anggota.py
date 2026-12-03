@@ -85,7 +85,8 @@ class Ui_DialogProfilAnggota(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -98,7 +99,8 @@ class Ui_DialogProfilAnggota(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -214,7 +216,8 @@ class Ui_DialogProfilAnggota(object):
         self.formUbahPassword.setWidget(2, QtWidgets.QFormLayout.FieldRole, self.txtPassKonfirmasi)
         self.layoutProfilBody.addWidget(self.grpUbahPassword)
         self.layoutProfilButtons = QtWidgets.QHBoxLayout()
-        self.layoutProfilButtons.setSpacing(8)
+        self.layoutProfilButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutProfilButtons.setSpacing(14)
         self.layoutProfilButtons.setObjectName("layoutProfilButtons")
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutProfilButtons.addItem(spacerItem)

@@ -14,18 +14,37 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_LoginWindow(object):
     def setupUi(self, LoginWindow):
         LoginWindow.setObjectName("LoginWindow")
-        LoginWindow.resize(880, 520)
-        LoginWindow.setMinimumSize(QtCore.QSize(760, 460))
+        LoginWindow.resize(960, 580)
+        LoginWindow.setMinimumSize(QtCore.QSize(820, 500))
         LoginWindow.setStyleSheet("QWidget#LoginWindow {\n"
-"    background-color: #F2F6F5;\n"
+"    background-color: #EBF1EF;\n"
 "    font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n"
 "    color: #1E2D2B;\n"
 "}\n"
 "\n"
+"/* Container Card Utama */\n"
+"QFrame#frameCard {\n"
+"    background-color: #FFFFFF;\n"
+"    border: 1px solid #D3E0DC;\n"
+"    border-radius: 14px;\n"
+"}\n"
+"\n"
+"/* Panel Kiri (Brand) */\n"
 "QFrame#frameBrand {\n"
 "    background-color: #1F4E46;\n"
-"    border-top-left-radius: 10px;\n"
-"    border-bottom-left-radius: 10px;\n"
+"    border-top-left-radius: 13px;\n"
+"    border-bottom-left-radius: 13px;\n"
+"}\n"
+"\n"
+"QLabel#lblBrandBadge {\n"
+"    background-color: #296359;\n"
+"    color: #A7E3D4;\n"
+"    border: 1px solid #3B7D71;\n"
+"    border-radius: 12px;\n"
+"    padding: 4px 14px;\n"
+"    font-size: 11px;\n"
+"    font-weight: bold;\n"
+"    letter-spacing: 0.5px;\n"
 "}\n"
 "\n"
 "QLabel#lblBrandTitle {\n"
@@ -37,72 +56,76 @@ class Ui_LoginWindow(object):
 "QLabel#lblBrandSubtitle {\n"
 "    color: #CBE2DC;\n"
 "    font-size: 13px;\n"
+"    line-height: 1.4;\n"
 "}\n"
 "\n"
 "QLabel#lblBrandNote {\n"
 "    color: #9FC5BC;\n"
-"    font-size: 12px;\n"
+"    font-size: 11px;\n"
 "}\n"
 "\n"
+"/* Panel Kanan (Form) */\n"
 "QFrame#frameForm {\n"
 "    background-color: #FFFFFF;\n"
-"    border: 1px solid #D9E4E1;\n"
-"    border-top-right-radius: 10px;\n"
-"    border-bottom-right-radius: 10px;\n"
+"    border: none;\n"
+"    border-top-right-radius: 13px;\n"
+"    border-bottom-right-radius: 13px;\n"
 "}\n"
 "\n"
 "QLabel#lblLoginHeader {\n"
 "    color: #1B3B36;\n"
-"    font-size: 20px;\n"
+"    font-size: 23px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
 "QLabel#lblLoginSub {\n"
 "    color: #5C706C;\n"
-"    font-size: 12px;\n"
+"    font-size: 13px;\n"
 "}\n"
 "\n"
-"QLabel.fieldLabel {\n"
+"QLabel[fieldLabel=\"true\"] {\n"
 "    color: #2B423E;\n"
 "    font-size: 12px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
 "QLineEdit, QComboBox {\n"
-"    background-color: #F9FBFA;\n"
-"    border: 1px solid #C8D7D3;\n"
-"    border-radius: 6px;\n"
-"    padding: 8px 10px;\n"
+"    background-color: #F8FBFA;\n"
+"    border: 1.5px solid #C8D7D3;\n"
+"    border-radius: 8px;\n"
+"    padding: 8px 12px;\n"
 "    font-size: 13px;\n"
 "    color: #1E2D2B;\n"
 "}\n"
 "\n"
-"QLineEdit:focus, QComboBox:focus {\n"
-"    border: 1px solid #2A7B6F;\n"
-"    background-color: #FFFFFF;\n"
+"QLineEdit:hover, QComboBox:hover {\n"
+"    border-color: #98B5AE;\n"
 "}\n"
 "\n"
-"QComboBox::drop-down {\n"
-"    border: none;\n"
-"    width: 26px;\n"
+"QLineEdit:focus, QComboBox:focus {\n"
+"    border: 1.5px solid #266D61;\n"
+"    background-color: #FFFFFF;\n"
 "}\n"
 "\n"
 "QCheckBox {\n"
 "    color: #4A615D;\n"
 "    font-size: 12px;\n"
+"    spacing: 8px;\n"
 "}\n"
 "\n"
 "QLabel#lblError {\n"
 "    color: #B91C1C;\n"
 "    font-size: 12px;\n"
+"    font-weight: 500;\n"
 "}\n"
 "\n"
+"/* Tombol */\n"
 "QPushButton#btnLogin {\n"
 "    background-color: #266D61;\n"
 "    color: #FFFFFF;\n"
 "    border: none;\n"
-"    border-radius: 6px;\n"
-"    padding: 10px 16px;\n"
+"    border-radius: 8px;\n"
+"    padding: 10px 20px;\n"
 "    font-size: 13px;\n"
 "    font-weight: bold;\n"
 "}\n"
@@ -112,101 +135,123 @@ class Ui_LoginWindow(object):
 "}\n"
 "\n"
 "QPushButton#btnLogin:pressed {\n"
-"    background-color: #194A42;\n"
+"    background-color: #18473F;\n"
 "}\n"
 "\n"
 "QPushButton#btnReset {\n"
-"    background-color: #EDF3F1;\n"
+"    background-color: #F2F6F5;\n"
 "    color: #2B423E;\n"
-"    border: 1px solid #C8D7D3;\n"
-"    border-radius: 6px;\n"
-"    padding: 10px 14px;\n"
+"    border: 1.5px solid #C8D7D3;\n"
+"    border-radius: 8px;\n"
+"    padding: 10px 18px;\n"
 "    font-size: 13px;\n"
+"    font-weight: 500;\n"
 "}\n"
 "\n"
 "QPushButton#btnReset:hover {\n"
-"    background-color: #E1ECE9;\n"
+"    background-color: #E3ECE9;\n"
+"    border-color: #B3C7C2;\n"
 "}")
-        self.layoutMain = QtWidgets.QHBoxLayout(LoginWindow)
-        self.layoutMain.setContentsMargins(36, 36, 36, 36)
+        self.layoutWindowCenter = QtWidgets.QGridLayout(LoginWindow)
+        self.layoutWindowCenter.setContentsMargins(32, 32, 32, 32)
+        self.layoutWindowCenter.setObjectName("layoutWindowCenter")
+        spacerItem = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.layoutWindowCenter.addItem(spacerItem, 0, 1, 1, 1)
+        spacerItem1 = QtWidgets.QSpacerItem(10, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.layoutWindowCenter.addItem(spacerItem1, 1, 0, 1, 1)
+        self.frameCard = QtWidgets.QFrame(LoginWindow)
+        self.frameCard.setMinimumSize(QtCore.QSize(780, 460))
+        self.frameCard.setMaximumSize(QtCore.QSize(900, 520))
+        self.frameCard.setFrameShape(QtWidgets.QFrame.NoFrame)
+        self.frameCard.setObjectName("frameCard")
+        self.layoutMain = QtWidgets.QHBoxLayout(self.frameCard)
+        self.layoutMain.setContentsMargins(0, 0, 0, 0)
         self.layoutMain.setSpacing(0)
         self.layoutMain.setObjectName("layoutMain")
-        self.frameBrand = QtWidgets.QFrame(LoginWindow)
-        self.frameBrand.setMinimumSize(QtCore.QSize(300, 0))
-        self.frameBrand.setMaximumSize(QtCore.QSize(340, 16777215))
+        self.frameBrand = QtWidgets.QFrame(self.frameCard)
+        self.frameBrand.setMinimumSize(QtCore.QSize(330, 0))
+        self.frameBrand.setMaximumSize(QtCore.QSize(360, 16777215))
         self.frameBrand.setFrameShape(QtWidgets.QFrame.NoFrame)
         self.frameBrand.setObjectName("frameBrand")
         self.layoutBrand = QtWidgets.QVBoxLayout(self.frameBrand)
-        self.layoutBrand.setContentsMargins(28, 36, 28, 32)
-        self.layoutBrand.setSpacing(10)
+        self.layoutBrand.setContentsMargins(32, 36, 32, 32)
+        self.layoutBrand.setSpacing(12)
         self.layoutBrand.setObjectName("layoutBrand")
-        spacerItem = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
-        self.layoutBrand.addItem(spacerItem)
+        spacerItem2 = QtWidgets.QSpacerItem(20, 16, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.layoutBrand.addItem(spacerItem2)
         self.lblBrandLogo = QtWidgets.QLabel(self.frameBrand)
-        self.lblBrandLogo.setMinimumSize(QtCore.QSize(170, 170))
-        self.lblBrandLogo.setMaximumSize(QtCore.QSize(170, 170))
+        self.lblBrandLogo.setMinimumSize(QtCore.QSize(140, 140))
+        self.lblBrandLogo.setMaximumSize(QtCore.QSize(140, 140))
         self.lblBrandLogo.setText("")
         self.lblBrandLogo.setPixmap(QtGui.QPixmap("images/logo.png"))
         self.lblBrandLogo.setScaledContents(True)
         self.lblBrandLogo.setAlignment(QtCore.Qt.AlignCenter)
         self.lblBrandLogo.setObjectName("lblBrandLogo")
         self.layoutBrand.addWidget(self.lblBrandLogo, 0, QtCore.Qt.AlignHCenter)
+        self.lblBrandBadge = QtWidgets.QLabel(self.frameBrand)
+        self.lblBrandBadge.setAlignment(QtCore.Qt.AlignCenter)
+        self.lblBrandBadge.setObjectName("lblBrandBadge")
+        self.layoutBrand.addWidget(self.lblBrandBadge, 0, QtCore.Qt.AlignHCenter)
         self.lblBrandTitle = QtWidgets.QLabel(self.frameBrand)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.lblBrandTitle.sizePolicy().hasHeightForWidth())
-        self.lblBrandTitle.setSizePolicy(sizePolicy)
         self.lblBrandTitle.setAlignment(QtCore.Qt.AlignCenter)
         self.lblBrandTitle.setWordWrap(True)
         self.lblBrandTitle.setObjectName("lblBrandTitle")
         self.layoutBrand.addWidget(self.lblBrandTitle)
         self.lblBrandSubtitle = QtWidgets.QLabel(self.frameBrand)
-        sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Preferred, QtWidgets.QSizePolicy.Fixed)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.lblBrandSubtitle.sizePolicy().hasHeightForWidth())
-        self.lblBrandSubtitle.setSizePolicy(sizePolicy)
         self.lblBrandSubtitle.setAlignment(QtCore.Qt.AlignCenter)
         self.lblBrandSubtitle.setWordWrap(True)
         self.lblBrandSubtitle.setObjectName("lblBrandSubtitle")
         self.layoutBrand.addWidget(self.lblBrandSubtitle)
-        spacerItem1 = QtWidgets.QSpacerItem(20, 14, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
-        self.layoutBrand.addItem(spacerItem1)
+        spacerItem3 = QtWidgets.QSpacerItem(20, 12, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
+        self.layoutBrand.addItem(spacerItem3)
         self.lineBrand = QtWidgets.QFrame(self.frameBrand)
         self.lineBrand.setStyleSheet("background-color: #356D63; max-height: 1px; border: none;")
         self.lineBrand.setFrameShape(QtWidgets.QFrame.HLine)
         self.lineBrand.setFrameShadow(QtWidgets.QFrame.Sunken)
         self.lineBrand.setObjectName("lineBrand")
         self.layoutBrand.addWidget(self.lineBrand)
-        spacerItem2 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
-        self.layoutBrand.addItem(spacerItem2)
+        self.lblBrandNote = QtWidgets.QLabel(self.frameBrand)
+        self.lblBrandNote.setAlignment(QtCore.Qt.AlignCenter)
+        self.lblBrandNote.setWordWrap(True)
+        self.lblBrandNote.setObjectName("lblBrandNote")
+        self.layoutBrand.addWidget(self.lblBrandNote)
+        spacerItem4 = QtWidgets.QSpacerItem(20, 16, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.layoutBrand.addItem(spacerItem4)
         self.layoutMain.addWidget(self.frameBrand)
-        self.frameForm = QtWidgets.QFrame(LoginWindow)
+        self.frameForm = QtWidgets.QFrame(self.frameCard)
         self.frameForm.setFrameShape(QtWidgets.QFrame.NoFrame)
         self.frameForm.setObjectName("frameForm")
         self.layoutForm = QtWidgets.QVBoxLayout(self.frameForm)
-        self.layoutForm.setContentsMargins(36, 32, 36, 32)
-        self.layoutForm.setSpacing(12)
+        self.layoutForm.setContentsMargins(44, 36, 44, 36)
+        self.layoutForm.setSpacing(10)
         self.layoutForm.setObjectName("layoutForm")
+        spacerItem5 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.layoutForm.addItem(spacerItem5)
         self.lblLoginHeader = QtWidgets.QLabel(self.frameForm)
         self.lblLoginHeader.setObjectName("lblLoginHeader")
         self.layoutForm.addWidget(self.lblLoginHeader)
         self.lblLoginSub = QtWidgets.QLabel(self.frameForm)
+        self.lblLoginSub.setWordWrap(True)
         self.lblLoginSub.setObjectName("lblLoginSub")
         self.layoutForm.addWidget(self.lblLoginSub)
-        spacerItem3 = QtWidgets.QSpacerItem(20, 6, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
-        self.layoutForm.addItem(spacerItem3)
+        spacerItem6 = QtWidgets.QSpacerItem(20, 12, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
+        self.layoutForm.addItem(spacerItem6)
         self.lblUsername = QtWidgets.QLabel(self.frameForm)
+        self.lblUsername.setProperty("fieldLabel", True)
         self.lblUsername.setObjectName("lblUsername")
         self.layoutForm.addWidget(self.lblUsername)
         self.txtUsername = QtWidgets.QLineEdit(self.frameForm)
+        self.txtUsername.setMinimumSize(QtCore.QSize(0, 40))
         self.txtUsername.setObjectName("txtUsername")
         self.layoutForm.addWidget(self.txtUsername)
+        spacerItem7 = QtWidgets.QSpacerItem(20, 4, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
+        self.layoutForm.addItem(spacerItem7)
         self.lblPassword = QtWidgets.QLabel(self.frameForm)
+        self.lblPassword.setProperty("fieldLabel", True)
         self.lblPassword.setObjectName("lblPassword")
         self.layoutForm.addWidget(self.lblPassword)
         self.txtPassword = QtWidgets.QLineEdit(self.frameForm)
+        self.txtPassword.setMinimumSize(QtCore.QSize(0, 40))
         self.txtPassword.setEchoMode(QtWidgets.QLineEdit.Password)
         self.txtPassword.setObjectName("txtPassword")
         self.layoutForm.addWidget(self.txtPassword)
@@ -218,15 +263,17 @@ class Ui_LoginWindow(object):
         self.lblError.setWordWrap(True)
         self.lblError.setObjectName("lblError")
         self.layoutForm.addWidget(self.lblError)
-        spacerItem4 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
-        self.layoutForm.addItem(spacerItem4)
+        spacerItem8 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Fixed)
+        self.layoutForm.addItem(spacerItem8)
         self.layoutButtons = QtWidgets.QHBoxLayout()
-        self.layoutButtons.setSpacing(20)
+        self.layoutButtons.setSpacing(14)
         self.layoutButtons.setObjectName("layoutButtons")
         self.btnReset = QtWidgets.QPushButton(self.frameForm)
+        self.btnReset.setMinimumSize(QtCore.QSize(105, 42))
         self.btnReset.setObjectName("btnReset")
         self.layoutButtons.addWidget(self.btnReset)
         self.btnLogin = QtWidgets.QPushButton(self.frameForm)
+        self.btnLogin.setMinimumSize(QtCore.QSize(0, 42))
         sizePolicy = QtWidgets.QSizePolicy(QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Fixed)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
@@ -236,26 +283,34 @@ class Ui_LoginWindow(object):
         self.btnLogin.setObjectName("btnLogin")
         self.layoutButtons.addWidget(self.btnLogin)
         self.layoutForm.addLayout(self.layoutButtons)
+        spacerItem9 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.layoutForm.addItem(spacerItem9)
         self.layoutMain.addWidget(self.frameForm)
+        self.layoutWindowCenter.addWidget(self.frameCard, 1, 1, 1, 1)
+        spacerItem10 = QtWidgets.QSpacerItem(10, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.layoutWindowCenter.addItem(spacerItem10, 1, 2, 1, 1)
+        spacerItem11 = QtWidgets.QSpacerItem(20, 10, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
+        self.layoutWindowCenter.addItem(spacerItem11, 2, 1, 1, 1)
 
         self.retranslateUi(LoginWindow)
         QtCore.QMetaObject.connectSlotsByName(LoginWindow)
         LoginWindow.setTabOrder(self.txtUsername, self.txtPassword)
         LoginWindow.setTabOrder(self.txtPassword, self.chkShowPassword)
-        LoginWindow.setTabOrder(self.chkShowPassword, self.btnReset)
+        LoginWindow.setTabOrder(self.chkShowPassword, self.btnLogin)
+        LoginWindow.setTabOrder(self.btnLogin, self.btnReset)
 
     def retranslateUi(self, LoginWindow):
         _translate = QtCore.QCoreApplication.translate
         LoginWindow.setWindowTitle(_translate("LoginWindow", "Login - Sistem Informasi Koperasi Simpan Pinjam"))
+        self.lblBrandBadge.setText(_translate("LoginWindow", "PORTAL LAYANAN KOPERASI"))
         self.lblBrandTitle.setText(_translate("LoginWindow", "Koperasi Simpan Pinjam"))
         self.lblBrandSubtitle.setText(_translate("LoginWindow", "Sistem Informasi Pengelolaan Simpanan, Pinjaman, dan Angsuran Anggota"))
-        self.lblLoginHeader.setText(_translate("LoginWindow", "Masuk ke Akun"))
-        self.lblLoginSub.setText(_translate("LoginWindow", "Silakan login ke akun Anda."))
+        self.lblBrandNote.setText(_translate("LoginWindow", "Akses terpadu untuk Admin, Petugas, dan Anggota"))
+        self.lblLoginHeader.setText(_translate("LoginWindow", "Selamat Datang"))
+        self.lblLoginSub.setText(_translate("LoginWindow", "Masuk menggunakan akun koperasi Anda untuk melanjutkan."))
         self.lblUsername.setText(_translate("LoginWindow", "Username / ID Pengguna"))
-        self.lblUsername.setProperty("class", _translate("LoginWindow", "fieldLabel"))
         self.txtUsername.setPlaceholderText(_translate("LoginWindow", "Masukkan username atau ID"))
         self.lblPassword.setText(_translate("LoginWindow", "Password"))
-        self.lblPassword.setProperty("class", _translate("LoginWindow", "fieldLabel"))
         self.txtPassword.setPlaceholderText(_translate("LoginWindow", "Masukkan password"))
         self.chkShowPassword.setText(_translate("LoginWindow", "Tampilkan password"))
         self.btnReset.setText(_translate("LoginWindow", "Reset"))

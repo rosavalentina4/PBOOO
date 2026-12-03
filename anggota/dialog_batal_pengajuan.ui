@@ -94,7 +94,8 @@ QPushButton[btnType="danger"] {
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -107,7 +108,8 @@ QPushButton[btnType="neutral"] {
     color: #2B423E;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    margin: 3px;
 }
 
 QPushButton[btnType="neutral"]:hover {
@@ -291,7 +293,10 @@ QPushButton[btnType="neutral"]:hover {
      <item>
       <layout class="QHBoxLayout" name="layoutBatalButtons">
        <property name="spacing">
-        <number>8</number>
+        <number>14</number>
+       </property>
+       <property name="topMargin">
+        <number>6</number>
        </property>
        <item>
         <spacer name="spacerBatalButtons">

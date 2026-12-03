@@ -90,7 +90,8 @@ class Ui_DialogBatalPengajuan(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -103,7 +104,8 @@ class Ui_DialogBatalPengajuan(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -170,7 +172,8 @@ class Ui_DialogBatalPengajuan(object):
         self.lblPeringatanBatal.setObjectName("lblPeringatanBatal")
         self.layoutBatalBody.addWidget(self.lblPeringatanBatal)
         self.layoutBatalButtons = QtWidgets.QHBoxLayout()
-        self.layoutBatalButtons.setSpacing(8)
+        self.layoutBatalButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutBatalButtons.setSpacing(14)
         self.layoutBatalButtons.setObjectName("layoutBatalButtons")
         spacerItem = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutBatalButtons.addItem(spacerItem)

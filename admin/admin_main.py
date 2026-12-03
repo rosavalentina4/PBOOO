@@ -56,6 +56,8 @@ class Ui_AdminMainWindow(object):
 "    border-radius: 6px;\n"
 "    text-align: left;\n"
 "    padding: 10px 14px;\n"
+"    margin-top: 3px;\n"
+"    margin-bottom: 3px;\n"
 "    font-size: 13px;\n"
 "    font-weight: 500;\n"
 "}\n"
@@ -78,6 +80,7 @@ class Ui_AdminMainWindow(object):
 "    border: 1px solid #30665D;\n"
 "    border-radius: 6px;\n"
 "    padding: 9px 14px;\n"
+"    margin-top: 8px;\n"
 "    font-size: 13px;\n"
 "    font-weight: bold;\n"
 "}\n"
@@ -253,7 +256,7 @@ class Ui_AdminMainWindow(object):
         self.frameSidebar.setObjectName("frameSidebar")
         self.layoutSidebar = QtWidgets.QVBoxLayout(self.frameSidebar)
         self.layoutSidebar.setContentsMargins(14, 20, 14, 16)
-        self.layoutSidebar.setSpacing(6)
+        self.layoutSidebar.setSpacing(12)
         self.layoutSidebar.setObjectName("layoutSidebar")
         self.lblAppTitle = QtWidgets.QLabel(self.frameSidebar)
         self.lblAppTitle.setObjectName("lblAppTitle")

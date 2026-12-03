@@ -56,6 +56,8 @@ class Ui_PetugasKelolaAngsuranWindow(object):
 "    border-radius: 6px;\n"
 "    text-align: left;\n"
 "    padding: 10px 14px;\n"
+"    margin-top: 3px;\n"
+"    margin-bottom: 3px;\n"
 "    font-size: 13px;\n"
 "    font-weight: 500;\n"
 "}\n"
@@ -78,6 +80,7 @@ class Ui_PetugasKelolaAngsuranWindow(object):
 "    border: 1px solid #30665D;\n"
 "    border-radius: 6px;\n"
 "    padding: 9px 14px;\n"
+"    margin-top: 8px;\n"
 "    font-size: 13px;\n"
 "    font-weight: bold;\n"
 "}\n"
@@ -195,7 +198,8 @@ class Ui_PetugasKelolaAngsuranWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -208,7 +212,8 @@ class Ui_PetugasKelolaAngsuranWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -221,7 +226,8 @@ class Ui_PetugasKelolaAngsuranWindow(object):
 "    color: #FFFFFF;\n"
 "    border: none;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -234,7 +240,8 @@ class Ui_PetugasKelolaAngsuranWindow(object):
 "    color: #2B423E;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
-"    padding: 7px 14px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -253,7 +260,7 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         self.frameSidebar.setObjectName("frameSidebar")
         self.layoutSidebar = QtWidgets.QVBoxLayout(self.frameSidebar)
         self.layoutSidebar.setContentsMargins(14, 20, 14, 16)
-        self.layoutSidebar.setSpacing(6)
+        self.layoutSidebar.setSpacing(12)
         self.layoutSidebar.setObjectName("layoutSidebar")
         self.lblAppTitle = QtWidgets.QLabel(self.frameSidebar)
         self.lblAppTitle.setObjectName("lblAppTitle")
@@ -334,7 +341,7 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         self.layoutAngsuran.setSpacing(12)
         self.layoutAngsuran.setObjectName("layoutAngsuran")
         self.layoutAngsuranToolbar = QtWidgets.QHBoxLayout()
-        self.layoutAngsuranToolbar.setSpacing(8)
+        self.layoutAngsuranToolbar.setSpacing(14)
         self.layoutAngsuranToolbar.setObjectName("layoutAngsuranToolbar")
         self.txtCariAngsuran = QtWidgets.QLineEdit(self.pageKelolaAngsuran)
         self.txtCariAngsuran.setObjectName("txtCariAngsuran")
@@ -442,15 +449,15 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         self.lblAngsTerlambat.setObjectName("lblAngsTerlambat")
         self.formAngsuran.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblAngsTerlambat)
         self.layoutHitungDenda = QtWidgets.QHBoxLayout()
-        self.layoutHitungDenda.setSpacing(6)
+        self.layoutHitungDenda.setSpacing(12)
         self.layoutHitungDenda.setObjectName("layoutHitungDenda")
         self.spnHariTerlambat = QtWidgets.QSpinBox(self.grpFormAngsuran)
-        self.spnHariTerlambat.setMaximumSize(QtCore.QSize(76, 16777215))
+        self.spnHariTerlambat.setMaximumSize(QtCore.QSize(82, 16777215))
         self.spnHariTerlambat.setMaximum(365)
         self.spnHariTerlambat.setObjectName("spnHariTerlambat")
         self.layoutHitungDenda.addWidget(self.spnHariTerlambat)
         self.btnHitungDenda = QtWidgets.QPushButton(self.grpFormAngsuran)
-        self.btnHitungDenda.setStyleSheet("padding: 7px 10px;")
+        self.btnHitungDenda.setStyleSheet("padding: 8px 12px; margin: 2px;")
         self.btnHitungDenda.setObjectName("btnHitungDenda")
         self.layoutHitungDenda.addWidget(self.btnHitungDenda)
         self.formAngsuran.setLayout(6, QtWidgets.QFormLayout.FieldRole, self.layoutHitungDenda)
@@ -485,7 +492,9 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         spacerItem2 = QtWidgets.QSpacerItem(20, 8, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormAngsuranWrap.addItem(spacerItem2)
         self.layoutAngsuranButtons = QtWidgets.QGridLayout()
-        self.layoutAngsuranButtons.setSpacing(8)
+        self.layoutAngsuranButtons.setContentsMargins(-1, 6, -1, -1)
+        self.layoutAngsuranButtons.setHorizontalSpacing(14)
+        self.layoutAngsuranButtons.setVerticalSpacing(12)
         self.layoutAngsuranButtons.setObjectName("layoutAngsuranButtons")
         self.btnCatatAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
         self.btnCatatAngsuran.setObjectName("btnCatatAngsuran")

@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>LaporanWindow</class>
- <widget class="QMainWindow" name="LaporanWindow">
+ <class>AnggotaPengajuanPinjamanWindow</class>
+ <widget class="QMainWindow" name="AnggotaPengajuanPinjamanWindow">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
     <width>1200</width>
-    <height>720</height>
+    <height>750</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
     <width>1024</width>
-    <height>640</height>
+    <height>720</height>
    </size>
   </property>
   <property name="windowTitle">
-   <string>Sistem Informasi Koperasi Simpan Pinjam - Laporan</string>
+   <string>Sistem Informasi Koperasi Simpan Pinjam - Pengajuan Pinjaman</string>
   </property>
   <property name="styleSheet">
    <string notr="true">QMainWindow, QWidget#centralwidget {
@@ -60,6 +60,8 @@ QPushButton[navButton="true"] {
     border-radius: 6px;
     text-align: left;
     padding: 10px 14px;
+    margin-top: 3px;
+    margin-bottom: 3px;
     font-size: 13px;
     font-weight: 500;
 }
@@ -82,6 +84,7 @@ QPushButton#btnLogout {
     border: 1px solid #30665D;
     border-radius: 6px;
     padding: 9px 14px;
+    margin-top: 8px;
     font-size: 13px;
     font-weight: bold;
 }
@@ -147,6 +150,10 @@ QGroupBox::title {
     color: #1F4E46;
 }
 
+QLabel, QCheckBox {
+    color: #1E2D2B;
+}
+
 /* Inputs */
 QLineEdit, QComboBox, QDateEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit {
     background-color: #F9FBFA;
@@ -162,9 +169,24 @@ QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QSpinBox:focus, QDoubleSpinBo
     background-color: #FFFFFF;
 }
 
-QLineEdit:read-only {
+QLineEdit:read-only, QPlainTextEdit:read-only {
     background-color: #EEF3F1;
     color: #5C706C;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    border: 1px solid #C8D7D3;
+    border-radius: 5px;
+    selection-background-color: #D2EBE5;
+    selection-color: #14332E;
+    padding: 4px;
+    min-width: 210px;
+}
+
+QComboBox QAbstractItemView::item {
+    padding: 6px 12px;
+    min-height: 24px;
 }
 
 /* Tables */
@@ -178,10 +200,14 @@ QTableWidget {
     selection-color: #14332E;
 }
 
+QTableWidget::item {
+    padding: 6px 12px;
+}
+
 QHeaderView::section {
     background-color: #E7F0ED;
     color: #1B3B36;
-    padding: 7px 8px;
+    padding: 8px 14px;
     border: none;
     border-right: 1px solid #D3E0DC;
     border-bottom: 1px solid #C8D7D3;
@@ -195,7 +221,8 @@ QPushButton[btnType="primary"] {
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -208,7 +235,8 @@ QPushButton[btnType="secondary"] {
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -216,12 +244,27 @@ QPushButton[btnType="secondary"]:hover {
     background-color: #215973;
 }
 
+QPushButton[btnType="detail"] {
+    background-color: #B7791F;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    margin: 3px;
+    font-weight: bold;
+}
+
+QPushButton[btnType="detail"]:hover {
+    background-color: #946218;
+}
+
 QPushButton[btnType="danger"] {
     background-color: #C24141;
     color: #FFFFFF;
     border: none;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -234,7 +277,8 @@ QPushButton[btnType="neutral"] {
     color: #2B423E;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
-    padding: 7px 14px;
+    padding: 8px 16px;
+    margin: 3px;
 }
 
 QPushButton[btnType="neutral"]:hover {
@@ -277,7 +321,7 @@ QPushButton[btnType="neutral"]:hover {
       </property>
       <layout class="QVBoxLayout" name="layoutSidebar">
        <property name="spacing">
-        <number>6</number>
+        <number>12</number>
        </property>
        <property name="leftMargin">
         <number>14</number>
@@ -301,7 +345,7 @@ QPushButton[btnType="neutral"]:hover {
        <item>
         <widget class="QLabel" name="lblAppSubtitle">
          <property name="text">
-          <string>Simpan Pinjam • Admin</string>
+          <string>Simpan Pinjam • Anggota</string>
          </property>
         </widget>
        </item>
@@ -318,7 +362,16 @@ QPushButton[btnType="neutral"]:hover {
        <item>
         <widget class="QPushButton" name="btnNavDashboard">
          <property name="text">
-          <string>Dashboard</string>
+          <string>Dashboard &amp;&amp; Saldo</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_nav_dashboard.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -332,41 +385,18 @@ QPushButton[btnType="neutral"]:hover {
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="btnNavUser">
+        <widget class="QPushButton" name="btnNavPengajuan">
          <property name="text">
-          <string>Kelola User</string>
+          <string>Pengajuan Pinjaman</string>
          </property>
-         <property name="checkable">
-          <bool>true</bool>
+         <property name="icon">
+          <iconset>images/icon_nav_pengajuan.png</iconset>
          </property>
-         <property name="autoExclusive">
-          <bool>true</bool>
-         </property>
-         <property name="navButton" stdset="0">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btnNavParameter">
-         <property name="text">
-          <string>Bunga &amp;&amp; Denda</string>
-         </property>
-         <property name="checkable">
-          <bool>true</bool>
-         </property>
-         <property name="autoExclusive">
-          <bool>true</bool>
-         </property>
-         <property name="navButton" stdset="0">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QPushButton" name="btnNavLaporan">
-         <property name="text">
-          <string>Laporan</string>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -383,9 +413,43 @@ QPushButton[btnType="neutral"]:hover {
         </widget>
        </item>
        <item>
-        <widget class="QPushButton" name="btnNavTransaksi">
+        <widget class="QPushButton" name="btnNavRiwayat">
          <property name="text">
-          <string>Transaksi Simpanan</string>
+          <string>Riwayat Transaksi</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_nav_riwayat.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
+         </property>
+         <property name="checkable">
+          <bool>true</bool>
+         </property>
+         <property name="autoExclusive">
+          <bool>true</bool>
+         </property>
+         <property name="navButton" stdset="0">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="btnNavJadwal">
+         <property name="text">
+          <string>Jadwal Angsuran</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_nav_jadwal.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
          <property name="checkable">
           <bool>true</bool>
@@ -414,7 +478,7 @@ QPushButton[btnType="neutral"]:hover {
        <item>
         <widget class="QLabel" name="lblUserInfo">
          <property name="text">
-          <string>Login sebagai: Admin</string>
+          <string>Login sebagai: Anggota</string>
          </property>
         </widget>
        </item>
@@ -422,6 +486,15 @@ QPushButton[btnType="neutral"]:hover {
         <widget class="QPushButton" name="btnLogout">
          <property name="text">
           <string>Logout</string>
+         </property>
+         <property name="icon">
+          <iconset>images/icon_logout.png</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>18</width>
+           <height>18</height>
+          </size>
          </property>
         </widget>
        </item>
@@ -460,7 +533,7 @@ QPushButton[btnType="neutral"]:hover {
          <item>
           <widget class="QLabel" name="lblPageTitle">
            <property name="text">
-            <string>Laporan Keuangan</string>
+            <string>Pengajuan Pinjaman</string>
            </property>
           </widget>
          </item>
@@ -488,290 +561,251 @@ QPushButton[btnType="neutral"]:hover {
        </widget>
       </item>
       <item>
-      <item>
-        <!-- PAGE 3: LAPORAN -->
-        <widget class="QWidget" name="pageLaporan">
-         <layout class="QVBoxLayout" name="layoutLaporan">
-          <property name="spacing">
-           <number>12</number>
-          </property>
-          <property name="leftMargin">
-           <number>20</number>
-          </property>
-          <property name="topMargin">
-           <number>18</number>
-          </property>
-          <property name="rightMargin">
-           <number>20</number>
-          </property>
-          <property name="bottomMargin">
-           <number>18</number>
-          </property>
-          <item>
-           <widget class="QGroupBox" name="grpFilterLaporan">
-            <property name="title">
-             <string>Periode &amp;&amp; Jenis Laporan</string>
-            </property>
-            <layout class="QHBoxLayout" name="layoutFilterLaporan">
-             <property name="spacing">
-              <number>10</number>
+       <widget class="QWidget" name="pagePengajuanPinjaman">
+        <layout class="QVBoxLayout" name="layoutPengajuan">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <property name="leftMargin">
+          <number>20</number>
+         </property>
+         <property name="topMargin">
+          <number>18</number>
+         </property>
+         <property name="rightMargin">
+          <number>20</number>
+         </property>
+         <property name="bottomMargin">
+          <number>18</number>
+         </property>
+         <item>
+          <layout class="QHBoxLayout" name="layoutPengajuanToolbar">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <item>
+            <widget class="QLineEdit" name="txtCariPengajuan">
+             <property name="placeholderText">
+              <string>Cari ID pengajuan atau keperluan...</string>
              </property>
-             <property name="leftMargin">
-              <number>14</number>
-             </property>
-             <property name="topMargin">
-              <number>14</number>
-             </property>
-             <property name="rightMargin">
-              <number>14</number>
-             </property>
-             <property name="bottomMargin">
-              <number>12</number>
+            </widget>
+           </item>
+           <item>
+            <widget class="QComboBox" name="cmbFilterStatusPengajuan">
+             <property name="minimumSize">
+              <size>
+               <width>165</width>
+               <height>0</height>
+              </size>
              </property>
              <item>
-              <widget class="QLabel" name="lblDariTanggal">
-               <property name="text">
-                <string>Dari</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QDateEdit" name="dateDari">
-               <property name="minimumSize">
-                <size>
-                 <width>125</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="date">
-                <date>
-                 <year>2026</year>
-                 <month>1</month>
-                 <day>1</day>
-                </date>
-               </property>
-               <property name="displayFormat">
-                <string>dd-MMM-yyyy</string>
-               </property>
-               <property name="calendarPopup">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="lblSampaiTanggal">
-               <property name="text">
-                <string>Sampai</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QDateEdit" name="dateSampai">
-               <property name="minimumSize">
-                <size>
-                 <width>125</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <property name="date">
-                <date>
-                 <year>2026</year>
-                 <month>12</month>
-                 <day>31</day>
-                </date>
-               </property>
-               <property name="displayFormat">
-                <string>dd-MMM-yyyy</string>
-               </property>
-               <property name="calendarPopup">
-                <bool>true</bool>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="lblTipeLaporan">
-               <property name="text">
-                <string>Tipe Laporan</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QComboBox" name="cmbTipeLaporan">
-               <property name="sizePolicy">
-                <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                 <horstretch>0</horstretch>
-                 <verstretch>0</verstretch>
-                </sizepolicy>
-               </property>
-               <property name="minimumSize">
-                <size>
-                 <width>180</width>
-                 <height>0</height>
-                </size>
-               </property>
-               <item>
-                <property name="text">
-                 <string>Laporan Anggota</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Laporan Simpanan</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Laporan Pinjaman</string>
-                </property>
-               </item>
-               <item>
-                <property name="text">
-                 <string>Laporan Angsuran</string>
-                </property>
-               </item>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btnTampilkanLaporan">
-               <property name="text">
-                <string>Tampilkan</string>
-               </property>
-               <property name="btnType" stdset="0">
-                <string>primary</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item>
-           <widget class="QGroupBox" name="grpDetailLaporan">
-            <property name="title">
-             <string>Detail Laporan</string>
-            </property>
-            <layout class="QVBoxLayout" name="layoutDetailLaporan">
-             <property name="leftMargin">
-              <number>12</number>
-             </property>
-             <property name="topMargin">
-              <number>14</number>
-             </property>
-             <property name="rightMargin">
-              <number>12</number>
-             </property>
-             <property name="bottomMargin">
-              <number>12</number>
-             </property>
-             <item>
-              <widget class="QTableWidget" name="tblLaporan">
-               <property name="editTriggers">
-                <set>QAbstractItemView::NoEditTriggers</set>
-               </property>
-               <property name="alternatingRowColors">
-                <bool>true</bool>
-               </property>
-               <property name="selectionMode">
-                <enum>QAbstractItemView::SingleSelection</enum>
-               </property>
-               <property name="selectionBehavior">
-                <enum>QAbstractItemView::SelectRows</enum>
-               </property>
-               <attribute name="horizontalHeaderDefaultSectionSize">
-                <number>130</number>
-               </attribute>
-               <attribute name="horizontalHeaderStretchLastSection">
-                <bool>true</bool>
-               </attribute>
-               <column>
-                <property name="text">
-                 <string>No</string>
-                </property>
-               </column>
-               <column>
-                <property name="text">
-                 <string>Tanggal</string>
-                </property>
-               </column>
-               <column>
-                <property name="text">
-                 <string>Kode / ID</string>
-                </property>
-               </column>
-               <column>
-                <property name="text">
-                 <string>Nama Anggota</string>
-                </property>
-               </column>
-               <column>
-                <property name="text">
-                 <string>Keterangan</string>
-                </property>
-               </column>
-               <column>
-                <property name="text">
-                 <string>Nominal</string>
-                </property>
-               </column>
-               <column>
-                <property name="text">
-                 <string>Status</string>
-                </property>
-               </column>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="layoutLaporanBottom">
-            <property name="spacing">
-             <number>10</number>
-            </property>
-            <item>
-             <widget class="QLabel" name="lblRingkasanLaporan">
               <property name="text">
-               <string>Total Data: 0  |  Total Nominal: Rp 0</string>
+               <string>Semua Status</string>
               </property>
-             </widget>
-            </item>
-            <item>
-             <spacer name="spacerLaporanBottom">
-              <property name="orientation">
-               <enum>Qt::Horizontal</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>40</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
-            <item>
-             <widget class="QPushButton" name="btnCetakExcel">
+             </item>
+             <item>
               <property name="text">
-               <string>Cetak Excel</string>
+               <string>Menunggu</string>
               </property>
-              <property name="btnType" stdset="0">
-               <string>primary</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="btnCetakPdf">
+             </item>
+             <item>
               <property name="text">
-               <string>Cetak PDF</string>
+               <string>Disetujui</string>
               </property>
-              <property name="btnType" stdset="0">
-               <string>secondary</string>
+             </item>
+             <item>
+              <property name="text">
+               <string>Ditolak</string>
               </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-         </layout>
-        </widget>
-      </item>
+             </item>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnRefreshPengajuan">
+             <property name="text">
+              <string>Cari / Muat Ulang</string>
+             </property>
+             <property name="icon">
+              <iconset>images/icon_cari.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+             <property name="btnType" stdset="0">
+              <string>neutral</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <widget class="QTableWidget" name="tblPengajuan">
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="alternatingRowColors">
+            <bool>true</bool>
+           </property>
+           <property name="selectionMode">
+            <enum>QAbstractItemView::SingleSelection</enum>
+           </property>
+           <property name="selectionBehavior">
+            <enum>QAbstractItemView::SelectRows</enum>
+           </property>
+           <property name="textElideMode">
+            <enum>Qt::ElideNone</enum>
+           </property>
+           <property name="horizontalScrollMode">
+            <enum>QAbstractItemView::ScrollPerPixel</enum>
+           </property>
+           <attribute name="horizontalHeaderMinimumSectionSize">
+            <number>120</number>
+           </attribute>
+           <attribute name="horizontalHeaderDefaultSectionSize">
+            <number>155</number>
+           </attribute>
+           <attribute name="horizontalHeaderStretchLastSection">
+            <bool>true</bool>
+           </attribute>
+           <attribute name="verticalHeaderDefaultSectionSize">
+            <number>34</number>
+           </attribute>
+           <column>
+            <property name="text">
+             <string>ID</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Tanggal</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Jenis</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Nominal</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Tenor</string>
+            </property>
+           </column>
+           <column>
+            <property name="text">
+             <string>Status</string>
+            </property>
+           </column>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="layoutPengajuanButtons">
+           <property name="spacing">
+            <number>14</number>
+           </property>
+           <property name="topMargin">
+            <number>4</number>
+           </property>
+           <item>
+            <widget class="QPushButton" name="btnDetailPengajuan">
+             <property name="text">
+              <string>Lihat Detail</string>
+             </property>
+             <property name="icon">
+              <iconset>images/icon_cek.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+             <property name="btnType" stdset="0">
+              <string>detail</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="spacerPengajuanButtons">
+             <property name="orientation">
+              <enum>Qt::Horizontal</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>40</width>
+               <height>20</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnTambahPengajuan">
+             <property name="text">
+              <string>Tambah</string>
+             </property>
+             <property name="icon">
+              <iconset>images/icon_tambah.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+             <property name="btnType" stdset="0">
+              <string>primary</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnUbahPengajuan">
+             <property name="text">
+              <string>Ubah</string>
+             </property>
+             <property name="icon">
+              <iconset>images/icon_ubah.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+             <property name="btnType" stdset="0">
+              <string>secondary</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="btnHapusPengajuan">
+             <property name="text">
+              <string>Hapus</string>
+             </property>
+             <property name="icon">
+              <iconset>images/icon_hapus.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>16</width>
+               <height>16</height>
+              </size>
+             </property>
+             <property name="btnType" stdset="0">
+              <string>danger</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
       </item>
      </layout>
     </item>
