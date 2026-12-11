@@ -1,12 +1,12 @@
 from datetime import date
-from model.connectiondb import get_connection
+from model.connectiondb import get_connection, set_kode_otomatis
 
 
+#Model untuk tabel transaksi_simpanan dan view v_riwayat_transaksi.
 class TransaksiSimpanan:
-    """Model untuk tabel transaksi_simpanan dan view v_riwayat_transaksi."""
 
+    #Ambil riwayat transaksi simpanan untuk Admin & Petugas.
     def select_data_tabel(self, tgl_dari=None, tgl_sampai=None, jenis="Semua Jenis", keyword=""):
-        """Ambil riwayat transaksi simpanan untuk Admin & Petugas."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -51,8 +51,8 @@ class TransaksiSimpanan:
             cursor.close()
             conn.close()
 
+    #Catat setoran atau penarikan simpanan dengan perhitungan saldo atomik.
     def insert_transaksi(self, id_anggota, id_petugas, jenis, kategori, nominal, keterangan="", tanggal=None):
-        """Catat setoran atau penarikan simpanan dengan perhitungan saldo atomik."""
         nom = float(nominal or 0)
         if nom <= 0:
             raise ValueError("Nominal transaksi harus lebih dari 0.")
@@ -108,8 +108,10 @@ class TransaksiSimpanan:
                     keterangan.strip() or None,
                 ),
             )
+            id_trx = cursor.lastrowid
+            set_kode_otomatis(cursor, "transaksi_simpanan", "id_transaksi", "kode_transaksi", id_trx, "TRX", 5)
             conn.commit()
-            return cursor.lastrowid
+            return id_trx
         except Exception:
             conn.rollback()
             raise
@@ -117,8 +119,8 @@ class TransaksiSimpanan:
             cursor.close()
             conn.close()
 
+    #Ambil riwayat transaksi gabungan milik anggota dari view v_riwayat_transaksi.
     def get_riwayat_anggota(self, id_anggota, tgl_dari=None, tgl_sampai=None, jenis="Semua Jenis Transaksi", keyword="", limit=None):
-        """Ambil riwayat transaksi gabungan milik anggota dari view v_riwayat_transaksi."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -170,8 +172,8 @@ class TransaksiSimpanan:
             cursor.close()
             conn.close()
 
+    #Hitung total setoran masuk, total penarikan, dan saldo simpanan anggota.
     def get_ringkasan_simpanan_anggota(self, id_anggota):
-        """Hitung total setoran masuk, total penarikan, dan saldo simpanan anggota."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:

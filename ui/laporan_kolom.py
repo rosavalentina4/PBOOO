@@ -56,6 +56,7 @@ def ganti_kolom_laporan(ui, index=None):
         ui.muat_data_laporan()
 
 
+# Hubungkan kolom dinamis tabel laporan
 def pasang_kolom_laporan(ui, muat_data=None):
     ui.muat_data_laporan = muat_data
     ui.cmbTipeLaporan.currentIndexChanged.connect(

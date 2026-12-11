@@ -313,7 +313,7 @@ class Ui_LoginWindow(object):
         self.lblPassword.setText(_translate("LoginWindow", "Password"))
         self.txtPassword.setPlaceholderText(_translate("LoginWindow", "Masukkan password"))
         self.chkShowPassword.setText(_translate("LoginWindow", "Tampilkan password"))
-        self.btnReset.setText(_translate("LoginWindow", "Reset"))
+        self.btnReset.setText(_translate("LoginWindow", "Keluar"))
         self.btnLogin.setText(_translate("LoginWindow", "Masuk"))
 
 

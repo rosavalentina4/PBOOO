@@ -1,11 +1,10 @@
 from model.connectiondb import get_connection
 
-
+#Model untuk tabel angsuran (jadwal cicilan, hitung denda, dan pembayaran).
 class Angsuran:
-    """Model untuk tabel angsuran (jadwal cicilan, hitung denda, dan pembayaran)."""
-
+    
+    #Ambil daftar angsuran lengkap untuk Petugas atau Anggota
     def select_data_tabel(self, status="Semua Status", keyword="", id_anggota=None, id_pinjaman=None):
-        """Ambil daftar angsuran lengkap untuk Petugas atau Anggota."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -53,8 +52,8 @@ class Angsuran:
             cursor.close()
             conn.close()
 
+    #Ambil angsuran yang belum lunas milik anggota untuk dashboard
     def get_angsuran_berikutnya(self, id_anggota, limit=10):
-        """Ambil angsuran yang belum lunas milik anggota untuk dashboard."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -75,7 +74,7 @@ class Angsuran:
             conn.close()
 
     def get_tarif_denda_by_pinjaman(self, kode_atau_id_pinjaman):
-        """Cari data pinjaman & tarif denda berdasarkan kode_pinjaman (PNJ-0001) atau id_pinjaman."""
+        #Cari data pinjaman & tarif denda berdasarkan kode_pinjaman (PNJ-0001) atau id_pinjaman.
         teks = str(kode_atau_id_pinjaman or "").strip().upper()
         if not teks:
             return None
@@ -97,8 +96,8 @@ class Angsuran:
             cursor.close()
             conn.close()
 
+    #Set pinjaman.status = 'lunas' jika semua angsuran lunas, selain itu 'aktif'
     def _sinkronkan_status_pinjaman(self, cursor, id_pinjaman):
-        """Set pinjaman.status = 'lunas' jika semua angsuran lunas, selain itu 'aktif'."""
         cursor.execute(
             "SELECT COUNT(*) AS total, "
             "SUM(CASE WHEN status = 'lunas' THEN 1 ELSE 0 END) AS jml_lunas "
@@ -114,8 +113,8 @@ class Angsuran:
             (status_baru, int(id_pinjaman)),
         )
 
+    #Catat pembayaran angsuran menjadi lunas dan sinkronkan status pinjaman
     def catat_bayar(self, id_angsuran, tanggal_bayar, nominal_pokok_bunga, hari_terlambat, nominal_denda, denda_dibayar, id_petugas):
-        """Catat pembayaran angsuran menjadi lunas dan sinkronkan status pinjaman."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -156,8 +155,8 @@ class Angsuran:
             cursor.close()
             conn.close()
 
+    #Ubah data angsuran (misalnya koreksi denda atau status keterlambatan)
     def update_data(self, id_angsuran, angsuran_ke, tanggal_bayar, hari_terlambat, nominal_denda, denda_dibayar, total_bayar, status, id_petugas):
-        """Ubah data angsuran (misalnya koreksi denda atau status keterlambatan)."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -202,8 +201,8 @@ class Angsuran:
             cursor.close()
             conn.close()
 
+    #Hapus baris jadwal angsuran dan sinkronkan status pinjaman
     def delete_data(self, id_angsuran):
-        """Hapus baris jadwal angsuran dan sinkronkan status pinjaman."""
         conn = get_connection()
         cursor = conn.cursor()
         try:

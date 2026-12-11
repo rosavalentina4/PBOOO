@@ -219,6 +219,7 @@ class Ui_AnggotaMainWindow(object):
 "    border: none;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -232,6 +233,7 @@ class Ui_AnggotaMainWindow(object):
 "    border: none;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -245,6 +247,7 @@ class Ui_AnggotaMainWindow(object):
 "    border: none;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -258,6 +261,7 @@ class Ui_AnggotaMainWindow(object):
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -358,6 +362,7 @@ class Ui_AnggotaMainWindow(object):
         self.frameWelcomeBanner.setObjectName("frameWelcomeBanner")
         self.layoutWelcomeBanner = QtWidgets.QHBoxLayout(self.frameWelcomeBanner)
         self.layoutWelcomeBanner.setContentsMargins(14, 10, 14, 10)
+        self.layoutWelcomeBanner.setSpacing(10)
         self.layoutWelcomeBanner.setObjectName("layoutWelcomeBanner")
         self.layoutWelcomeText = QtWidgets.QVBoxLayout()
         self.layoutWelcomeText.setSpacing(2)
@@ -464,6 +469,14 @@ class Ui_AnggotaMainWindow(object):
         self.layoutTagihanTerdekat.setContentsMargins(14, 16, 14, 14)
         self.layoutTagihanTerdekat.setSpacing(8)
         self.layoutTagihanTerdekat.setObjectName("layoutTagihanTerdekat")
+        self.layoutTagihanFooter = QtWidgets.QHBoxLayout()
+        self.layoutTagihanFooter.setObjectName("layoutTagihanFooter")
+        spacerItem4 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.layoutTagihanFooter.addItem(spacerItem4)
+        self.btnDashLihatSemuaAngsuran = QtWidgets.QPushButton(self.grpTagihanTerdekat)
+        self.btnDashLihatSemuaAngsuran.setObjectName("btnDashLihatSemuaAngsuran")
+        self.layoutTagihanFooter.addWidget(self.btnDashLihatSemuaAngsuran)
+        self.layoutTagihanTerdekat.addLayout(self.layoutTagihanFooter)
         self.tblDashAngsuran = QtWidgets.QTableWidget(self.grpTagihanTerdekat)
         self.tblDashAngsuran.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
         self.tblDashAngsuran.setAlternatingRowColors(True)
@@ -485,14 +498,6 @@ class Ui_AnggotaMainWindow(object):
         self.tblDashAngsuran.horizontalHeader().setDefaultSectionSize(110)
         self.tblDashAngsuran.horizontalHeader().setStretchLastSection(True)
         self.layoutTagihanTerdekat.addWidget(self.tblDashAngsuran)
-        self.layoutTagihanFooter = QtWidgets.QHBoxLayout()
-        self.layoutTagihanFooter.setObjectName("layoutTagihanFooter")
-        spacerItem4 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-        self.layoutTagihanFooter.addItem(spacerItem4)
-        self.btnDashLihatSemuaAngsuran = QtWidgets.QPushButton(self.grpTagihanTerdekat)
-        self.btnDashLihatSemuaAngsuran.setObjectName("btnDashLihatSemuaAngsuran")
-        self.layoutTagihanFooter.addWidget(self.btnDashLihatSemuaAngsuran)
-        self.layoutTagihanTerdekat.addLayout(self.layoutTagihanFooter)
         self.layoutDashMiddle.addWidget(self.grpTagihanTerdekat)
         self.layoutDashboard.addLayout(self.layoutDashMiddle)
         self.grpTransaksiTerakhir = QtWidgets.QGroupBox(self.pageDashboard)
@@ -501,8 +506,15 @@ class Ui_AnggotaMainWindow(object):
         self.layoutTransaksiTerakhir.setContentsMargins(14, 16, 14, 14)
         self.layoutTransaksiTerakhir.setSpacing(8)
         self.layoutTransaksiTerakhir.setObjectName("layoutTransaksiTerakhir")
+        self.layoutDashTransFooter = QtWidgets.QHBoxLayout()
+        self.layoutDashTransFooter.setObjectName("layoutDashTransFooter")
+        spacerItem5 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
+        self.layoutDashTransFooter.addItem(spacerItem5)
+        self.btnDashLihatSemuaTransaksi = QtWidgets.QPushButton(self.grpTransaksiTerakhir)
+        self.btnDashLihatSemuaTransaksi.setObjectName("btnDashLihatSemuaTransaksi")
+        self.layoutDashTransFooter.addWidget(self.btnDashLihatSemuaTransaksi)
+        self.layoutTransaksiTerakhir.addLayout(self.layoutDashTransFooter)
         self.tblDashTransaksi = QtWidgets.QTableWidget(self.grpTransaksiTerakhir)
-        self.tblDashTransaksi.setMaximumSize(QtCore.QSize(16777215, 165))
         self.tblDashTransaksi.setEditTriggers(QtWidgets.QAbstractItemView.NoEditTriggers)
         self.tblDashTransaksi.setAlternatingRowColors(True)
         self.tblDashTransaksi.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
@@ -523,14 +535,6 @@ class Ui_AnggotaMainWindow(object):
         self.tblDashTransaksi.horizontalHeader().setDefaultSectionSize(140)
         self.tblDashTransaksi.horizontalHeader().setStretchLastSection(True)
         self.layoutTransaksiTerakhir.addWidget(self.tblDashTransaksi)
-        self.layoutDashTransFooter = QtWidgets.QHBoxLayout()
-        self.layoutDashTransFooter.setObjectName("layoutDashTransFooter")
-        spacerItem5 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
-        self.layoutDashTransFooter.addItem(spacerItem5)
-        self.btnDashLihatSemuaTransaksi = QtWidgets.QPushButton(self.grpTransaksiTerakhir)
-        self.btnDashLihatSemuaTransaksi.setObjectName("btnDashLihatSemuaTransaksi")
-        self.layoutDashTransFooter.addWidget(self.btnDashLihatSemuaTransaksi)
-        self.layoutTransaksiTerakhir.addLayout(self.layoutDashTransFooter)
         self.layoutDashboard.addWidget(self.grpTransaksiTerakhir)
         self.stackedAnggota.addWidget(self.pageDashboard)
         self.pagePengajuanPinjaman = QtWidgets.QWidget()
@@ -540,7 +544,7 @@ class Ui_AnggotaMainWindow(object):
         self.layoutPengajuan.setSpacing(12)
         self.layoutPengajuan.setObjectName("layoutPengajuan")
         self.layoutPengajuanToolbar = QtWidgets.QHBoxLayout()
-        self.layoutPengajuanToolbar.setSpacing(8)
+        self.layoutPengajuanToolbar.setSpacing(10)
         self.layoutPengajuanToolbar.setObjectName("layoutPengajuanToolbar")
         self.txtCariPengajuan = QtWidgets.QLineEdit(self.pagePengajuanPinjaman)
         self.txtCariPengajuan.setObjectName("txtCariPengajuan")
@@ -657,7 +661,7 @@ class Ui_AnggotaMainWindow(object):
         spacerItem6 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutInfoPengajuanWrap.addItem(spacerItem6)
         self.layoutPengajuanButtons = QtWidgets.QGridLayout()
-        self.layoutPengajuanButtons.setSpacing(8)
+        self.layoutPengajuanButtons.setSpacing(10)
         self.layoutPengajuanButtons.setObjectName("layoutPengajuanButtons")
         self.btnDetailPengajuan = QtWidgets.QPushButton(self.grpInfoPengajuan)
         self.btnDetailPengajuan.setObjectName("btnDetailPengajuan")
@@ -734,7 +738,7 @@ class Ui_AnggotaMainWindow(object):
         self.layoutTransCards.addWidget(self.cardTransSaldo)
         self.layoutRiwayatTransaksi.addLayout(self.layoutTransCards)
         self.layoutTransToolbar = QtWidgets.QHBoxLayout()
-        self.layoutTransToolbar.setSpacing(8)
+        self.layoutTransToolbar.setSpacing(10)
         self.layoutTransToolbar.setObjectName("layoutTransToolbar")
         self.txtCariTransaksi = QtWidgets.QLineEdit(self.pageRiwayatTransaksi)
         self.txtCariTransaksi.setObjectName("txtCariTransaksi")
@@ -872,7 +876,7 @@ class Ui_AnggotaMainWindow(object):
         self.layoutAngsuranCards.addWidget(self.cardSisaTagihan)
         self.layoutJadwalAngsuran.addLayout(self.layoutAngsuranCards)
         self.layoutAngsuranToolbar = QtWidgets.QHBoxLayout()
-        self.layoutAngsuranToolbar.setSpacing(8)
+        self.layoutAngsuranToolbar.setSpacing(10)
         self.layoutAngsuranToolbar.setObjectName("layoutAngsuranToolbar")
         self.lblFilterPinjaman = QtWidgets.QLabel(self.pageJadwalAngsuran)
         self.lblFilterPinjaman.setObjectName("lblFilterPinjaman")
@@ -991,7 +995,7 @@ class Ui_AnggotaMainWindow(object):
         self.btnDashLihatSemuaTransaksi.setIcon(icon_btnDashLihatSemuaTransaksi)
         self.btnDashLihatSemuaTransaksi.setIconSize(QtCore.QSize(16, 16))
         icon_btnRefreshPengajuan = QtGui.QIcon()
-        icon_btnRefreshPengajuan.addFile(os.path.join(_IMG, "icon_cari.png"))
+        icon_btnRefreshPengajuan.addFile(os.path.join(_IMG, "icon_refresh.png"))
         self.btnRefreshPengajuan.setIcon(icon_btnRefreshPengajuan)
         self.btnRefreshPengajuan.setIconSize(QtCore.QSize(16, 16))
         icon_btnBukaSimulasi = QtGui.QIcon()
@@ -1101,7 +1105,7 @@ class Ui_AnggotaMainWindow(object):
         self.cmbFilterStatusPengajuan.setItemText(2, _translate("AnggotaMainWindow", "Disetujui"))
         self.cmbFilterStatusPengajuan.setItemText(3, _translate("AnggotaMainWindow", "Ditolak"))
         self.cmbFilterStatusPengajuan.setItemText(4, _translate("AnggotaMainWindow", "Dibatalkan"))
-        self.btnRefreshPengajuan.setText(_translate("AnggotaMainWindow", "Cari / Muat Ulang"))
+        self.btnRefreshPengajuan.setText(_translate("AnggotaMainWindow", "Muat Ulang"))
         self.btnRefreshPengajuan.setProperty("btnType", _translate("AnggotaMainWindow", "neutral"))
         self.btnBukaSimulasi.setText(_translate("AnggotaMainWindow", "Hitung Simulasi"))
         self.btnBukaSimulasi.setProperty("btnType", _translate("AnggotaMainWindow", "secondary"))
@@ -1159,7 +1163,7 @@ class Ui_AnggotaMainWindow(object):
         self.dtTransSampai.setDisplayFormat(_translate("AnggotaMainWindow", "dd/MM/yyyy"))
         self.btnFilterTransaksi.setText(_translate("AnggotaMainWindow", "Filter"))
         self.btnFilterTransaksi.setProperty("btnType", _translate("AnggotaMainWindow", "primary"))
-        self.btnResetTransaksi.setText(_translate("AnggotaMainWindow", "Reset"))
+        self.btnResetTransaksi.setText(_translate("AnggotaMainWindow", "Muat Ulang"))
         self.btnResetTransaksi.setProperty("btnType", _translate("AnggotaMainWindow", "neutral"))
         item = self.tblRiwayatTransaksi.horizontalHeaderItem(0)
         item.setText(_translate("AnggotaMainWindow", "ID Transaksi"))

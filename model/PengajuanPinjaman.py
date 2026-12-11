@@ -1,10 +1,9 @@
 import calendar
 from datetime import date, datetime
-from model.connectiondb import get_connection
+from model.connectiondb import get_connection, set_kode_otomatis
 
-
+#Tambah jumlah_bulan ke objek date dengan aman (menjaga akhir bulan)
 def _tambah_bulan(tgl_awal, jumlah_bulan):
-    """Tambah jumlah_bulan ke objek date dengan aman (menjaga akhir bulan)."""
     bulan_total = tgl_awal.month - 1 + jumlah_bulan
     tahun = tgl_awal.year + bulan_total // 12
     bulan = bulan_total % 12 + 1
@@ -12,12 +11,11 @@ def _tambah_bulan(tgl_awal, jumlah_bulan):
     hari = min(tgl_awal.day, hari_maks)
     return date(tahun, bulan, hari)
 
-
+#Model untuk tabel pengajuan_pinjaman serta proses persetujuan menjadi pinjaman + jadwal angsuran
 class PengajuanPinjaman:
-    """Model untuk tabel pengajuan_pinjaman serta proses persetujuan menjadi pinjaman + jadwal angsuran."""
 
+    #Ambil daftar pengajuan pinjaman untuk Petugas atau Anggota tertentu
     def select_data_tabel(self, status="Semua Status", keyword="", id_anggota=None):
-        """Ambil daftar pengajuan pinjaman untuk Petugas atau Anggota tertentu."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -63,8 +61,8 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Ambil satu pengajuan pinjaman lengkap berdasarkan id_pengajuan
     def get_by_id(self, id_pengajuan):
-        """Ambil satu pengajuan pinjaman lengkap berdasarkan id_pengajuan."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -83,8 +81,8 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Ambil 1 pengajuan pinjaman terbaru milik anggota
     def get_terakhir_anggota(self, id_anggota):
-        """Ambil 1 pengajuan pinjaman terbaru milik anggota."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -98,8 +96,8 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Ajukan pinjaman baru dengan status awal menunggu
     def insert_data(self, id_anggota, id_parameter, tanggal_pengajuan, jumlah, tenor, suku_bunga, est_angsuran, est_total_kembali, keperluan):
-        """Ajukan pinjaman baru dengan status awal menunggu."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -123,8 +121,10 @@ class PengajuanPinjaman:
                     keperluan.strip(),
                 ),
             )
+            id_pengajuan = cursor.lastrowid
+            set_kode_otomatis(cursor, "pengajuan_pinjaman", "id_pengajuan", "kode_pengajuan", id_pengajuan, "PGJ", 4)
             conn.commit()
-            return cursor.lastrowid
+            return id_pengajuan
         except Exception:
             conn.rollback()
             raise
@@ -132,11 +132,21 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Ubah pengajuan pinjaman (hanya jika status masih menunggu)
     def update_data(self, id_pengajuan, id_parameter, jumlah, tenor, suku_bunga, est_angsuran, est_total_kembali, keperluan):
-        """Ubah pengajuan pinjaman (hanya jika status masih menunggu)."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
+            cursor.execute(
+                "SELECT status FROM pengajuan_pinjaman WHERE id_pengajuan = %s LIMIT 1 FOR UPDATE",
+                (int(id_pengajuan),),
+            )
+            row = cursor.fetchone()
+            if not row:
+                raise ValueError("Data pengajuan tidak ditemukan.")
+            if row[0] != "menunggu":
+                raise ValueError("Pengajuan tidak dapat diubah karena status bukan lagi Menunggu.")
+
             sql = (
                 "UPDATE pengajuan_pinjaman SET id_parameter = %s, jumlah = %s, tenor = %s, "
                 "suku_bunga = %s, est_angsuran = %s, est_total_kembali = %s, keperluan = %s "
@@ -155,8 +165,6 @@ class PengajuanPinjaman:
                     int(id_pengajuan),
                 ),
             )
-            if cursor.rowcount == 0:
-                raise ValueError("Pengajuan tidak dapat diubah karena status bukan lagi Menunggu.")
             conn.commit()
         except Exception:
             conn.rollback()
@@ -165,8 +173,8 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Batalkan pengajuan pinjaman yang berstatus menunggu
     def batalkan_data(self, id_pengajuan, alasan_batal=""):
-        """Batalkan pengajuan pinjaman yang berstatus menunggu."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -185,8 +193,8 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Setujui pengajuan, buat record pinjaman, dan generate jadwal angsuran bulanan
     def setujui_pengajuan(self, id_pengajuan, id_petugas, tanggal_mulai_angsuran, catatan_petugas=""):
-        """Setujui pengajuan, buat record pinjaman, dan generate jadwal angsuran bulanan."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -252,6 +260,7 @@ class PengajuanPinjaman:
                 ),
             )
             id_pinjaman = cursor.lastrowid
+            set_kode_otomatis(cursor, "pinjaman", "id_pinjaman", "kode_pinjaman", id_pinjaman, "PNJ", 4)
 
             sisa_pokok = jumlah
             for ke in range(1, tenor + 1):
@@ -268,6 +277,8 @@ class PengajuanPinjaman:
                     "VALUES (%s, %s, %s, %s, %s, 'belum_lunas')",
                     (id_pinjaman, ke, tgl_tempo.isoformat(), pokok_ke, bunga_bln),
                 )
+                id_angsuran = cursor.lastrowid
+                set_kode_otomatis(cursor, "angsuran", "id_angsuran", "kode_angsuran", id_angsuran, "ANG", 5)
 
             conn.commit()
             return id_pinjaman
@@ -278,8 +289,8 @@ class PengajuanPinjaman:
             cursor.close()
             conn.close()
 
+    #Tolak pengajuan pinjaman berstatus menunggu beserta alasan penolakan
     def tolak_pengajuan(self, id_pengajuan, id_petugas, catatan_petugas):
-        """Tolak pengajuan pinjaman berstatus menunggu beserta alasan penolakan."""
         conn = get_connection()
         cursor = conn.cursor()
         try:

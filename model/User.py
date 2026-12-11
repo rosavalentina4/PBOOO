@@ -1,11 +1,11 @@
 from model.connectiondb import get_connection, hash_password
 
 
+#Model untuk tabel users (Admin, Petugas, dan akun Anggota).
 class User:
-    """Model untuk tabel users (Admin, Petugas, dan akun Anggota)."""
 
+    #Autentikasi username dan password; kembalikan dict user atau None.
     def login(self, username, password):
-        """Autentikasi username dan password; kembalikan dict user atau None."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -22,8 +22,8 @@ class User:
             cursor.close()
             conn.close()
 
+    #Ambil daftar akun admin & petugas untuk halaman Kelola User.
     def select_data_tabel(self, keyword="", role="Semua Role"):
-        """Ambil daftar akun admin & petugas untuk halaman Kelola User."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -51,8 +51,8 @@ class User:
             cursor.close()
             conn.close()
 
+    #Tambah akun admin/petugas baru.
     def insert_data(self, nama_lengkap, username, password, role, status="aktif"):
-        """Tambah akun admin/petugas baru."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -83,8 +83,8 @@ class User:
             cursor.close()
             conn.close()
 
+    #Ubah data user; password hanya diganti jika diisi.
     def update_data(self, id_user, nama_lengkap, username, password, role, status):
-        """Ubah data user; password hanya diganti jika diisi."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -129,8 +129,8 @@ class User:
             cursor.close()
             conn.close()
 
+    #Hapus akun user berdasarkan id_user.
     def delete_data(self, id_user):
-        """Hapus akun user berdasarkan id_user."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -143,8 +143,8 @@ class User:
             cursor.close()
             conn.close()
 
+    #Verifikasi password lama dan simpan password baru.
     def ubah_password(self, id_user, password_lama, password_baru):
-        """Verifikasi password lama dan simpan password baru."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:

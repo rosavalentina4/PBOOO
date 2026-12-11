@@ -203,6 +203,7 @@ QPushButton[btnType="primary"] {
     border: none;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -216,6 +217,7 @@ QPushButton[btnType="secondary"] {
     border: none;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -229,6 +231,7 @@ QPushButton[btnType="danger"] {
     border: none;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -242,6 +245,7 @@ QPushButton[btnType="neutral"] {
     border: 1px solid #C8D7D3;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
 }
 
 QPushButton[btnType="neutral"]:hover {
@@ -1206,7 +1210,7 @@ QPushButton[btnType="neutral"]:hover {
                <item>
                 <layout class="QGridLayout" name="layoutUserButtons">
                  <property name="spacing">
-                  <number>8</number>
+                  <number>10</number>
                  </property>
                  <item row="0" column="0">
                   <widget class="QPushButton" name="btnTambahUser">
@@ -1622,7 +1626,7 @@ QPushButton[btnType="neutral"]:hover {
                <item>
                 <layout class="QGridLayout" name="layoutParamButtons">
                  <property name="spacing">
-                  <number>8</number>
+                  <number>10</number>
                  </property>
                  <item row="0" column="0">
                   <widget class="QPushButton" name="btnTambahParam">
@@ -1987,25 +1991,6 @@ QPushButton[btnType="neutral"]:hover {
                </size>
               </property>
              </spacer>
-            </item>
-            <item>
-             <widget class="QPushButton" name="btnCetakExcel">
-              <property name="text">
-               <string>Cetak Excel</string>
-              </property>
-              <property name="icon">
-               <iconset>../images/icon_excel.png</iconset>
-              </property>
-              <property name="iconSize">
-               <size>
-                <width>16</width>
-                <height>16</height>
-               </size>
-              </property>
-              <property name="btnType" stdset="0">
-               <string>primary</string>
-              </property>
-             </widget>
             </item>
             <item>
              <widget class="QPushButton" name="btnCetakPdf">

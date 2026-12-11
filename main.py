@@ -16,41 +16,42 @@ from controller.dashboard_petugas import HalamanPetugas
 from model.User import User
 from ui.login import Ui_LoginWindow
 
-
+#Form login utama untuk semua peran
 class HalamanLogin(QtWidgets.QWidget, Ui_LoginWindow):
-    """Form login utama untuk Admin, Petugas, dan Anggota."""
 
+    #Inisialisasi form login
     def __init__(self):
         super().__init__()
         self.setupUi(self)
 
         self.chkShowPassword.toggled.connect(self.toggle_password)
-        self.btnReset.clicked.connect(self.reset_form)
+        self.btnReset.clicked.connect(self.keluar_sistem)
 
+    #Tampilkan atau sembunyikan password
     def toggle_password(self, checked):
         mode = QtWidgets.QLineEdit.Normal if checked else QtWidgets.QLineEdit.Password
         self.txtPassword.setEchoMode(mode)
 
-    def reset_form(self):
-        self.txtUsername.clear()
-        self.txtPassword.clear()
-        self.lblError.clear()
-        self.chkShowPassword.setChecked(False)
-        self.txtUsername.setFocus()
+    #Keluar langsung dari aplikasi
+    def keluar_sistem(self):
+        QtWidgets.QApplication.quit()
 
 
 class AppController:
     """Pengatur alur navigasi antar window Login dan Dashboard sesuai role."""
 
+    #Inisialisasi aplikasi utama
     def __init__(self):
         self.app = QtWidgets.QApplication(sys.argv)
         self.login = None
         self.window = None
 
+    #Jalankan event loop aplikasi
     def run(self):
         self.show_login()
         sys.exit(self.app.exec_())
 
+    #Tampilkan halaman login
     def show_login(self):
         self.login = HalamanLogin()
         self.login.btnLogin.clicked.connect(self.proses_login)
@@ -58,6 +59,7 @@ class AppController:
         self.login.txtUsername.returnPressed.connect(self.login.txtPassword.setFocus)
         self.login.show()
 
+    #Validasi kredensial dan buka dashboard sesuai role
     def proses_login(self):
         username = self.login.txtUsername.text().strip()
         password = self.login.txtPassword.text()

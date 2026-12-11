@@ -1,11 +1,10 @@
 from model.connectiondb import get_connection
 
-
+#Model untuk tabel pinjaman, ringkasan dashboard Admin/Petugas, dan laporan
 class Pinjaman:
-    """Model untuk tabel pinjaman, ringkasan dashboard Admin/Petugas, dan laporan."""
-
+    
+    #Ambil daftar pinjaman milik anggota beserta status sisa tagihan
     def get_pinjaman_anggota(self, id_anggota):
-        """Ambil daftar pinjaman milik anggota beserta status sisa tagihan."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -26,8 +25,8 @@ class Pinjaman:
             cursor.close()
             conn.close()
 
+    #Hitung total kewajiban, sudah dibayar, dan sisa angsuran + denda anggota
     def get_ringkasan_kewajiban(self, id_anggota, id_pinjaman=None):
-        """Hitung total kewajiban, sudah dibayar, dan sisa angsuran + denda anggota."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -55,7 +54,7 @@ class Pinjaman:
             conn.close()
 
     def get_dashboard_admin(self):
-        """Ambil statistik kartu dan ringkasan aktivitas terbaru untuk Dashboard Admin."""
+        #Ambil statistik kartu dan ringkasan aktivitas terbaru untuk Dashboard Admin.
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -77,25 +76,31 @@ class Pinjaman:
 
             sql_ringkasan = (
                 "SELECT t.tanggal AS tanggal, "
+                "t.kode_transaksi AS id_transaksi, "
                 "CONCAT('Simpanan (', t.jenis, ' ', t.kategori, ')') AS kategori, "
                 "u.nama_lengkap AS nama, t.nominal AS nominal, "
-                "COALESCE(t.keterangan, t.kode_transaksi) AS ket "
+                "COALESCE(NULLIF(TRIM(t.keterangan), ''), '-') AS ket, "
+                "'Tercatat' AS status "
                 "FROM transaksi_simpanan t "
                 "JOIN anggota a ON a.id_anggota = t.id_anggota "
                 "JOIN users u ON u.id_user = a.id_user "
                 "UNION ALL "
                 "SELECT pg.tanggal_pengajuan AS tanggal, "
+                "pg.kode_pengajuan AS id_transaksi, "
                 "'Pengajuan Pinjaman' AS kategori, "
                 "u.nama_lengkap AS nama, pg.jumlah AS nominal, "
-                "CONCAT(pg.kode_pengajuan, ' • ', UPPER(pg.status)) AS ket "
+                "COALESCE(NULLIF(TRIM(pg.keperluan), ''), '-') AS ket, "
+                "pg.status AS status "
                 "FROM pengajuan_pinjaman pg "
                 "JOIN anggota a ON a.id_anggota = pg.id_anggota "
                 "JOIN users u ON u.id_user = a.id_user "
                 "UNION ALL "
                 "SELECT g.tanggal_bayar AS tanggal, "
+                "g.kode_angsuran AS id_transaksi, "
                 "'Pembayaran Angsuran' AS kategori, "
                 "u.nama_lengkap AS nama, g.total_bayar AS nominal, "
-                "CONCAT(p.kode_pinjaman, ' ke-', g.angsuran_ke, ' • LUNAS') AS ket "
+                "CONCAT(p.kode_pinjaman, ' (Angsuran ke-', g.angsuran_ke, ')') AS ket, "
+                "g.status AS status "
                 "FROM angsuran g "
                 "JOIN pinjaman p ON p.id_pinjaman = g.id_pinjaman "
                 "JOIN anggota a ON a.id_anggota = p.id_anggota "
@@ -118,7 +123,7 @@ class Pinjaman:
             conn.close()
 
     def get_dashboard_petugas(self):
-        """Ambil statistik kartu dan ringkasan operasional terbaru untuk Dashboard Petugas."""
+        #Ambil statistik kartu dan ringkasan operasional terbaru untuk Dashboard Petugas.
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -181,7 +186,7 @@ class Pinjaman:
             conn.close()
 
     def get_laporan(self, tipe_index, tgl_dari, tgl_sampai):
-        """Ambil data laporan Admin sesuai indeks tipe laporan di ui/laporan_kolom.py."""
+        #Ambil data laporan Admin sesuai indeks tipe laporan di ui/laporan_kolom.py.
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:

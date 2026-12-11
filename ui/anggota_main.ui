@@ -219,6 +219,7 @@ QPushButton[btnType="primary"] {
     border: none;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -232,6 +233,7 @@ QPushButton[btnType="secondary"] {
     border: none;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -245,6 +247,7 @@ QPushButton[btnType="danger"] {
     border: none;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
     font-weight: bold;
 }
 
@@ -258,6 +261,7 @@ QPushButton[btnType="neutral"] {
     border: 1px solid #C8D7D3;
     border-radius: 5px;
     padding: 7px 14px;
+    margin: 3px;
 }
 
 QPushButton[btnType="neutral"]:hover {
@@ -571,6 +575,9 @@ QPushButton[btnType="neutral"]:hover {
              <bool>true</bool>
             </property>
             <layout class="QHBoxLayout" name="layoutWelcomeBanner">
+             <property name="spacing">
+              <number>10</number>
+             </property>
              <property name="leftMargin">
               <number>14</number>
              </property>
@@ -1146,7 +1153,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutPengajuanToolbar">
             <property name="spacing">
-             <number>8</number>
+             <number>10</number>
             </property>
             <item>
              <widget class="QLineEdit" name="txtCariPengajuan">
@@ -1477,7 +1484,7 @@ QPushButton[btnType="neutral"]:hover {
                <item>
                 <layout class="QGridLayout" name="layoutPengajuanButtons">
                  <property name="spacing">
-                  <number>8</number>
+                  <number>10</number>
                  </property>
                  <item row="0" column="0">
                   <widget class="QPushButton" name="btnDetailPengajuan">
@@ -1726,7 +1733,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutTransToolbar">
             <property name="spacing">
-             <number>8</number>
+             <number>10</number>
             </property>
             <item>
              <widget class="QLineEdit" name="txtCariTransaksi">
@@ -2145,7 +2152,7 @@ QPushButton[btnType="neutral"]:hover {
           <item>
            <layout class="QHBoxLayout" name="layoutAngsuranToolbar">
             <property name="spacing">
-             <number>8</number>
+             <number>10</number>
             </property>
             <item>
              <widget class="QLabel" name="lblFilterPinjaman">

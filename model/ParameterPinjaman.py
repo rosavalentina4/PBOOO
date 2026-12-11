@@ -1,11 +1,10 @@
 from model.connectiondb import get_connection
 
-
+#Model untuk tabel parameter_pinjaman (Bunga & Denda)
 class ParameterPinjaman:
-    """Model untuk tabel parameter_pinjaman (Bunga & Denda)."""
 
+    #Ambil daftar parameter pinjaman untuk tabel admin
     def select_data_tabel(self, keyword=""):
-        """Ambil daftar parameter pinjaman untuk tabel admin."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -27,8 +26,8 @@ class ParameterPinjaman:
             cursor.close()
             conn.close()
 
+    #Ambil parameter pinjaman berstatus aktif untuk pilihan pengajuan & simulasi
     def get_aktif(self):
-        """Ambil parameter pinjaman berstatus aktif untuk pilihan pengajuan & simulasi."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -42,8 +41,8 @@ class ParameterPinjaman:
             cursor.close()
             conn.close()
 
+    #Tambah parameter bunga & denda baru
     def insert_data(self, nama_parameter, suku_bunga, tarif_denda, tenor_maks, status="aktif", keterangan=""):
-        """Tambah parameter bunga & denda baru."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -79,8 +78,8 @@ class ParameterPinjaman:
             cursor.close()
             conn.close()
 
+    #"Ubah parameter bunga & denda berdasarkan id_parameter
     def update_data(self, id_parameter, nama_parameter, suku_bunga, tarif_denda, tenor_maks, status, keterangan=""):
-        """Ubah parameter bunga & denda berdasarkan id_parameter."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -116,8 +115,8 @@ class ParameterPinjaman:
             cursor.close()
             conn.close()
 
+    #Hapus parameter pinjaman berdasarkan id_parameter
     def delete_data(self, id_parameter):
-        """Hapus parameter pinjaman berdasarkan id_parameter."""
         conn = get_connection()
         cursor = conn.cursor()
         try:

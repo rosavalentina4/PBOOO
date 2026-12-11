@@ -573,7 +573,7 @@ QPushButton#btnReset:hover {
               </size>
              </property>
              <property name="text">
-              <string>Reset</string>
+              <string>Keluar</string>
              </property>
             </widget>
            </item>

@@ -203,6 +203,7 @@ class Ui_AdminMainWindow(object):
 "    border: none;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -216,6 +217,7 @@ class Ui_AdminMainWindow(object):
 "    border: none;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -229,6 +231,7 @@ class Ui_AdminMainWindow(object):
 "    border: none;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "    font-weight: bold;\n"
 "}\n"
 "\n"
@@ -242,6 +245,7 @@ class Ui_AdminMainWindow(object):
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
+"    margin: 3px;\n"
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
@@ -435,7 +439,7 @@ class Ui_AdminMainWindow(object):
         self.tblDashboardRingkasan.setTextElideMode(QtCore.Qt.ElideNone)
         self.tblDashboardRingkasan.setHorizontalScrollMode(QtWidgets.QAbstractItemView.ScrollPerPixel)
         self.tblDashboardRingkasan.setObjectName("tblDashboardRingkasan")
-        self.tblDashboardRingkasan.setColumnCount(5)
+        self.tblDashboardRingkasan.setColumnCount(7)
         self.tblDashboardRingkasan.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
         self.tblDashboardRingkasan.setHorizontalHeaderItem(0, item)
@@ -447,9 +451,19 @@ class Ui_AdminMainWindow(object):
         self.tblDashboardRingkasan.setHorizontalHeaderItem(3, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblDashboardRingkasan.setHorizontalHeaderItem(4, item)
-        self.tblDashboardRingkasan.horizontalHeader().setDefaultSectionSize(195)
-        self.tblDashboardRingkasan.horizontalHeader().setMinimumSectionSize(140)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblDashboardRingkasan.setHorizontalHeaderItem(5, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblDashboardRingkasan.setHorizontalHeaderItem(6, item)
+        self.tblDashboardRingkasan.horizontalHeader().setDefaultSectionSize(145)
+        self.tblDashboardRingkasan.horizontalHeader().setMinimumSectionSize(110)
         self.tblDashboardRingkasan.horizontalHeader().setStretchLastSection(True)
+        self.tblDashboardRingkasan.setColumnWidth(0, 115)
+        self.tblDashboardRingkasan.setColumnWidth(1, 120)
+        self.tblDashboardRingkasan.setColumnWidth(2, 220)
+        self.tblDashboardRingkasan.setColumnWidth(3, 165)
+        self.tblDashboardRingkasan.setColumnWidth(4, 135)
+        self.tblDashboardRingkasan.setColumnWidth(5, 200)
         self.tblDashboardRingkasan.verticalHeader().setDefaultSectionSize(34)
         self.layoutDashboardTable.addWidget(self.tblDashboardRingkasan)
         self.layoutDashboard.addWidget(self.grpDashboardRingkasan)
@@ -566,7 +580,7 @@ class Ui_AdminMainWindow(object):
         spacerItem3 = QtWidgets.QSpacerItem(20, 40, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormUserWrap.addItem(spacerItem3)
         self.layoutUserButtons = QtWidgets.QGridLayout()
-        self.layoutUserButtons.setSpacing(8)
+        self.layoutUserButtons.setSpacing(10)
         self.layoutUserButtons.setObjectName("layoutUserButtons")
         self.btnTambahUser = QtWidgets.QPushButton(self.grpFormUser)
         self.btnTambahUser.setObjectName("btnTambahUser")
@@ -704,7 +718,7 @@ class Ui_AdminMainWindow(object):
         spacerItem4 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormParamWrap.addItem(spacerItem4)
         self.layoutParamButtons = QtWidgets.QGridLayout()
-        self.layoutParamButtons.setSpacing(8)
+        self.layoutParamButtons.setSpacing(10)
         self.layoutParamButtons.setObjectName("layoutParamButtons")
         self.btnTambahParam = QtWidgets.QPushButton(self.grpFormParam)
         self.btnTambahParam.setObjectName("btnTambahParam")
@@ -815,9 +829,6 @@ class Ui_AdminMainWindow(object):
         self.layoutLaporanBottom.addWidget(self.lblRingkasanLaporan)
         spacerItem5 = QtWidgets.QSpacerItem(40, 20, QtWidgets.QSizePolicy.Expanding, QtWidgets.QSizePolicy.Minimum)
         self.layoutLaporanBottom.addItem(spacerItem5)
-        self.btnCetakExcel = QtWidgets.QPushButton(self.pageLaporan)
-        self.btnCetakExcel.setObjectName("btnCetakExcel")
-        self.layoutLaporanBottom.addWidget(self.btnCetakExcel)
         self.btnCetakPdf = QtWidgets.QPushButton(self.pageLaporan)
         self.btnCetakPdf.setObjectName("btnCetakPdf")
         self.layoutLaporanBottom.addWidget(self.btnCetakPdf)
@@ -936,7 +947,7 @@ class Ui_AdminMainWindow(object):
         self.btnRefreshDashboard.setIcon(icon_btnRefreshDashboard)
         self.btnRefreshDashboard.setIconSize(QtCore.QSize(16, 16))
         icon_btnRefreshUser = QtGui.QIcon()
-        icon_btnRefreshUser.addFile(os.path.join(_IMG, "icon_cari.png"))
+        icon_btnRefreshUser.addFile(os.path.join(_IMG, "icon_refresh.png"))
         self.btnRefreshUser.setIcon(icon_btnRefreshUser)
         self.btnRefreshUser.setIconSize(QtCore.QSize(16, 16))
         icon_btnTambahUser = QtGui.QIcon()
@@ -956,7 +967,7 @@ class Ui_AdminMainWindow(object):
         self.btnResetUser.setIcon(icon_btnResetUser)
         self.btnResetUser.setIconSize(QtCore.QSize(16, 16))
         icon_btnRefreshParam = QtGui.QIcon()
-        icon_btnRefreshParam.addFile(os.path.join(_IMG, "icon_cari.png"))
+        icon_btnRefreshParam.addFile(os.path.join(_IMG, "icon_refresh.png"))
         self.btnRefreshParam.setIcon(icon_btnRefreshParam)
         self.btnRefreshParam.setIconSize(QtCore.QSize(16, 16))
         icon_btnTambahParam = QtGui.QIcon()
@@ -979,16 +990,12 @@ class Ui_AdminMainWindow(object):
         icon_btnTampilkanLaporan.addFile(os.path.join(_IMG, "icon_refresh.png"))
         self.btnTampilkanLaporan.setIcon(icon_btnTampilkanLaporan)
         self.btnTampilkanLaporan.setIconSize(QtCore.QSize(16, 16))
-        icon_btnCetakExcel = QtGui.QIcon()
-        icon_btnCetakExcel.addFile(os.path.join(_IMG, "icon_excel.png"))
-        self.btnCetakExcel.setIcon(icon_btnCetakExcel)
-        self.btnCetakExcel.setIconSize(QtCore.QSize(16, 16))
         icon_btnCetakPdf = QtGui.QIcon()
         icon_btnCetakPdf.addFile(os.path.join(_IMG, "icon_pdf.png"))
         self.btnCetakPdf.setIcon(icon_btnCetakPdf)
         self.btnCetakPdf.setIconSize(QtCore.QSize(16, 16))
         icon_btnFilterTransaksi = QtGui.QIcon()
-        icon_btnFilterTransaksi.addFile(os.path.join(_IMG, "icon_cek.png"))
+        icon_btnFilterTransaksi.addFile(os.path.join(_IMG, "icon_refresh.png"))
         self.btnFilterTransaksi.setIcon(icon_btnFilterTransaksi)
         self.btnFilterTransaksi.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(AdminMainWindow)
@@ -1028,18 +1035,22 @@ class Ui_AdminMainWindow(object):
         item = self.tblDashboardRingkasan.horizontalHeaderItem(0)
         item.setText(_translate("AdminMainWindow", "Tanggal"))
         item = self.tblDashboardRingkasan.horizontalHeaderItem(1)
-        item.setText(_translate("AdminMainWindow", "Kategori"))
+        item.setText(_translate("AdminMainWindow", "ID Transaksi"))
         item = self.tblDashboardRingkasan.horizontalHeaderItem(2)
-        item.setText(_translate("AdminMainWindow", "Nama Anggota / User"))
+        item.setText(_translate("AdminMainWindow", "Kategori"))
         item = self.tblDashboardRingkasan.horizontalHeaderItem(3)
-        item.setText(_translate("AdminMainWindow", "Nominal"))
+        item.setText(_translate("AdminMainWindow", "Nama Anggota / User"))
         item = self.tblDashboardRingkasan.horizontalHeaderItem(4)
-        item.setText(_translate("AdminMainWindow", "Status / Keterangan"))
+        item.setText(_translate("AdminMainWindow", "Nominal"))
+        item = self.tblDashboardRingkasan.horizontalHeaderItem(5)
+        item.setText(_translate("AdminMainWindow", "Keterangan"))
+        item = self.tblDashboardRingkasan.horizontalHeaderItem(6)
+        item.setText(_translate("AdminMainWindow", "Status"))
         self.txtCariUser.setPlaceholderText(_translate("AdminMainWindow", "Cari nama atau username..."))
         self.cmbFilterRoleUser.setItemText(0, _translate("AdminMainWindow", "Semua Role"))
         self.cmbFilterRoleUser.setItemText(1, _translate("AdminMainWindow", "Admin"))
         self.cmbFilterRoleUser.setItemText(2, _translate("AdminMainWindow", "Petugas"))
-        self.btnRefreshUser.setText(_translate("AdminMainWindow", "Cari / Muat Ulang"))
+        self.btnRefreshUser.setText(_translate("AdminMainWindow", "Muat Ulang"))
         self.btnRefreshUser.setProperty("btnType", _translate("AdminMainWindow", "neutral"))
         item = self.tblUser.horizontalHeaderItem(0)
         item.setText(_translate("AdminMainWindow", "ID User"))
@@ -1072,10 +1083,10 @@ class Ui_AdminMainWindow(object):
         self.btnEditUser.setProperty("btnType", _translate("AdminMainWindow", "secondary"))
         self.btnHapusUser.setText(_translate("AdminMainWindow", "Hapus"))
         self.btnHapusUser.setProperty("btnType", _translate("AdminMainWindow", "danger"))
-        self.btnResetUser.setText(_translate("AdminMainWindow", "Reset"))
+        self.btnResetUser.setText(_translate("AdminMainWindow", "Muat Ulang"))
         self.btnResetUser.setProperty("btnType", _translate("AdminMainWindow", "neutral"))
         self.txtCariParam.setPlaceholderText(_translate("AdminMainWindow", "Cari nama parameter bunga / denda..."))
-        self.btnRefreshParam.setText(_translate("AdminMainWindow", "Cari / Muat Ulang"))
+        self.btnRefreshParam.setText(_translate("AdminMainWindow", "Muat Ulang"))
         self.btnRefreshParam.setProperty("btnType", _translate("AdminMainWindow", "neutral"))
         item = self.tblParameter.horizontalHeaderItem(0)
         item.setText(_translate("AdminMainWindow", "ID"))
@@ -1111,7 +1122,7 @@ class Ui_AdminMainWindow(object):
         self.btnUbahParam.setProperty("btnType", _translate("AdminMainWindow", "secondary"))
         self.btnHapusParam.setText(_translate("AdminMainWindow", "Hapus"))
         self.btnHapusParam.setProperty("btnType", _translate("AdminMainWindow", "danger"))
-        self.btnResetParam.setText(_translate("AdminMainWindow", "Reset"))
+        self.btnResetParam.setText(_translate("AdminMainWindow", "Muat Ulang"))
         self.btnResetParam.setProperty("btnType", _translate("AdminMainWindow", "neutral"))
         self.grpFilterLaporan.setTitle(_translate("AdminMainWindow", "Periode && Jenis Laporan"))
         self.lblDariTanggal.setText(_translate("AdminMainWindow", "Dari"))
@@ -1141,8 +1152,6 @@ class Ui_AdminMainWindow(object):
         item = self.tblLaporan.horizontalHeaderItem(6)
         item.setText(_translate("AdminMainWindow", "Status"))
         self.lblRingkasanLaporan.setText(_translate("AdminMainWindow", "Total Data: 0  |  Total Nominal: Rp 0"))
-        self.btnCetakExcel.setText(_translate("AdminMainWindow", "Cetak Excel"))
-        self.btnCetakExcel.setProperty("btnType", _translate("AdminMainWindow", "primary"))
         self.btnCetakPdf.setText(_translate("AdminMainWindow", "Cetak PDF"))
         self.btnCetakPdf.setProperty("btnType", _translate("AdminMainWindow", "secondary"))
         self.grpFilterTransaksi.setTitle(_translate("AdminMainWindow", "Filter Riwayat Transaksi Simpanan (Mode Lihat Admin)"))
@@ -1154,7 +1163,7 @@ class Ui_AdminMainWindow(object):
         self.cmbJenisTransaksi.setItemText(1, _translate("AdminMainWindow", "Setoran"))
         self.cmbJenisTransaksi.setItemText(2, _translate("AdminMainWindow", "Penarikan"))
         self.txtCariTransaksi.setPlaceholderText(_translate("AdminMainWindow", "Cari ID atau nama anggota..."))
-        self.btnFilterTransaksi.setText(_translate("AdminMainWindow", "Tampilkan"))
+        self.btnFilterTransaksi.setText(_translate("AdminMainWindow", "Muat Ulang"))
         self.btnFilterTransaksi.setProperty("btnType", _translate("AdminMainWindow", "primary"))
         item = self.tblTransaksi.horizontalHeaderItem(0)
         item.setText(_translate("AdminMainWindow", "ID Transaksi"))

@@ -1,12 +1,11 @@
 from datetime import date
-from model.connectiondb import get_connection, hash_password
+from model.connectiondb import get_connection, hash_password, set_kode_otomatis
 
-
+#Model untuk tabel anggota beserta akun users dan saldo dari v_saldo_anggota.
 class Anggota:
-    """Model untuk tabel anggota beserta akun users dan saldo dari v_saldo_anggota."""
 
+    #Ambil detail anggota lengkap berdasarkan id_user login.
     def get_by_user_id(self, id_user):
-        """Ambil detail anggota lengkap berdasarkan id_user login."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -28,8 +27,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Cari anggota berdasarkan kode_anggota (misal AGT-001) atau id_anggota angka.
     def get_by_kode_or_id(self, kode_or_id):
-        """Cari anggota berdasarkan kode_anggota (misal AGT-001) atau id_anggota angka."""
         teks = str(kode_or_id or "").strip().upper()
         if not teks:
             return None
@@ -57,8 +56,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Ambil data seluruh anggota untuk tabel Data Anggota Petugas.
     def select_data_tabel(self, keyword="", status="Semua Status"):
-        """Ambil data seluruh anggota untuk tabel Data Anggota Petugas."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -95,8 +94,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Buat akun user anggota, data anggota, dan setoran simpanan pokok awal jika > 0.
     def insert_data(self, nik, nama_lengkap, no_hp, alamat, username, password, simpanan_pokok, status, id_petugas):
-        """Buat akun user anggota, data anggota, dan setoran simpanan pokok awal jika > 0."""
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -123,6 +122,7 @@ class Anggota:
                 (id_user, nik.strip(), no_hp.strip(), alamat.strip() or None, hari_ini, st),
             )
             id_anggota = cursor.lastrowid
+            set_kode_otomatis(cursor, "anggota", "id_anggota", "kode_anggota", id_anggota, "AGT", 3)
 
             pokok = float(simpanan_pokok or 0)
             if pokok > 0:
@@ -132,6 +132,8 @@ class Anggota:
                     "VALUES (%s, %s, %s, 'setoran', 'pokok', %s, 0, %s, 'Simpanan pokok awal')",
                     (id_anggota, int(id_petugas), hari_ini, pokok, pokok),
                 )
+                id_trx = cursor.lastrowid
+                set_kode_otomatis(cursor, "transaksi_simpanan", "id_transaksi", "kode_transaksi", id_trx, "TRX", 5)
 
             conn.commit()
             return id_anggota
@@ -142,8 +144,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Ubah profil anggota dan akun user terkait.
     def update_data(self, id_anggota, nik, nama_lengkap, no_hp, alamat, username, password, status):
-        """Ubah profil anggota dan akun user terkait."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -192,8 +194,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Hapus anggota beserta riwayat transaksi, pinjaman, dan akun user-nya.
     def delete_data(self, id_anggota):
-        """Hapus anggota beserta riwayat transaksi, pinjaman, dan akun user-nya."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -222,8 +224,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Ambil rincian saldo simpanan anggota dari view v_saldo_anggota
     def get_saldo(self, id_anggota):
-        """Ambil rincian saldo simpanan anggota dari view v_saldo_anggota."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
@@ -243,8 +245,8 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Ambil ringkasan lengkap anggota + jumlah pinjaman aktif untuk tombol Cek Verifikasi
     def get_ringkasan_cek_anggota(self, id_anggota):
-        """Ambil ringkasan lengkap anggota + jumlah pinjaman aktif untuk tombol Cek Verifikasi."""
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:

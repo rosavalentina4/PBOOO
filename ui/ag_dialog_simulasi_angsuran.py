@@ -388,7 +388,7 @@ class Ui_DialogSimulasiAngsuran(object):
         self.spnSimNominal.setPrefix(_translate("DialogSimulasiAngsuran", "Rp "))
         self.lblSimTenor.setText(_translate("DialogSimulasiAngsuran", "Tenor"))
         self.spnSimTenor.setSuffix(_translate("DialogSimulasiAngsuran", " bulan"))
-        self.btnResetSimulasi.setText(_translate("DialogSimulasiAngsuran", "Reset"))
+        self.btnResetSimulasi.setText(_translate("DialogSimulasiAngsuran", "Muat Ulang"))
         self.btnResetSimulasi.setProperty("btnType", _translate("DialogSimulasiAngsuran", "neutral"))
         self.btnHitungSimulasi.setText(_translate("DialogSimulasiAngsuran", "Hitung Simulasi"))
         self.btnHitungSimulasi.setProperty("btnType", _translate("DialogSimulasiAngsuran", "secondary"))
