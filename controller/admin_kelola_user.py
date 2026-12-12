@@ -1,4 +1,6 @@
-from PyQt5 import QtWidgets
+import os
+
+from PyQt5 import QtGui, QtWidgets
 
 from controller.ui_helper import terapkan_warna_status
 
@@ -18,6 +20,26 @@ class AdminKelolaUserMixin:
         self.btnEditUser.clicked.connect(self.ubah_user)
         self.btnHapusUser.clicked.connect(self.hapus_user)
         self.btnResetUser.clicked.connect(self.reset_form_user)
+
+        img_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
+        self._icon_eye_open = QtGui.QIcon(os.path.join(img_dir, "icon_eye_open.png"))
+        self._icon_eye_closed = QtGui.QIcon(os.path.join(img_dir, "icon_eye_closed.png"))
+        self._act_toggle_pw_user = self.txtUserPassword.addAction(
+            self._icon_eye_closed, QtWidgets.QLineEdit.TrailingPosition
+        )
+        self._act_toggle_pw_user.setCheckable(True)
+        self._act_toggle_pw_user.setToolTip("Tampilkan / sembunyikan password")
+        self._act_toggle_pw_user.toggled.connect(self._toggle_password_user)
+
+    # Menampilkan atau menyembunyikan teks password pada input password user Admin
+    #Ubah echo mode input password user dan ikon mata sesuai status toggle.
+    def _toggle_password_user(self, checked):
+        if checked:
+            self.txtUserPassword.setEchoMode(QtWidgets.QLineEdit.Normal)
+            self._act_toggle_pw_user.setIcon(self._icon_eye_open)
+        else:
+            self.txtUserPassword.setEchoMode(QtWidgets.QLineEdit.Password)
+            self._act_toggle_pw_user.setIcon(self._icon_eye_closed)
 
     # Mengembalikan filter Kelola User ke setelan default dan memuat ulang tabel
     #Reset kolom pencarian dan filter role ke nilai awal lalu muat ulang tabel user.
@@ -60,13 +82,14 @@ class AdminKelolaUserMixin:
     #Tampilkan detail user terpilih ke form edit di sebelah kanan.
     def pilih_user(self):
         row = self.tblUser.currentRow()
-        if row < 0:
+        if row < 0 or not self.tblUser.selectionModel().hasSelection():
             return
         self.txtUserId.setText(self.tblUser.item(row, 0).text())
         self.txtUserNama.setText(self.tblUser.item(row, 1).text())
         self.txtUserUsername.setText(self.tblUser.item(row, 2).text())
         self.txtUserPassword.clear()
         self.txtUserPassword.setPlaceholderText("Kosongkan jika tidak diubah")
+        self._act_toggle_pw_user.setChecked(False)
         self.cmbUserRole.setCurrentText(self.tblUser.item(row, 3).text())
         self.cmbUserStatus.setCurrentText(self.tblUser.item(row, 4).text())
 
@@ -78,9 +101,13 @@ class AdminKelolaUserMixin:
         self.txtUserUsername.clear()
         self.txtUserPassword.clear()
         self.txtUserPassword.setPlaceholderText("Password akun")
+        self._act_toggle_pw_user.setChecked(False)
         self.cmbUserRole.setCurrentIndex(0)
         self.cmbUserStatus.setCurrentIndex(0)
+        self.tblUser.blockSignals(True)
         self.tblUser.clearSelection()
+        self.tblUser.setCurrentCell(-1, -1)
+        self.tblUser.blockSignals(False)
 
     # Menambahkan akun admin atau petugas baru ke database
     #Validasi input form dan simpan data user baru.

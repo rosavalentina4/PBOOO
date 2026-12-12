@@ -497,12 +497,6 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         self.btnCatatAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
         self.btnCatatAngsuran.setObjectName("btnCatatAngsuran")
         self.layoutAngsuranButtons.addWidget(self.btnCatatAngsuran, 0, 0, 1, 1)
-        self.btnUbahAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
-        self.btnUbahAngsuran.setObjectName("btnUbahAngsuran")
-        self.layoutAngsuranButtons.addWidget(self.btnUbahAngsuran, 0, 1, 1, 1)
-        self.btnResetAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
-        self.btnResetAngsuran.setObjectName("btnResetAngsuran")
-        self.layoutAngsuranButtons.addWidget(self.btnResetAngsuran, 1, 0, 1, 2)
         self.layoutFormAngsuranWrap.addLayout(self.layoutAngsuranButtons)
         self.layoutAngsuranBody.addWidget(self.grpFormAngsuran)
         self.layoutAngsuran.addLayout(self.layoutAngsuranBody)
@@ -543,14 +537,6 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         icon_btnCatatAngsuran.addFile(os.path.join(_IMG, "icon_catat_bayar.png"))
         self.btnCatatAngsuran.setIcon(icon_btnCatatAngsuran)
         self.btnCatatAngsuran.setIconSize(QtCore.QSize(16, 16))
-        icon_btnUbahAngsuran = QtGui.QIcon()
-        icon_btnUbahAngsuran.addFile(os.path.join(_IMG, "icon_ubah.png"))
-        self.btnUbahAngsuran.setIcon(icon_btnUbahAngsuran)
-        self.btnUbahAngsuran.setIconSize(QtCore.QSize(16, 16))
-        icon_btnResetAngsuran = QtGui.QIcon()
-        icon_btnResetAngsuran.addFile(os.path.join(_IMG, "icon_reset.png"))
-        self.btnResetAngsuran.setIcon(icon_btnResetAngsuran)
-        self.btnResetAngsuran.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(PetugasKelolaAngsuranWindow)
         QtCore.QMetaObject.connectSlotsByName(PetugasKelolaAngsuranWindow)
 
@@ -614,10 +600,6 @@ class Ui_PetugasKelolaAngsuranWindow(object):
         self.chkBayarDenda.setText(_translate("PetugasKelolaAngsuranWindow", "Catat pembayaran denda bersamaan"))
         self.btnCatatAngsuran.setText(_translate("PetugasKelolaAngsuranWindow", "Catat Bayar"))
         self.btnCatatAngsuran.setProperty("btnType", _translate("PetugasKelolaAngsuranWindow", "primary"))
-        self.btnUbahAngsuran.setText(_translate("PetugasKelolaAngsuranWindow", "Ubah"))
-        self.btnUbahAngsuran.setProperty("btnType", _translate("PetugasKelolaAngsuranWindow", "secondary"))
-        self.btnResetAngsuran.setText(_translate("PetugasKelolaAngsuranWindow", "Reset"))
-        self.btnResetAngsuran.setProperty("btnType", _translate("PetugasKelolaAngsuranWindow", "neutral"))
 
 
 if __name__ == "__main__":

@@ -22,8 +22,6 @@ class PetugasKelolaAngsuranMixin:
         self.spnNominalDenda.valueChanged.connect(lambda _v: self.perbarui_total_bayar())
         self.chkBayarDenda.toggled.connect(lambda _c: self.perbarui_total_bayar())
         self.btnCatatAngsuran.clicked.connect(self.catat_bayar_angsuran)
-        self.btnUbahAngsuran.clicked.connect(self.ubah_angsuran)
-        self.btnResetAngsuran.clicked.connect(self.reset_form_angsuran)
 
     # Mengembalikan filter Kelola Angsuran ke setelan default dan memuat ulang tabel
     #Reset pencarian & filter status angsuran ke default lalu muat ulang tabel.
@@ -44,6 +42,7 @@ class PetugasKelolaAngsuranMixin:
             status = self.cmbFilterStatusAngsuran.currentText()
             rows = self.angsuran_model.select_data_tabel(status, keyword)
 
+            self.reset_form_angsuran()
             self.tblAngsuran.setRowCount(0)
             for r in rows:
                 row = self.tblAngsuran.rowCount()
@@ -80,7 +79,7 @@ class PetugasKelolaAngsuranMixin:
     #Tampilkan data angsuran terpilih ke form pembayaran dan hitung denda keterlambatan.
     def pilih_angsuran(self):
         row = self.tblAngsuran.currentRow()
-        if row < 0:
+        if row < 0 or not self.tblAngsuran.selectionModel().hasSelection():
             return
         data = self.tblAngsuran.item(row, 0).data(QtCore.Qt.UserRole)
         if not data:
@@ -118,10 +117,24 @@ class PetugasKelolaAngsuranMixin:
         for w in widgets:
             w.blockSignals(False)
 
-        if data["status"] == "lunas":
+        sudah_lunas = data["status"] == "lunas"
+        self._atur_mode_form_angsuran(lunas=sudah_lunas)
+
+        if sudah_lunas:
             self.perbarui_total_bayar()
         else:
             self.hitung_otomatis_denda()
+
+    # Mengatur status aktif/nonaktif kontrol form pembayaran angsuran berdasarkan status lunas
+    #Nonaktifkan input & tombol Catat Bayar saat angsuran sudah lunas.
+    def _atur_mode_form_angsuran(self, lunas=False):
+        self.txtAngsuranIdPinjaman.setReadOnly(lunas)
+        self.dateBayarAngsuran.setEnabled(not lunas)
+        self.spnNominalPokokBunga.setReadOnly(lunas)
+        self.spnHariTerlambat.setReadOnly(lunas)
+        self.spnNominalDenda.setReadOnly(lunas)
+        self.chkBayarDenda.setEnabled(not lunas)
+        self.btnCatatAngsuran.setEnabled(not lunas)
 
     # Menghitung ulang total bayar (pokok + bunga + denda jika dicentang)
     #Perbarui tampilan total bayar berdasarkan nominal angsuran dan status checkbox denda.
@@ -178,6 +191,7 @@ class PetugasKelolaAngsuranMixin:
     #Kembalikan form pembayaran angsuran ke keadaan kosong awal.
     def reset_form_angsuran(self):
         self.angsuran_terpilih = None
+        self._atur_mode_form_angsuran(lunas=False)
         self.txtAngsuranId.clear()
         self.txtAngsuranIdPinjaman.clear()
         self.txtAngsuranNamaAnggota.clear()
@@ -190,16 +204,36 @@ class PetugasKelolaAngsuranMixin:
         self.spnNominalDenda.setValue(0)
         self.txtTotalBayarAngsuran.setText("Rp 0")
         self.chkBayarDenda.setChecked(False)
+        self.tblAngsuran.blockSignals(True)
         self.tblAngsuran.clearSelection()
+        self.tblAngsuran.setCurrentCell(-1, -1)
+        self.tblAngsuran.blockSignals(False)
 
     # Mencatat pelunasan pembayaran angsuran terpilih ke database
-    #Validasi angsuran belum lunas lalu simpan pembayaran dan sinkronkan status pinjaman.
+    #Validasi angsuran belum lunas dan urutan angsuran lalu simpan pembayaran.
     def catat_bayar_angsuran(self):
         if not self.angsuran_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih jadwal angsuran pada tabel terlebih dahulu!")
             return
         if self.angsuran_terpilih["status"] == "lunas":
             QtWidgets.QMessageBox.information(self, "Info", "Angsuran ini sudah berstatus Lunas.")
+            return
+
+        try:
+            belum_lunas_ke = self.angsuran_model.get_angsuran_sebelumnya_belum_lunas(
+                self.angsuran_terpilih["id_pinjaman"],
+                self.angsuran_terpilih["angsuran_ke"],
+            )
+            if belum_lunas_ke is not None:
+                QtWidgets.QMessageBox.warning(
+                    self,
+                    "Urutan Pembayaran",
+                    f"Angsuran ke-{self.angsuran_terpilih['angsuran_ke']} belum dapat dibayar!\n"
+                    f"Harap lunasi angsuran ke-{belum_lunas_ke} terlebih dahulu.",
+                )
+                return
+        except Exception as exc:
+            QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memeriksa urutan angsuran:\n{exc}")
             return
 
         tgl_bayar = self.dateBayarAngsuran.date().toString("yyyy-MM-dd")
@@ -223,41 +257,3 @@ class PetugasKelolaAngsuranMixin:
             self.muat_tabel_angsuran()
         except Exception as exc:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal mencatat pembayaran:\n{exc}")
-
-    # Memperbarui data koreksi denda atau keterlambatan pada angsuran terpilih
-    #Simpan perubahan data angsuran terpilih dengan status tetap lunas atau terlambat/belum lunas.
-    def ubah_angsuran(self):
-        if not self.angsuran_terpilih:
-            QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih angsuran pada tabel terlebih dahulu!")
-            return
-
-        tgl_bayar = self.dateBayarAngsuran.date().toString("yyyy-MM-dd")
-        nominal = self.spnNominalPokokBunga.value()
-        hari = self.spnHariTerlambat.value()
-        denda = self.spnNominalDenda.value()
-        bayar_denda = self.chkBayarDenda.isChecked()
-        total_bayar = nominal + (denda if bayar_denda else 0.0)
-        if self.angsuran_terpilih["status"] == "lunas":
-            status = "lunas"
-        elif denda > 0 or hari > 0:
-            status = "terlambat"
-        else:
-            status = "belum_lunas"
-
-        try:
-            self.angsuran_model.update_data(
-                self.angsuran_terpilih["id_angsuran"],
-                self.angsuran_terpilih["angsuran_ke"],
-                tgl_bayar,
-                hari,
-                denda,
-                bayar_denda,
-                total_bayar,
-                status,
-                self.id_petugas,
-            )
-            QtWidgets.QMessageBox.information(self, "Berhasil", "Data angsuran berhasil diperbarui.")
-            self.reset_form_angsuran()
-            self.muat_tabel_angsuran()
-        except Exception as exc:
-            QtWidgets.QMessageBox.critical(self, "Error", f"Gagal mengubah data angsuran:\n{exc}")

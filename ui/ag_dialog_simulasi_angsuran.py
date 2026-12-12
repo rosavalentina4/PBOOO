@@ -160,9 +160,23 @@ class Ui_DialogSimulasiAngsuran(object):
 "    background-color: #215973;\n"
 "}\n"
 "\n"
+"QPushButton[btnType=\"danger\"] {\n"
+"    background-color: #C24141;\n"
+"    color: #FFFFFF;\n"
+"    border: none;\n"
+"    border-radius: 5px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
+"    font-weight: bold;\n"
+"}\n"
+"\n"
+"QPushButton[btnType=\"danger\"]:hover {\n"
+"    background-color: #9E3030;\n"
+"}\n"
+"\n"
 "QPushButton[btnType=\"neutral\"] {\n"
-"    background-color: #EDF3F1;\n"
-"    color: #2B423E;\n"
+"    background-color: #FFFFFF;\n"
+"    color: #1E2D2B;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
 "    padding: 8px 16px;\n"
@@ -170,7 +184,7 @@ class Ui_DialogSimulasiAngsuran(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
-"    background-color: #DFEAE6;\n"
+"    background-color: #EDF3F1;\n"
 "}")
         self.layoutSimulasiRoot = QtWidgets.QVBoxLayout(DialogSimulasiAngsuran)
         self.layoutSimulasiRoot.setContentsMargins(0, 0, 0, 0)
@@ -410,7 +424,7 @@ class Ui_DialogSimulasiAngsuran(object):
         item = self.tblSimulasiAngsuran.horizontalHeaderItem(4)
         item.setText(_translate("DialogSimulasiAngsuran", "Sisa Pokok (Rp)"))
         self.btnTutupSimulasi.setText(_translate("DialogSimulasiAngsuran", "Tutup"))
-        self.btnTutupSimulasi.setProperty("btnType", _translate("DialogSimulasiAngsuran", "neutral"))
+        self.btnTutupSimulasi.setProperty("btnType", _translate("DialogSimulasiAngsuran", "danger"))
         self.btnAjukanDariSimulasi.setText(_translate("DialogSimulasiAngsuran", "Ajukan Pinjaman Ini"))
         self.btnAjukanDariSimulasi.setProperty("btnType", _translate("DialogSimulasiAngsuran", "primary"))
 

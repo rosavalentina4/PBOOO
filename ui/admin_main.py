@@ -240,8 +240,8 @@ class Ui_AdminMainWindow(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"] {\n"
-"    background-color: #EDF3F1;\n"
-"    color: #2B423E;\n"
+"    background-color: #FFFFFF;\n"
+"    color: #1E2D2B;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
@@ -249,7 +249,16 @@ class Ui_AdminMainWindow(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
-"    background-color: #DFEAE6;\n"
+"    background-color: #EDF3F1;\n"
+"}\n"
+"\n"
+"QPushButton[btnType=\"primary\"]:disabled,\n"
+"QPushButton[btnType=\"secondary\"]:disabled,\n"
+"QPushButton[btnType=\"danger\"]:disabled,\n"
+"QPushButton[btnType=\"neutral\"]:disabled {\n"
+"    background-color: #CBD5D2;\n"
+"    color: #7A8C88;\n"
+"    border: 1px solid #B8C7C3;\n"
 "}")
         self.centralwidget = QtWidgets.QWidget(AdminMainWindow)
         self.centralwidget.setObjectName("centralwidget")
@@ -699,21 +708,13 @@ class Ui_AdminMainWindow(object):
         self.spnTenorMaks.setProperty("value", 12)
         self.spnTenorMaks.setObjectName("spnTenorMaks")
         self.formParameter.setWidget(4, QtWidgets.QFormLayout.FieldRole, self.spnTenorMaks)
-        self.lblParamStatus = QtWidgets.QLabel(self.grpFormParam)
-        self.lblParamStatus.setObjectName("lblParamStatus")
-        self.formParameter.setWidget(5, QtWidgets.QFormLayout.LabelRole, self.lblParamStatus)
-        self.cmbParamStatus = QtWidgets.QComboBox(self.grpFormParam)
-        self.cmbParamStatus.setObjectName("cmbParamStatus")
-        self.cmbParamStatus.addItem("")
-        self.cmbParamStatus.addItem("")
-        self.formParameter.setWidget(5, QtWidgets.QFormLayout.FieldRole, self.cmbParamStatus)
         self.lblParamKet = QtWidgets.QLabel(self.grpFormParam)
         self.lblParamKet.setObjectName("lblParamKet")
-        self.formParameter.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblParamKet)
+        self.formParameter.setWidget(5, QtWidgets.QFormLayout.LabelRole, self.lblParamKet)
         self.txtParamKeterangan = QtWidgets.QPlainTextEdit(self.grpFormParam)
         self.txtParamKeterangan.setMaximumSize(QtCore.QSize(16777215, 72))
         self.txtParamKeterangan.setObjectName("txtParamKeterangan")
-        self.formParameter.setWidget(6, QtWidgets.QFormLayout.FieldRole, self.txtParamKeterangan)
+        self.formParameter.setWidget(5, QtWidgets.QFormLayout.FieldRole, self.txtParamKeterangan)
         self.layoutFormParamWrap.addLayout(self.formParameter)
         spacerItem4 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormParamWrap.addItem(spacerItem4)
@@ -886,7 +887,7 @@ class Ui_AdminMainWindow(object):
         self.tblTransaksi.setTextElideMode(QtCore.Qt.ElideNone)
         self.tblTransaksi.setHorizontalScrollMode(QtWidgets.QAbstractItemView.ScrollPerPixel)
         self.tblTransaksi.setObjectName("tblTransaksi")
-        self.tblTransaksi.setColumnCount(8)
+        self.tblTransaksi.setColumnCount(9)
         self.tblTransaksi.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
         self.tblTransaksi.setHorizontalHeaderItem(0, item)
@@ -904,6 +905,8 @@ class Ui_AdminMainWindow(object):
         self.tblTransaksi.setHorizontalHeaderItem(6, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblTransaksi.setHorizontalHeaderItem(7, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblTransaksi.setHorizontalHeaderItem(8, item)
         self.tblTransaksi.horizontalHeader().setDefaultSectionSize(150)
         self.tblTransaksi.horizontalHeader().setMinimumSectionSize(105)
         self.tblTransaksi.horizontalHeader().setStretchLastSection(True)
@@ -999,6 +1002,10 @@ class Ui_AdminMainWindow(object):
         self.btnFilterTransaksi.setIcon(icon_btnFilterTransaksi)
         self.btnFilterTransaksi.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(AdminMainWindow)
+        for btn in AdminMainWindow.findChildren(QtWidgets.QPushButton):
+            if btn.property("btnType"):
+                btn.style().unpolish(btn)
+                btn.style().polish(btn)
         self.stackedWidget.setCurrentIndex(0)
         QtCore.QMetaObject.connectSlotsByName(AdminMainWindow)
 
@@ -1099,7 +1106,7 @@ class Ui_AdminMainWindow(object):
         item = self.tblParameter.horizontalHeaderItem(4)
         item.setText(_translate("AdminMainWindow", "Tenor Maks"))
         item = self.tblParameter.horizontalHeaderItem(5)
-        item.setText(_translate("AdminMainWindow", "Status"))
+        item.setText(_translate("AdminMainWindow", "Keterangan"))
         self.grpFormParam.setTitle(_translate("AdminMainWindow", "Form Parameter Bunga && Denda"))
         self.lblParamId.setText(_translate("AdminMainWindow", "ID Parameter"))
         self.txtParamId.setPlaceholderText(_translate("AdminMainWindow", "Otomatis"))
@@ -1111,9 +1118,6 @@ class Ui_AdminMainWindow(object):
         self.spnTarifDenda.setSuffix(_translate("AdminMainWindow", " %"))
         self.lblTenorMaks.setText(_translate("AdminMainWindow", "Tenor Maksimal"))
         self.spnTenorMaks.setSuffix(_translate("AdminMainWindow", " bulan"))
-        self.lblParamStatus.setText(_translate("AdminMainWindow", "Status"))
-        self.cmbParamStatus.setItemText(0, _translate("AdminMainWindow", "Aktif"))
-        self.cmbParamStatus.setItemText(1, _translate("AdminMainWindow", "Nonaktif"))
         self.lblParamKet.setText(_translate("AdminMainWindow", "Keterangan"))
         self.txtParamKeterangan.setPlaceholderText(_translate("AdminMainWindow", "Catatan ketentuan bunga atau denda..."))
         self.btnTambahParam.setText(_translate("AdminMainWindow", "Tambah"))
@@ -1135,7 +1139,7 @@ class Ui_AdminMainWindow(object):
         self.cmbTipeLaporan.setItemText(2, _translate("AdminMainWindow", "Laporan Pinjaman"))
         self.cmbTipeLaporan.setItemText(3, _translate("AdminMainWindow", "Laporan Angsuran"))
         self.btnTampilkanLaporan.setText(_translate("AdminMainWindow", "Muat Ulang"))
-        self.btnTampilkanLaporan.setProperty("btnType", _translate("AdminMainWindow", "primary"))
+        self.btnTampilkanLaporan.setProperty("btnType", _translate("AdminMainWindow", "neutral"))
         self.grpDetailLaporan.setTitle(_translate("AdminMainWindow", "Detail Laporan"))
         item = self.tblLaporan.horizontalHeaderItem(0)
         item.setText(_translate("AdminMainWindow", "No"))
@@ -1164,7 +1168,7 @@ class Ui_AdminMainWindow(object):
         self.cmbJenisTransaksi.setItemText(2, _translate("AdminMainWindow", "Penarikan"))
         self.txtCariTransaksi.setPlaceholderText(_translate("AdminMainWindow", "Cari ID atau nama anggota..."))
         self.btnFilterTransaksi.setText(_translate("AdminMainWindow", "Muat Ulang"))
-        self.btnFilterTransaksi.setProperty("btnType", _translate("AdminMainWindow", "primary"))
+        self.btnFilterTransaksi.setProperty("btnType", _translate("AdminMainWindow", "neutral"))
         item = self.tblTransaksi.horizontalHeaderItem(0)
         item.setText(_translate("AdminMainWindow", "ID Transaksi"))
         item = self.tblTransaksi.horizontalHeaderItem(1)
@@ -1181,6 +1185,8 @@ class Ui_AdminMainWindow(object):
         item.setText(_translate("AdminMainWindow", "Saldo Akhir"))
         item = self.tblTransaksi.horizontalHeaderItem(7)
         item.setText(_translate("AdminMainWindow", "Petugas"))
+        item = self.tblTransaksi.horizontalHeaderItem(8)
+        item.setText(_translate("AdminMainWindow", "Keterangan"))
         self.lblTotalTransaksi.setText(_translate("AdminMainWindow", "Total Transaksi: 0  |  Total Setoran: Rp 0  |  Total Penarikan: Rp 0"))
 
 

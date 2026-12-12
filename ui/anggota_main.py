@@ -256,8 +256,8 @@ class Ui_AnggotaMainWindow(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"] {\n"
-"    background-color: #EDF3F1;\n"
-"    color: #2B423E;\n"
+"    background-color: #FFFFFF;\n"
+"    color: #1E2D2B;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
 "    padding: 7px 14px;\n"
@@ -265,7 +265,16 @@ class Ui_AnggotaMainWindow(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
-"    background-color: #DFEAE6;\n"
+"    background-color: #EDF3F1;\n"
+"}\n"
+"\n"
+"QPushButton[btnType=\"primary\"]:disabled,\n"
+"QPushButton[btnType=\"secondary\"]:disabled,\n"
+"QPushButton[btnType=\"danger\"]:disabled,\n"
+"QPushButton[btnType=\"neutral\"]:disabled {\n"
+"    background-color: #CBD5D2;\n"
+"    color: #7A8C88;\n"
+"    border: 1px solid #B8C7C3;\n"
 "}")
         self.centralwidget = QtWidgets.QWidget(AnggotaMainWindow)
         self.centralwidget.setObjectName("centralwidget")
@@ -577,7 +586,7 @@ class Ui_AnggotaMainWindow(object):
         self.tblPengajuan.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
         self.tblPengajuan.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
         self.tblPengajuan.setObjectName("tblPengajuan")
-        self.tblPengajuan.setColumnCount(7)
+        self.tblPengajuan.setColumnCount(9)
         self.tblPengajuan.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
         self.tblPengajuan.setHorizontalHeaderItem(0, item)
@@ -593,6 +602,10 @@ class Ui_AnggotaMainWindow(object):
         self.tblPengajuan.setHorizontalHeaderItem(5, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblPengajuan.setHorizontalHeaderItem(6, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblPengajuan.setHorizontalHeaderItem(7, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblPengajuan.setHorizontalHeaderItem(8, item)
         self.tblPengajuan.horizontalHeader().setDefaultSectionSize(100)
         self.tblPengajuan.horizontalHeader().setStretchLastSection(True)
         self.layoutPengajuanBody.addWidget(self.tblPengajuan)
@@ -649,14 +662,21 @@ class Ui_AnggotaMainWindow(object):
         self.txtInfoStatus.setReadOnly(True)
         self.txtInfoStatus.setObjectName("txtInfoStatus")
         self.formInfoPengajuan.setWidget(5, QtWidgets.QFormLayout.FieldRole, self.txtInfoStatus)
+        self.lblInfoKeperluan = QtWidgets.QLabel(self.grpInfoPengajuan)
+        self.lblInfoKeperluan.setObjectName("lblInfoKeperluan")
+        self.formInfoPengajuan.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblInfoKeperluan)
+        self.txtInfoKeperluan = QtWidgets.QLineEdit(self.grpInfoPengajuan)
+        self.txtInfoKeperluan.setReadOnly(True)
+        self.txtInfoKeperluan.setObjectName("txtInfoKeperluan")
+        self.formInfoPengajuan.setWidget(6, QtWidgets.QFormLayout.FieldRole, self.txtInfoKeperluan)
         self.lblInfoCatatan = QtWidgets.QLabel(self.grpInfoPengajuan)
         self.lblInfoCatatan.setObjectName("lblInfoCatatan")
-        self.formInfoPengajuan.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblInfoCatatan)
+        self.formInfoPengajuan.setWidget(7, QtWidgets.QFormLayout.LabelRole, self.lblInfoCatatan)
         self.txtInfoCatatan = QtWidgets.QPlainTextEdit(self.grpInfoPengajuan)
         self.txtInfoCatatan.setMaximumSize(QtCore.QSize(16777215, 76))
         self.txtInfoCatatan.setReadOnly(True)
         self.txtInfoCatatan.setObjectName("txtInfoCatatan")
-        self.formInfoPengajuan.setWidget(6, QtWidgets.QFormLayout.FieldRole, self.txtInfoCatatan)
+        self.formInfoPengajuan.setWidget(7, QtWidgets.QFormLayout.FieldRole, self.txtInfoCatatan)
         self.layoutInfoPengajuanWrap.addLayout(self.formInfoPengajuan)
         spacerItem6 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutInfoPengajuanWrap.addItem(spacerItem6)
@@ -975,11 +995,11 @@ class Ui_AnggotaMainWindow(object):
         self.btnLogout.setIcon(icon_btnLogout)
         self.btnLogout.setIconSize(QtCore.QSize(18, 18))
         icon_btnProfilAnggota = QtGui.QIcon()
-        icon_btnProfilAnggota.addFile(os.path.join(_IMG, "icon_nav_user.png"))
+        icon_btnProfilAnggota.addFile(os.path.join(_IMG, "icon_profil_dark.png"))
         self.btnProfilAnggota.setIcon(icon_btnProfilAnggota)
         self.btnProfilAnggota.setIconSize(QtCore.QSize(16, 16))
         icon_btnSimulasiCepat = QtGui.QIcon()
-        icon_btnSimulasiCepat.addFile(os.path.join(_IMG, "icon_hitung_denda.png"))
+        icon_btnSimulasiCepat.addFile(os.path.join(_IMG, "icon_simulasi_dark.png"))
         self.btnSimulasiCepat.setIcon(icon_btnSimulasiCepat)
         self.btnSimulasiCepat.setIconSize(QtCore.QSize(16, 16))
         icon_btnRefreshDashboard = QtGui.QIcon()
@@ -1039,6 +1059,10 @@ class Ui_AnggotaMainWindow(object):
         self.btnDetailAngsuran.setIcon(icon_btnDetailAngsuran)
         self.btnDetailAngsuran.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(AnggotaMainWindow)
+        for btn in AnggotaMainWindow.findChildren(QtWidgets.QPushButton):
+            if btn.property("btnType"):
+                btn.style().unpolish(btn)
+                btn.style().polish(btn)
         self.stackedAnggota.setCurrentIndex(0)
         QtCore.QMetaObject.connectSlotsByName(AnggotaMainWindow)
 
@@ -1058,9 +1082,9 @@ class Ui_AnggotaMainWindow(object):
         self.lblWelcomeNama.setText(_translate("AnggotaMainWindow", "Selamat Datang, Nama Anggota"))
         self.lblWelcomeMeta.setText(_translate("AnggotaMainWindow", "ID Anggota: AGT-001  •  Status: Aktif  •  Bergabung sejak: -"))
         self.btnProfilAnggota.setText(_translate("AnggotaMainWindow", "Profil Saya"))
-        self.btnProfilAnggota.setProperty("btnType", _translate("AnggotaMainWindow", "secondary"))
+        self.btnProfilAnggota.setProperty("btnType", _translate("AnggotaMainWindow", "neutral"))
         self.btnSimulasiCepat.setText(_translate("AnggotaMainWindow", "Simulasi Pinjaman"))
-        self.btnSimulasiCepat.setProperty("btnType", _translate("AnggotaMainWindow", "secondary"))
+        self.btnSimulasiCepat.setProperty("btnType", _translate("AnggotaMainWindow", "neutral"))
         self.btnRefreshDashboard.setText(_translate("AnggotaMainWindow", "Muat Ulang"))
         self.btnRefreshDashboard.setProperty("btnType", _translate("AnggotaMainWindow", "neutral"))
         self.lblTitleTotalSimpanan.setText(_translate("AnggotaMainWindow", "Total Saldo Simpanan"))
@@ -1125,6 +1149,10 @@ class Ui_AnggotaMainWindow(object):
         item.setText(_translate("AnggotaMainWindow", "Est. Angsuran"))
         item = self.tblPengajuan.horizontalHeaderItem(6)
         item.setText(_translate("AnggotaMainWindow", "Status"))
+        item = self.tblPengajuan.horizontalHeaderItem(7)
+        item.setText(_translate("AnggotaMainWindow", "Keperluan Pinjaman"))
+        item = self.tblPengajuan.horizontalHeaderItem(8)
+        item.setText(_translate("AnggotaMainWindow", "Catatan Petugas"))
         self.grpInfoPengajuan.setTitle(_translate("AnggotaMainWindow", "Ringkasan Pengajuan Terpilih"))
         self.lblInfoPengajuanId.setText(_translate("AnggotaMainWindow", "ID Pengajuan"))
         self.txtInfoPengajuanId.setPlaceholderText(_translate("AnggotaMainWindow", "Pilih baris di tabel"))
@@ -1133,6 +1161,7 @@ class Ui_AnggotaMainWindow(object):
         self.lblInfoTenorBunga.setText(_translate("AnggotaMainWindow", "Tenor && Bunga"))
         self.lblInfoEstAngsuran.setText(_translate("AnggotaMainWindow", "Est. Angsuran/Bln"))
         self.lblInfoStatus.setText(_translate("AnggotaMainWindow", "Status Pengajuan"))
+        self.lblInfoKeperluan.setText(_translate("AnggotaMainWindow", "Keperluan Pinjaman"))
         self.lblInfoCatatan.setText(_translate("AnggotaMainWindow", "Catatan Petugas"))
         self.txtInfoCatatan.setPlaceholderText(_translate("AnggotaMainWindow", "Belum ada catatan verifikasi..."))
         self.btnDetailPengajuan.setText(_translate("AnggotaMainWindow", "Lihat Detail"))

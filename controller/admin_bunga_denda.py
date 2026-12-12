@@ -1,7 +1,5 @@
 from PyQt5 import QtCore, QtWidgets
 
-from controller.ui_helper import terapkan_warna_status
-
 
 #Controller menu Bunga & Denda pada halaman Admin.
 class AdminBungaDendaMixin:
@@ -41,7 +39,7 @@ class AdminBungaDendaMixin:
                     f"{float(r[2]):.2f}",
                     f"{float(r[3]):.2f}",
                     f"{int(r[4])} bln",
-                    str(r[5]).capitalize(),
+                    str(r[6] or "-"),
                 ]
                 for col, val in enumerate(vals):
                     item = QtWidgets.QTableWidgetItem(val)
@@ -52,13 +50,10 @@ class AdminBungaDendaMixin:
                             "suku_bunga": float(r[2]),
                             "tarif_denda": float(r[3]),
                             "tenor_maks": int(r[4]),
-                            "status": str(r[5]).capitalize(),
                             "keterangan": r[6] or "",
                         })
                     elif col in (2, 3, 4):
                         item.setTextAlignment(QtCore.Qt.AlignRight | QtCore.Qt.AlignVCenter)
-                    elif col == 5:
-                        terapkan_warna_status(item, val)
                     self.tblParameter.setItem(row, col, item)
         except Exception as exc:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat parameter:\n{exc}")
@@ -67,7 +62,7 @@ class AdminBungaDendaMixin:
     #Salin data parameter terpilih ke form input sebelah kanan.
     def pilih_parameter(self):
         row = self.tblParameter.currentRow()
-        if row < 0:
+        if row < 0 or not self.tblParameter.selectionModel().hasSelection():
             return
         data = self.tblParameter.item(row, 0).data(QtCore.Qt.UserRole)
         if not data:
@@ -77,7 +72,6 @@ class AdminBungaDendaMixin:
         self.spnSukuBunga.setValue(data["suku_bunga"])
         self.spnTarifDenda.setValue(data["tarif_denda"])
         self.spnTenorMaks.setValue(data["tenor_maks"])
-        self.cmbParamStatus.setCurrentText(data["status"])
         self.txtParamKeterangan.setPlainText(data["keterangan"])
 
     # Mengosongkan form parameter bunga & denda
@@ -88,9 +82,11 @@ class AdminBungaDendaMixin:
         self.spnSukuBunga.setValue(0.0)
         self.spnTarifDenda.setValue(0.0)
         self.spnTenorMaks.setValue(12)
-        self.cmbParamStatus.setCurrentIndex(0)
         self.txtParamKeterangan.clear()
+        self.tblParameter.blockSignals(True)
         self.tblParameter.clearSelection()
+        self.tblParameter.setCurrentCell(-1, -1)
+        self.tblParameter.blockSignals(False)
 
     # Menambahkan parameter bunga & denda baru ke database
     #Validasi input dan simpan parameter pinjaman baru.
@@ -105,7 +101,7 @@ class AdminBungaDendaMixin:
                 self.spnSukuBunga.value(),
                 self.spnTarifDenda.value(),
                 self.spnTenorMaks.value(),
-                self.cmbParamStatus.currentText(),
+                "aktif",
                 self.txtParamKeterangan.toPlainText(),
             )
             QtWidgets.QMessageBox.information(self, "Berhasil", "Parameter pinjaman berhasil ditambahkan.")
@@ -132,7 +128,7 @@ class AdminBungaDendaMixin:
                 self.spnSukuBunga.value(),
                 self.spnTarifDenda.value(),
                 self.spnTenorMaks.value(),
-                self.cmbParamStatus.currentText(),
+                "aktif",
                 self.txtParamKeterangan.toPlainText(),
             )
             QtWidgets.QMessageBox.information(self, "Berhasil", "Parameter pinjaman berhasil diperbarui.")

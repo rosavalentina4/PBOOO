@@ -65,6 +65,7 @@ class AdminTransaksiSimpananMixin:
                     format_rupiah(nom),
                     format_rupiah(r["saldo_sesudah"]),
                     str(r["nama_petugas"]),
+                    str(r["keterangan"] or "-"),
                 ]
                 for col, text in enumerate(vals):
                     item = QtWidgets.QTableWidgetItem(text)

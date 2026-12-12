@@ -380,7 +380,7 @@ class Ui_TransaksiSimpananWindow(object):
         self.tblTransaksi.setSelectionMode(QtWidgets.QAbstractItemView.SingleSelection)
         self.tblTransaksi.setSelectionBehavior(QtWidgets.QAbstractItemView.SelectRows)
         self.tblTransaksi.setObjectName("tblTransaksi")
-        self.tblTransaksi.setColumnCount(8)
+        self.tblTransaksi.setColumnCount(9)
         self.tblTransaksi.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
         self.tblTransaksi.setHorizontalHeaderItem(0, item)
@@ -398,6 +398,8 @@ class Ui_TransaksiSimpananWindow(object):
         self.tblTransaksi.setHorizontalHeaderItem(6, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblTransaksi.setHorizontalHeaderItem(7, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblTransaksi.setHorizontalHeaderItem(8, item)
         self.tblTransaksi.horizontalHeader().setDefaultSectionSize(118)
         self.tblTransaksi.horizontalHeader().setStretchLastSection(True)
         self.layoutTransaksi.addWidget(self.tblTransaksi)
@@ -481,6 +483,8 @@ class Ui_TransaksiSimpananWindow(object):
         item.setText(_translate("TransaksiSimpananWindow", "Saldo Akhir"))
         item = self.tblTransaksi.horizontalHeaderItem(7)
         item.setText(_translate("TransaksiSimpananWindow", "Petugas"))
+        item = self.tblTransaksi.horizontalHeaderItem(8)
+        item.setText(_translate("TransaksiSimpananWindow", "Keterangan"))
         self.lblTotalTransaksi.setText(_translate("TransaksiSimpananWindow", "Total Transaksi: 0  |  Total Setoran: Rp 0  |  Total Penarikan: Rp 0"))
 
 

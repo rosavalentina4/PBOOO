@@ -87,6 +87,7 @@ class HalamanPetugas(
         elif idx == 2:
             self.muat_tabel_pengajuan()
         elif idx == 3:
+            self.muat_dropdown_anggota_simpanan()
             self.muat_tabel_simpanan()
         elif idx == 4:
             self.muat_tabel_angsuran()

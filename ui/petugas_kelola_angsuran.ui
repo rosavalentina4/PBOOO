@@ -996,44 +996,6 @@ QPushButton[btnType="neutral"]:hover {
                    </property>
                   </widget>
                  </item>
-                 <item row="0" column="1">
-                  <widget class="QPushButton" name="btnUbahAngsuran">
-                   <property name="text">
-                    <string>Ubah</string>
-                   </property>
-                   <property name="icon">
-                    <iconset>../images/icon_ubah.png</iconset>
-                   </property>
-                   <property name="iconSize">
-                    <size>
-                     <width>16</width>
-                     <height>16</height>
-                    </size>
-                   </property>
-                   <property name="btnType" stdset="0">
-                    <string>secondary</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0" colspan="2">
-                  <widget class="QPushButton" name="btnResetAngsuran">
-                   <property name="text">
-                    <string>Reset</string>
-                   </property>
-                   <property name="icon">
-                    <iconset>../images/icon_reset.png</iconset>
-                   </property>
-                   <property name="iconSize">
-                    <size>
-                     <width>16</width>
-                     <height>16</height>
-                    </size>
-                   </property>
-                   <property name="btnType" stdset="0">
-                    <string>neutral</string>
-                   </property>
-                  </widget>
-                 </item>
                 </layout>
                </item>
               </layout>

@@ -256,8 +256,8 @@ QPushButton[btnType="danger"]:hover {
 }
 
 QPushButton[btnType="neutral"] {
-    background-color: #EDF3F1;
-    color: #2B423E;
+    background-color: #FFFFFF;
+    color: #1E2D2B;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
     padding: 7px 14px;
@@ -265,7 +265,16 @@ QPushButton[btnType="neutral"] {
 }
 
 QPushButton[btnType="neutral"]:hover {
-    background-color: #DFEAE6;
+    background-color: #EDF3F1;
+}
+
+QPushButton[btnType="primary"]:disabled,
+QPushButton[btnType="secondary"]:disabled,
+QPushButton[btnType="danger"]:disabled,
+QPushButton[btnType="neutral"]:disabled {
+    background-color: #CBD5D2;
+    color: #7A8C88;
+    border: 1px solid #B8C7C3;
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -636,7 +645,7 @@ QPushButton[btnType="neutral"]:hover {
                 <string>Profil Saya</string>
                </property>
                <property name="icon">
-                <iconset>../images/icon_nav_user.png</iconset>
+                <iconset>../images/icon_profil_dark.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -645,7 +654,7 @@ QPushButton[btnType="neutral"]:hover {
                 </size>
                </property>
                <property name="btnType" stdset="0">
-                <string>secondary</string>
+                <string>neutral</string>
                </property>
               </widget>
              </item>
@@ -655,7 +664,7 @@ QPushButton[btnType="neutral"]:hover {
                 <string>Simulasi Pinjaman</string>
                </property>
                <property name="icon">
-                <iconset>../images/icon_hitung_denda.png</iconset>
+                <iconset>../images/icon_simulasi_dark.png</iconset>
                </property>
                <property name="iconSize">
                 <size>
@@ -664,7 +673,7 @@ QPushButton[btnType="neutral"]:hover {
                 </size>
                </property>
                <property name="btnType" stdset="0">
-                <string>secondary</string>
+                <string>neutral</string>
                </property>
               </widget>
              </item>

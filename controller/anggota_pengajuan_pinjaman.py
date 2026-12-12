@@ -49,6 +49,9 @@ class AnggotaPengajuanPinjamanMixin:
             for r in rows:
                 row = self.tblPengajuan.rowCount()
                 self.tblPengajuan.insertRow(row)
+                catatan = r.get("catatan_petugas")
+                if not catatan and r.get("status") == "dibatalkan":
+                    catatan = r.get("alasan_batal")
                 vals = [
                     str(r["kode_pengajuan"]),
                     format_tanggal(r["tanggal_pengajuan"]),
@@ -57,6 +60,8 @@ class AnggotaPengajuanPinjamanMixin:
                     f"{int(r['tenor'])} bln",
                     format_rupiah(r["est_angsuran"]),
                     str(r["status"]).capitalize(),
+                    str(r.get("keperluan") or "-"),
+                    str(catatan or "-"),
                 ]
                 for col, text in enumerate(vals):
                     item = QtWidgets.QTableWidgetItem(text)
@@ -80,6 +85,7 @@ class AnggotaPengajuanPinjamanMixin:
         self.txtInfoTenorBunga.clear()
         self.txtInfoEstAngsuran.clear()
         self.txtInfoStatus.clear()
+        self.txtInfoKeperluan.clear()
         self.txtInfoCatatan.clear()
 
     # Menampilkan ringkasan pengajuan pinjaman yang sedang dipilih di tabel
@@ -98,6 +104,7 @@ class AnggotaPengajuanPinjamanMixin:
         self.txtInfoTenorBunga.setText(f"{int(data['tenor'])} bulan • {float(data['suku_bunga']):.2f}%")
         self.txtInfoEstAngsuran.setText(format_rupiah(data["est_angsuran"]))
         self.txtInfoStatus.setText(str(data["status"]).capitalize())
+        self.txtInfoKeperluan.setText(str(data.get("keperluan") or "-"))
 
         catatan = data.get("catatan_petugas")
         if not catatan and data.get("status") == "dibatalkan":

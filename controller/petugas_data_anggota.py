@@ -1,4 +1,6 @@
-from PyQt5 import QtCore, QtWidgets
+import os
+
+from PyQt5 import QtCore, QtGui, QtWidgets
 
 from controller.ui_helper import terapkan_warna_status
 from model.connectiondb import format_rupiah
@@ -19,6 +21,37 @@ class PetugasDataAnggotaMixin:
         self.btnEditAnggota.clicked.connect(self.ubah_anggota)
         self.btnHapusAnggota.clicked.connect(self.hapus_anggota)
         self.btnResetAnggota.clicked.connect(self.reset_form_anggota)
+
+        img_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
+        self._icon_eye_open = QtGui.QIcon(os.path.join(img_dir, "icon_eye_open.png"))
+        self._icon_eye_closed = QtGui.QIcon(os.path.join(img_dir, "icon_eye_closed.png"))
+        self._act_toggle_pw = self.txtAnggotaPassword.addAction(
+            self._icon_eye_closed, QtWidgets.QLineEdit.TrailingPosition
+        )
+        self._act_toggle_pw.setCheckable(True)
+        self._act_toggle_pw.setToolTip("Tampilkan / sembunyikan password")
+        self._act_toggle_pw.toggled.connect(self._toggle_password_anggota)
+
+        self._atur_mode_status_anggota(tambah_baru=True)
+
+    # Menampilkan atau menyembunyikan teks password pada input password anggota
+    #Ubah echo mode input password dan ikon mata sesuai status toggle.
+    def _toggle_password_anggota(self, checked):
+        if checked:
+            self.txtAnggotaPassword.setEchoMode(QtWidgets.QLineEdit.Normal)
+            self._act_toggle_pw.setIcon(self._icon_eye_open)
+        else:
+            self.txtAnggotaPassword.setEchoMode(QtWidgets.QLineEdit.Password)
+            self._act_toggle_pw.setIcon(self._icon_eye_closed)
+
+    # Mengunci dropdown status ke Aktif saat tambah baru, dan membuka pilihan saat ubah data anggota
+    #Kunci status ke Aktif untuk pendaftaran anggota baru; izinkan edit untuk anggota terdaftar.
+    def _atur_mode_status_anggota(self, tambah_baru=True):
+        if tambah_baru:
+            self.cmbAnggotaStatus.setCurrentText("Aktif")
+            self.cmbAnggotaStatus.setEnabled(False)
+        else:
+            self.cmbAnggotaStatus.setEnabled(True)
 
     # Mengembalikan filter Data Anggota ke setelan default dan memuat ulang tabel
     #Reset pencarian & filter status anggota ke awal lalu muat ulang tabel anggota.
@@ -70,7 +103,7 @@ class PetugasDataAnggotaMixin:
     #Salin data anggota yang dipilih di tabel ke form input sebelah kanan.
     def pilih_anggota(self):
         row = self.tblAnggota.currentRow()
-        if row < 0:
+        if row < 0 or not self.tblAnggota.selectionModel().hasSelection():
             return
         data = self.tblAnggota.item(row, 0).data(QtCore.Qt.UserRole)
         if not data:
@@ -83,8 +116,10 @@ class PetugasDataAnggotaMixin:
         self.txtAnggotaUsername.setText(str(data["username"]))
         self.txtAnggotaPassword.clear()
         self.txtAnggotaPassword.setPlaceholderText("Kosongkan jika tidak diubah")
+        self._act_toggle_pw.setChecked(False)
         self.spnSimpananPokok.setValue(float(data.get("saldo_pokok") or 0))
         self.spnSimpananPokok.setEnabled(False)
+        self._atur_mode_status_anggota(tambah_baru=False)
         self.cmbAnggotaStatus.setCurrentText(str(data["status"]).capitalize())
 
     # Mengosongkan form input data anggota dan menghapus pilihan tabel
@@ -98,10 +133,14 @@ class PetugasDataAnggotaMixin:
         self.txtAnggotaUsername.clear()
         self.txtAnggotaPassword.clear()
         self.txtAnggotaPassword.setPlaceholderText("Password awal akun")
+        self._act_toggle_pw.setChecked(False)
         self.spnSimpananPokok.setValue(0)
         self.spnSimpananPokok.setEnabled(True)
-        self.cmbAnggotaStatus.setCurrentIndex(0)
+        self._atur_mode_status_anggota(tambah_baru=True)
+        self.tblAnggota.blockSignals(True)
         self.tblAnggota.clearSelection()
+        self.tblAnggota.setCurrentCell(-1, -1)
+        self.tblAnggota.blockSignals(False)
 
     # Mengambil ID anggota numerik dari baris terpilih atau kode anggota pada form
     #Kembalikan id_anggota integer yang sedang aktif dipilih di tabel atau form.
@@ -128,7 +167,7 @@ class PetugasDataAnggotaMixin:
         username = self.txtAnggotaUsername.text().strip()
         password = self.txtAnggotaPassword.text()
         pokok = self.spnSimpananPokok.value()
-        status = self.cmbAnggotaStatus.currentText()
+        status = "Aktif"
 
         if not nik or not nama or not hp or not username or not password:
             QtWidgets.QMessageBox.warning(

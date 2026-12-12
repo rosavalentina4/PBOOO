@@ -1,4 +1,6 @@
-from PyQt5 import QtWidgets
+import os
+
+from PyQt5 import QtGui, QtWidgets
 
 from model.User import User
 from ui.ag_dialog_profil_anggota import Ui_DialogProfilAnggota
@@ -19,6 +21,15 @@ class DialogProfilAnggota(QtWidgets.QDialog, Ui_DialogProfilAnggota):
         self.txtPassBaru.setEchoMode(QtWidgets.QLineEdit.Password)
         self.txtPassKonfirmasi.setEchoMode(QtWidgets.QLineEdit.Password)
 
+        img_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images"))
+        self._icon_eye_open = QtGui.QIcon(os.path.join(img_dir, "icon_eye_open.png"))
+        self._icon_eye_closed = QtGui.QIcon(os.path.join(img_dir, "icon_eye_closed.png"))
+        for field in (self.txtPassLama, self.txtPassBaru, self.txtPassKonfirmasi):
+            act = field.addAction(self._icon_eye_closed, QtWidgets.QLineEdit.TrailingPosition)
+            act.setCheckable(True)
+            act.setToolTip("Tampilkan / sembunyikan password")
+            act.toggled.connect(lambda checked, f=field, a=act: self._toggle_password_field(f, a, checked))
+
         self.txtProfilId.setText(str(anggota_data.get("kode_anggota", "-")))
         self.txtProfilNama.setText(str(anggota_data.get("nama_lengkap", "-")))
         self.txtProfilNik.setText(str(anggota_data.get("nik", "-")))
@@ -28,6 +39,16 @@ class DialogProfilAnggota(QtWidgets.QDialog, Ui_DialogProfilAnggota):
 
         self.btnTutupProfil.clicked.connect(self.reject)
         self.btnSimpanPassword.clicked.connect(self.simpan_password)
+
+    # Menampilkan atau menyembunyikan teks pada field password profil anggota
+    #Ubah echo mode field password dan ikon mata sesuai status toggle.
+    def _toggle_password_field(self, field, action, checked):
+        if checked:
+            field.setEchoMode(QtWidgets.QLineEdit.Normal)
+            action.setIcon(self._icon_eye_open)
+        else:
+            field.setEchoMode(QtWidgets.QLineEdit.Password)
+            action.setIcon(self._icon_eye_closed)
 
     # Memvalidasi password lama dan menyimpan password baru anggota
     #Validasi kecocokan dan panjang password baru lalu perbarui di database.

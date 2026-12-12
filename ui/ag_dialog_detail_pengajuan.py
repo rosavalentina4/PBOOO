@@ -74,6 +74,19 @@ class Ui_DialogDetailPengajuan(object):
 "    font-size: 13px;\n"
 "}\n"
 "\n"
+"QPushButton[btnType=\"danger\"] {\n"
+"    background-color: #C24141;\n"
+"    color: #FFFFFF;\n"
+"    border: none;\n"
+"    border-radius: 5px;\n"
+"    padding: 7px 16px;\n"
+"    font-weight: bold;\n"
+"}\n"
+"\n"
+"QPushButton[btnType=\"danger\"]:hover {\n"
+"    background-color: #9E3030;\n"
+"}\n"
+"\n"
 "QPushButton[btnType=\"neutral\"] {\n"
 "    background-color: #EDF3F1;\n"
 "    color: #2B423E;\n"
@@ -163,8 +176,8 @@ class Ui_DialogDetailPengajuan(object):
         self.lblDetKeperluan.setObjectName("lblDetKeperluan")
         self.formDetailPengajuan.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblDetKeperluan)
         self.txtDetKeperluan = QtWidgets.QPlainTextEdit(self.grpDetailRincian)
-        self.txtDetKeperluan.setMinimumSize(QtCore.QSize(0, 56))
-        self.txtDetKeperluan.setMaximumSize(QtCore.QSize(16777215, 60))
+        self.txtDetKeperluan.setMinimumSize(QtCore.QSize(0, 76))
+        self.txtDetKeperluan.setMaximumSize(QtCore.QSize(16777215, 110))
         self.txtDetKeperluan.setReadOnly(True)
         self.txtDetKeperluan.setObjectName("txtDetKeperluan")
         self.formDetailPengajuan.setWidget(6, QtWidgets.QFormLayout.FieldRole, self.txtDetKeperluan)
@@ -215,7 +228,7 @@ class Ui_DialogDetailPengajuan(object):
 
         # Icon tombol (folder images sejajar dengan folder anggota)
         icon_btnTutupDetailPengajuan = QtGui.QIcon()
-        icon_btnTutupDetailPengajuan.addFile(os.path.join(_IMG, "icon_tutup.png"))
+        icon_btnTutupDetailPengajuan.addFile(os.path.join(_IMG, "icon_tolak.png"))
         self.btnTutupDetailPengajuan.setIcon(icon_btnTutupDetailPengajuan)
         self.btnTutupDetailPengajuan.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(DialogDetailPengajuan)
@@ -239,7 +252,7 @@ class Ui_DialogDetailPengajuan(object):
         self.lblDetTglVerif.setText(_translate("DialogDetailPengajuan", "Tanggal Verifikasi"))
         self.lblDetCatatan.setText(_translate("DialogDetailPengajuan", "Catatan Petugas"))
         self.btnTutupDetailPengajuan.setText(_translate("DialogDetailPengajuan", "Tutup"))
-        self.btnTutupDetailPengajuan.setProperty("btnType", _translate("DialogDetailPengajuan", "neutral"))
+        self.btnTutupDetailPengajuan.setProperty("btnType", _translate("DialogDetailPengajuan", "danger"))
 
 
 if __name__ == "__main__":

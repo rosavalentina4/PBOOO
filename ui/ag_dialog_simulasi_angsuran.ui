@@ -161,8 +161,8 @@ QPushButton[btnType="secondary"]:hover {
 }
 
 QPushButton[btnType="neutral"] {
-    background-color: #EDF3F1;
-    color: #2B423E;
+    background-color: #FFFFFF;
+    color: #1E2D2B;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
     padding: 8px 16px;
@@ -170,7 +170,7 @@ QPushButton[btnType="neutral"] {
 }
 
 QPushButton[btnType="neutral"]:hover {
-    background-color: #DFEAE6;
+    background-color: #EDF3F1;
 }</string>
   </property>
   <layout class="QVBoxLayout" name="layoutSimulasiRoot">

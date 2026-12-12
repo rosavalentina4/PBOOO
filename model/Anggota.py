@@ -56,6 +56,30 @@ class Anggota:
             cursor.close()
             conn.close()
 
+    #Ambil daftar seluruh anggota berstatus aktif beserta rincian saldo untuk dropdown.
+    def get_daftar_aktif(self):
+        conn = get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            sql = (
+                "SELECT a.id_anggota, a.kode_anggota, a.id_user, a.nik, a.no_hp, a.alamat, "
+                "a.tgl_bergabung, a.status, u.nama_lengkap, u.username, "
+                "COALESCE(v.saldo_pokok, 0) AS saldo_pokok, "
+                "COALESCE(v.saldo_wajib, 0) AS saldo_wajib, "
+                "COALESCE(v.saldo_sukarela, 0) AS saldo_sukarela, "
+                "COALESCE(v.saldo_total, 0) AS saldo_total "
+                "FROM anggota a "
+                "JOIN users u ON u.id_user = a.id_user "
+                "LEFT JOIN v_saldo_anggota v ON v.id_anggota = a.id_anggota "
+                "WHERE a.status = 'aktif' "
+                "ORDER BY a.id_anggota ASC"
+            )
+            cursor.execute(sql)
+            return cursor.fetchall()
+        finally:
+            cursor.close()
+            conn.close()
+
     #Ambil data seluruh anggota untuk tabel Data Anggota Petugas.
     def select_data_tabel(self, keyword="", status="Semua Status"):
         conn = get_connection()

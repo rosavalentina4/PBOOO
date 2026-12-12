@@ -758,6 +758,11 @@ QPushButton[btnType="neutral"]:hover {
              <string>Petugas</string>
             </property>
            </column>
+           <column>
+            <property name="text">
+             <string>Keterangan</string>
+            </property>
+           </column>
           </widget>
          </item>
          <item>

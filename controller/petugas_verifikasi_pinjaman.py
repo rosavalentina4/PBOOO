@@ -39,8 +39,8 @@ class PetugasVerifikasiPinjamanMixin:
             status = self.cmbFilterStatusPengajuan.currentText()
             rows = self.pengajuan_model.select_data_tabel(status, keyword)
 
+            self._reset_panel_verifikasi()
             self.tblPengajuan.setRowCount(0)
-            self.pengajuan_terpilih = None
             for r in rows:
                 row = self.tblPengajuan.rowCount()
                 self.tblPengajuan.insertRow(row)
@@ -51,6 +51,8 @@ class PetugasVerifikasiPinjamanMixin:
                     format_rupiah(r["jumlah"]),
                     f"{int(r['tenor'])} bln",
                     str(r["status"]).capitalize(),
+                    str(r.get("keperluan") or "-"),
+                    str(r.get("catatan_petugas") or "-"),
                 ]
                 for col, text in enumerate(vals):
                     item = QtWidgets.QTableWidgetItem(text)
@@ -68,7 +70,7 @@ class PetugasVerifikasiPinjamanMixin:
     #Tampilkan rincian pengajuan pinjaman terpilih pada panel verifikasi.
     def pilih_pengajuan(self):
         row = self.tblPengajuan.currentRow()
-        if row < 0:
+        if row < 0 or not self.tblPengajuan.selectionModel().hasSelection():
             return
         data = self.tblPengajuan.item(row, 0).data(QtCore.Qt.UserRole)
         if not data:
@@ -86,10 +88,29 @@ class PetugasVerifikasiPinjamanMixin:
         else:
             self.dateMulaiAngsuran.setDate(QtCore.QDate.currentDate().addMonths(1))
 
+        sudah_diverifikasi = str(data.get("status", "")).strip().lower() != "menunggu"
+        self._atur_mode_verifikasi(read_only=sudah_diverifikasi)
+
+    # Mengatur mode read-only pada form detail serta status aktif tombol verifikasi
+    #Kunci input detail & nonaktifkan tombol Setujui/Tolak jika pengajuan sudah diverifikasi/dibatalkan.
+    def _atur_mode_verifikasi(self, read_only=False):
+        self.dateMulaiAngsuran.setReadOnly(read_only)
+        self.dateMulaiAngsuran.setCalendarPopup(not read_only)
+        self.dateMulaiAngsuran.setButtonSymbols(
+            QtWidgets.QAbstractSpinBox.NoButtons
+            if read_only
+            else QtWidgets.QAbstractSpinBox.UpDownArrows
+        )
+        self.txtVerifKeperluan.setReadOnly(True)
+        self.txtVerifCatatan.setReadOnly(read_only)
+        self.btnSetujuiPinjaman.setEnabled(not read_only)
+        self.btnTolakPinjaman.setEnabled(not read_only)
+
     # Mengosongkan panel verifikasi pengajuan pinjaman
     #Bersihkan seluruh field panel verifikasi setelah proses persetujuan/penolakan.
     def _reset_panel_verifikasi(self):
         self.pengajuan_terpilih = None
+        self._atur_mode_verifikasi(read_only=False)
         self.txtVerifIdPengajuan.clear()
         self.txtVerifAnggota.clear()
         self.txtVerifNominal.clear()

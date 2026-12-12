@@ -113,16 +113,48 @@ class Angsuran:
             (status_baru, int(id_pinjaman)),
         )
 
+    #Cek apakah ada angsuran sebelumnya (angsuran_ke lebih kecil) pada pinjaman yang sama yang belum lunas
+    def get_angsuran_sebelumnya_belum_lunas(self, id_pinjaman, angsuran_ke):
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            cursor.execute(
+                "SELECT MIN(angsuran_ke) FROM angsuran "
+                "WHERE id_pinjaman = %s AND angsuran_ke < %s AND status <> 'lunas'",
+                (int(id_pinjaman), int(angsuran_ke)),
+            )
+            row = cursor.fetchone()
+            return int(row[0]) if row and row[0] is not None else None
+        finally:
+            cursor.close()
+            conn.close()
+
     #Catat pembayaran angsuran menjadi lunas dan sinkronkan status pinjaman
     def catat_bayar(self, id_angsuran, tanggal_bayar, nominal_pokok_bunga, hari_terlambat, nominal_denda, denda_dibayar, id_petugas):
         conn = get_connection()
         cursor = conn.cursor()
         try:
-            cursor.execute("SELECT id_pinjaman FROM angsuran WHERE id_angsuran = %s", (int(id_angsuran),))
+            cursor.execute(
+                "SELECT id_pinjaman, angsuran_ke, status FROM angsuran WHERE id_angsuran = %s",
+                (int(id_angsuran),),
+            )
             row = cursor.fetchone()
             if not row:
                 raise ValueError("Data angsuran tidak ditemukan.")
-            id_pinjaman = row[0]
+            id_pinjaman, angsuran_ke, status_saat_ini = row[0], int(row[1]), str(row[2])
+            if status_saat_ini == "lunas":
+                raise ValueError("Angsuran ini sudah berstatus Lunas.")
+
+            cursor.execute(
+                "SELECT MIN(angsuran_ke) FROM angsuran "
+                "WHERE id_pinjaman = %s AND angsuran_ke < %s AND status <> 'lunas'",
+                (id_pinjaman, angsuran_ke),
+            )
+            sebelumnya = cursor.fetchone()
+            if sebelumnya and sebelumnya[0] is not None:
+                raise ValueError(
+                    f"Angsuran ke-{angsuran_ke} belum dapat dibayar karena angsuran ke-{int(sebelumnya[0])} belum lunas."
+                )
 
             denda_val = float(nominal_denda or 0)
             bayar_denda = 1 if denda_dibayar else 0

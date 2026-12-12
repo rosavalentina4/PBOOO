@@ -26,14 +26,14 @@ class ParameterPinjaman:
             cursor.close()
             conn.close()
 
-    #Ambil parameter pinjaman berstatus aktif untuk pilihan pengajuan & simulasi
+    #Ambil daftar parameter pinjaman untuk pilihan pengajuan & simulasi
     def get_aktif(self):
         conn = get_connection()
         cursor = conn.cursor(dictionary=True)
         try:
             sql = (
                 "SELECT id_parameter, nama_parameter, suku_bunga, tarif_denda, tenor_maks, keterangan "
-                "FROM parameter_pinjaman WHERE status = 'aktif' ORDER BY id_parameter ASC"
+                "FROM parameter_pinjaman ORDER BY id_parameter ASC"
             )
             cursor.execute(sql)
             return cursor.fetchall()

@@ -98,6 +98,20 @@ class Ui_DialogProfilAnggota(object):
 "    background-color: #1F5B51;\n"
 "}\n"
 "\n"
+"QPushButton[btnType=\"danger\"] {\n"
+"    background-color: #C24141;\n"
+"    color: #FFFFFF;\n"
+"    border: none;\n"
+"    border-radius: 5px;\n"
+"    padding: 8px 16px;\n"
+"    margin: 3px;\n"
+"    font-weight: bold;\n"
+"}\n"
+"\n"
+"QPushButton[btnType=\"danger\"]:hover {\n"
+"    background-color: #9E3030;\n"
+"}\n"
+"\n"
 "QPushButton[btnType=\"neutral\"] {\n"
 "    background-color: #EDF3F1;\n"
 "    color: #2B423E;\n"
@@ -266,7 +280,7 @@ class Ui_DialogProfilAnggota(object):
         self.lblPassKonfirmasi.setText(_translate("DialogProfilAnggota", "Konfirmasi Password"))
         self.txtPassKonfirmasi.setPlaceholderText(_translate("DialogProfilAnggota", "Ulangi password baru"))
         self.btnTutupProfil.setText(_translate("DialogProfilAnggota", "Tutup"))
-        self.btnTutupProfil.setProperty("btnType", _translate("DialogProfilAnggota", "neutral"))
+        self.btnTutupProfil.setProperty("btnType", _translate("DialogProfilAnggota", "danger"))
         self.btnSimpanPassword.setText(_translate("DialogProfilAnggota", "Simpan Password"))
         self.btnSimpanPassword.setProperty("btnType", _translate("DialogProfilAnggota", "primary"))
 

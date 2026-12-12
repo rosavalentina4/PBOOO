@@ -165,7 +165,8 @@ QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QSpinBox:focus, QDoubleSpinBo
     background-color: #FFFFFF;
 }
 
-QLineEdit:read-only, QPlainTextEdit:read-only, QSpinBox:read-only, QDoubleSpinBox:read-only {
+QLineEdit:read-only, QPlainTextEdit:read-only, QSpinBox:read-only, QDoubleSpinBox:read-only,
+QDateEdit:read-only, QDateEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
     background-color: #EEF3F1;
     color: #5C706C;
 }
@@ -240,8 +241,8 @@ QPushButton[btnType="danger"]:hover {
 }
 
 QPushButton[btnType="neutral"] {
-    background-color: #EDF3F1;
-    color: #2B423E;
+    background-color: #FFFFFF;
+    color: #1E2D2B;
     border: 1px solid #C8D7D3;
     border-radius: 5px;
     padding: 8px 16px;
@@ -249,7 +250,16 @@ QPushButton[btnType="neutral"] {
 }
 
 QPushButton[btnType="neutral"]:hover {
-    background-color: #DFEAE6;
+    background-color: #EDF3F1;
+}
+
+QPushButton[btnType="primary"]:disabled,
+QPushButton[btnType="secondary"]:disabled,
+QPushButton[btnType="danger"]:disabled,
+QPushButton[btnType="neutral"]:disabled {
+    background-color: #CBD5D2;
+    color: #7A8C88;
+    border: 1px solid #B8C7C3;
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -2013,7 +2023,12 @@ QPushButton[btnType="neutral"]:hover {
               </column>
               <column>
                <property name="text">
-                <string>Anggota</string>
+                <string>ID Anggota</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Nama Anggota</string>
                </property>
               </column>
               <column>
@@ -2029,6 +2044,11 @@ QPushButton[btnType="neutral"]:hover {
               <column>
                <property name="text">
                 <string>Saldo Akhir</string>
+               </property>
+              </column>
+              <column>
+               <property name="text">
+                <string>Keterangan</string>
                </property>
               </column>
              </widget>
@@ -2113,9 +2133,12 @@ QPushButton[btnType="neutral"]:hover {
                     <number>10</number>
                    </property>
                    <item>
-                    <widget class="QLineEdit" name="txtSimpananIdAnggota">
-                     <property name="placeholderText">
-                      <string>Masukkan ID Anggota</string>
+                    <widget class="QComboBox" name="cmbSimpananIdAnggota">
+                     <property name="sizePolicy">
+                      <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                       <horstretch>1</horstretch>
+                       <verstretch>0</verstretch>
+                      </sizepolicy>
                      </property>
                     </widget>
                    </item>
@@ -2158,30 +2181,13 @@ QPushButton[btnType="neutral"]:hover {
                   </widget>
                  </item>
                  <item row="3" column="0">
-                  <widget class="QLabel" name="lblSimpSaldoSaatIni">
-                   <property name="text">
-                    <string>Saldo Saat Ini</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="3" column="1">
-                  <widget class="QLineEdit" name="txtSimpananSaldoSaatIni">
-                   <property name="readOnly">
-                    <bool>true</bool>
-                   </property>
-                   <property name="placeholderText">
-                    <string>Rp 0</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="4" column="0">
                   <widget class="QLabel" name="lblSimpJenis">
                    <property name="text">
                     <string>Jenis Transaksi</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="4" column="1">
+                 <item row="3" column="1">
                   <widget class="QComboBox" name="cmbJenisSimpanan">
                    <item>
                     <property name="text">
@@ -2195,14 +2201,14 @@ QPushButton[btnType="neutral"]:hover {
                    </item>
                   </widget>
                  </item>
-                 <item row="5" column="0">
+                 <item row="4" column="0">
                   <widget class="QLabel" name="lblSimpKategori">
                    <property name="text">
                     <string>Kategori</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="5" column="1">
+                 <item row="4" column="1">
                   <widget class="QComboBox" name="cmbKategoriSimpanan">
                    <item>
                     <property name="text">
@@ -2221,14 +2227,14 @@ QPushButton[btnType="neutral"]:hover {
                    </item>
                   </widget>
                  </item>
-                 <item row="6" column="0">
+                 <item row="5" column="0">
                   <widget class="QLabel" name="lblSimpNominal">
                    <property name="text">
                     <string>Nominal</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="6" column="1">
+                 <item row="5" column="1">
                   <widget class="QDoubleSpinBox" name="spnNominalSimpanan">
                    <property name="prefix">
                     <string>Rp </string>
@@ -2244,14 +2250,14 @@ QPushButton[btnType="neutral"]:hover {
                    </property>
                   </widget>
                  </item>
-                 <item row="7" column="0">
+                 <item row="6" column="0">
                   <widget class="QLabel" name="lblSimpKeterangan">
                    <property name="text">
                     <string>Keterangan</string>
                    </property>
                   </widget>
                  </item>
-                 <item row="7" column="1">
+                 <item row="6" column="1">
                   <widget class="QLineEdit" name="txtSimpananKeterangan">
                    <property name="placeholderText">
                     <string>Catatan transaksi (opsional)</string>
@@ -2783,44 +2789,6 @@ QPushButton[btnType="neutral"]:hover {
                    </property>
                    <property name="btnType" stdset="0">
                     <string>primary</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="0" column="1">
-                  <widget class="QPushButton" name="btnUbahAngsuran">
-                   <property name="text">
-                    <string>Ubah</string>
-                   </property>
-                   <property name="icon">
-                    <iconset>../images/icon_ubah.png</iconset>
-                   </property>
-                   <property name="iconSize">
-                    <size>
-                     <width>16</width>
-                     <height>16</height>
-                    </size>
-                   </property>
-                   <property name="btnType" stdset="0">
-                    <string>secondary</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0" colspan="2">
-                  <widget class="QPushButton" name="btnResetAngsuran">
-                   <property name="text">
-                    <string>Reset</string>
-                   </property>
-                   <property name="icon">
-                    <iconset>../images/icon_reset.png</iconset>
-                   </property>
-                   <property name="iconSize">
-                    <size>
-                     <width>16</width>
-                     <height>16</height>
-                    </size>
-                   </property>
-                   <property name="btnType" stdset="0">
-                    <string>neutral</string>
                    </property>
                   </widget>
                  </item>

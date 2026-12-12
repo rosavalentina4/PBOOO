@@ -165,7 +165,8 @@ class Ui_PetugasMainWindow(object):
 "    background-color: #FFFFFF;\n"
 "}\n"
 "\n"
-"QLineEdit:read-only, QPlainTextEdit:read-only, QSpinBox:read-only, QDoubleSpinBox:read-only {\n"
+"QLineEdit:read-only, QPlainTextEdit:read-only, QSpinBox:read-only, QDoubleSpinBox:read-only,\n"
+"QDateEdit:read-only, QDateEdit:disabled, QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {\n"
 "    background-color: #EEF3F1;\n"
 "    color: #5C706C;\n"
 "}\n"
@@ -240,8 +241,8 @@ class Ui_PetugasMainWindow(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"] {\n"
-"    background-color: #EDF3F1;\n"
-"    color: #2B423E;\n"
+"    background-color: #FFFFFF;\n"
+"    color: #1E2D2B;\n"
 "    border: 1px solid #C8D7D3;\n"
 "    border-radius: 5px;\n"
 "    padding: 8px 16px;\n"
@@ -249,7 +250,16 @@ class Ui_PetugasMainWindow(object):
 "}\n"
 "\n"
 "QPushButton[btnType=\"neutral\"]:hover {\n"
-"    background-color: #DFEAE6;\n"
+"    background-color: #EDF3F1;\n"
+"}\n"
+"\n"
+"QPushButton[btnType=\"primary\"]:disabled,\n"
+"QPushButton[btnType=\"secondary\"]:disabled,\n"
+"QPushButton[btnType=\"danger\"]:disabled,\n"
+"QPushButton[btnType=\"neutral\"]:disabled {\n"
+"    background-color: #CBD5D2;\n"
+"    color: #7A8C88;\n"
+"    border: 1px solid #B8C7C3;\n"
 "}")
         self.centralwidget = QtWidgets.QWidget(PetugasMainWindow)
         self.centralwidget.setObjectName("centralwidget")
@@ -657,7 +667,7 @@ class Ui_PetugasMainWindow(object):
         self.tblPengajuan.setTextElideMode(QtCore.Qt.ElideNone)
         self.tblPengajuan.setHorizontalScrollMode(QtWidgets.QAbstractItemView.ScrollPerPixel)
         self.tblPengajuan.setObjectName("tblPengajuan")
-        self.tblPengajuan.setColumnCount(6)
+        self.tblPengajuan.setColumnCount(8)
         self.tblPengajuan.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
         self.tblPengajuan.setHorizontalHeaderItem(0, item)
@@ -671,6 +681,10 @@ class Ui_PetugasMainWindow(object):
         self.tblPengajuan.setHorizontalHeaderItem(4, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblPengajuan.setHorizontalHeaderItem(5, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblPengajuan.setHorizontalHeaderItem(6, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblPengajuan.setHorizontalHeaderItem(7, item)
         self.tblPengajuan.horizontalHeader().setDefaultSectionSize(145)
         self.tblPengajuan.horizontalHeader().setMinimumSectionSize(105)
         self.tblPengajuan.horizontalHeader().setStretchLastSection(True)
@@ -828,7 +842,7 @@ class Ui_PetugasMainWindow(object):
         self.tblTransaksiSimpanan.setTextElideMode(QtCore.Qt.ElideNone)
         self.tblTransaksiSimpanan.setHorizontalScrollMode(QtWidgets.QAbstractItemView.ScrollPerPixel)
         self.tblTransaksiSimpanan.setObjectName("tblTransaksiSimpanan")
-        self.tblTransaksiSimpanan.setColumnCount(6)
+        self.tblTransaksiSimpanan.setColumnCount(8)
         self.tblTransaksiSimpanan.setRowCount(0)
         item = QtWidgets.QTableWidgetItem()
         self.tblTransaksiSimpanan.setHorizontalHeaderItem(0, item)
@@ -842,6 +856,10 @@ class Ui_PetugasMainWindow(object):
         self.tblTransaksiSimpanan.setHorizontalHeaderItem(4, item)
         item = QtWidgets.QTableWidgetItem()
         self.tblTransaksiSimpanan.setHorizontalHeaderItem(5, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblTransaksiSimpanan.setHorizontalHeaderItem(6, item)
+        item = QtWidgets.QTableWidgetItem()
+        self.tblTransaksiSimpanan.setHorizontalHeaderItem(7, item)
         self.tblTransaksiSimpanan.horizontalHeader().setDefaultSectionSize(145)
         self.tblTransaksiSimpanan.horizontalHeader().setMinimumSectionSize(105)
         self.tblTransaksiSimpanan.horizontalHeader().setStretchLastSection(True)
@@ -876,6 +894,7 @@ class Ui_PetugasMainWindow(object):
         self.layoutCekSaldo.setSpacing(10)
         self.layoutCekSaldo.setObjectName("layoutCekSaldo")
         self.txtSimpananIdAnggota = QtWidgets.QLineEdit(self.grpFormSimpanan)
+        self.txtSimpananIdAnggota.setReadOnly(True)
         self.txtSimpananIdAnggota.setObjectName("txtSimpananIdAnggota")
         self.layoutCekSaldo.addWidget(self.txtSimpananIdAnggota)
         self.btnCekSaldoAnggota = QtWidgets.QPushButton(self.grpFormSimpanan)
@@ -885,49 +904,41 @@ class Ui_PetugasMainWindow(object):
         self.lblSimpNamaAnggota = QtWidgets.QLabel(self.grpFormSimpanan)
         self.lblSimpNamaAnggota.setObjectName("lblSimpNamaAnggota")
         self.formSimpanan.setWidget(2, QtWidgets.QFormLayout.LabelRole, self.lblSimpNamaAnggota)
-        self.txtSimpananNamaAnggota = QtWidgets.QLineEdit(self.grpFormSimpanan)
-        self.txtSimpananNamaAnggota.setReadOnly(True)
-        self.txtSimpananNamaAnggota.setObjectName("txtSimpananNamaAnggota")
-        self.formSimpanan.setWidget(2, QtWidgets.QFormLayout.FieldRole, self.txtSimpananNamaAnggota)
-        self.lblSimpSaldoSaatIni = QtWidgets.QLabel(self.grpFormSimpanan)
-        self.lblSimpSaldoSaatIni.setObjectName("lblSimpSaldoSaatIni")
-        self.formSimpanan.setWidget(3, QtWidgets.QFormLayout.LabelRole, self.lblSimpSaldoSaatIni)
-        self.txtSimpananSaldoSaatIni = QtWidgets.QLineEdit(self.grpFormSimpanan)
-        self.txtSimpananSaldoSaatIni.setReadOnly(True)
-        self.txtSimpananSaldoSaatIni.setObjectName("txtSimpananSaldoSaatIni")
-        self.formSimpanan.setWidget(3, QtWidgets.QFormLayout.FieldRole, self.txtSimpananSaldoSaatIni)
+        self.cmbSimpananNamaAnggota = QtWidgets.QComboBox(self.grpFormSimpanan)
+        self.cmbSimpananNamaAnggota.setObjectName("cmbSimpananNamaAnggota")
+        self.formSimpanan.setWidget(2, QtWidgets.QFormLayout.FieldRole, self.cmbSimpananNamaAnggota)
         self.lblSimpJenis = QtWidgets.QLabel(self.grpFormSimpanan)
         self.lblSimpJenis.setObjectName("lblSimpJenis")
-        self.formSimpanan.setWidget(4, QtWidgets.QFormLayout.LabelRole, self.lblSimpJenis)
+        self.formSimpanan.setWidget(3, QtWidgets.QFormLayout.LabelRole, self.lblSimpJenis)
         self.cmbJenisSimpanan = QtWidgets.QComboBox(self.grpFormSimpanan)
         self.cmbJenisSimpanan.setObjectName("cmbJenisSimpanan")
         self.cmbJenisSimpanan.addItem("")
         self.cmbJenisSimpanan.addItem("")
-        self.formSimpanan.setWidget(4, QtWidgets.QFormLayout.FieldRole, self.cmbJenisSimpanan)
+        self.formSimpanan.setWidget(3, QtWidgets.QFormLayout.FieldRole, self.cmbJenisSimpanan)
         self.lblSimpKategori = QtWidgets.QLabel(self.grpFormSimpanan)
         self.lblSimpKategori.setObjectName("lblSimpKategori")
-        self.formSimpanan.setWidget(5, QtWidgets.QFormLayout.LabelRole, self.lblSimpKategori)
+        self.formSimpanan.setWidget(4, QtWidgets.QFormLayout.LabelRole, self.lblSimpKategori)
         self.cmbKategoriSimpanan = QtWidgets.QComboBox(self.grpFormSimpanan)
         self.cmbKategoriSimpanan.setObjectName("cmbKategoriSimpanan")
         self.cmbKategoriSimpanan.addItem("")
         self.cmbKategoriSimpanan.addItem("")
         self.cmbKategoriSimpanan.addItem("")
-        self.formSimpanan.setWidget(5, QtWidgets.QFormLayout.FieldRole, self.cmbKategoriSimpanan)
+        self.formSimpanan.setWidget(4, QtWidgets.QFormLayout.FieldRole, self.cmbKategoriSimpanan)
         self.lblSimpNominal = QtWidgets.QLabel(self.grpFormSimpanan)
         self.lblSimpNominal.setObjectName("lblSimpNominal")
-        self.formSimpanan.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblSimpNominal)
+        self.formSimpanan.setWidget(5, QtWidgets.QFormLayout.LabelRole, self.lblSimpNominal)
         self.spnNominalSimpanan = QtWidgets.QDoubleSpinBox(self.grpFormSimpanan)
         self.spnNominalSimpanan.setDecimals(0)
         self.spnNominalSimpanan.setMaximum(1000000000.0)
         self.spnNominalSimpanan.setSingleStep(50000.0)
         self.spnNominalSimpanan.setObjectName("spnNominalSimpanan")
-        self.formSimpanan.setWidget(6, QtWidgets.QFormLayout.FieldRole, self.spnNominalSimpanan)
+        self.formSimpanan.setWidget(5, QtWidgets.QFormLayout.FieldRole, self.spnNominalSimpanan)
         self.lblSimpKeterangan = QtWidgets.QLabel(self.grpFormSimpanan)
         self.lblSimpKeterangan.setObjectName("lblSimpKeterangan")
-        self.formSimpanan.setWidget(7, QtWidgets.QFormLayout.LabelRole, self.lblSimpKeterangan)
+        self.formSimpanan.setWidget(6, QtWidgets.QFormLayout.LabelRole, self.lblSimpKeterangan)
         self.txtSimpananKeterangan = QtWidgets.QLineEdit(self.grpFormSimpanan)
         self.txtSimpananKeterangan.setObjectName("txtSimpananKeterangan")
-        self.formSimpanan.setWidget(7, QtWidgets.QFormLayout.FieldRole, self.txtSimpananKeterangan)
+        self.formSimpanan.setWidget(6, QtWidgets.QFormLayout.FieldRole, self.txtSimpananKeterangan)
         self.layoutFormSimpananWrap.addLayout(self.formSimpanan)
         spacerItem5 = QtWidgets.QSpacerItem(20, 20, QtWidgets.QSizePolicy.Minimum, QtWidgets.QSizePolicy.Expanding)
         self.layoutFormSimpananWrap.addItem(spacerItem5)
@@ -1100,12 +1111,6 @@ class Ui_PetugasMainWindow(object):
         self.btnCatatAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
         self.btnCatatAngsuran.setObjectName("btnCatatAngsuran")
         self.layoutAngsuranButtons.addWidget(self.btnCatatAngsuran, 0, 0, 1, 1)
-        self.btnUbahAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
-        self.btnUbahAngsuran.setObjectName("btnUbahAngsuran")
-        self.layoutAngsuranButtons.addWidget(self.btnUbahAngsuran, 0, 1, 1, 1)
-        self.btnResetAngsuran = QtWidgets.QPushButton(self.grpFormAngsuran)
-        self.btnResetAngsuran.setObjectName("btnResetAngsuran")
-        self.layoutAngsuranButtons.addWidget(self.btnResetAngsuran, 1, 0, 1, 2)
         self.layoutFormAngsuranWrap.addLayout(self.layoutAngsuranButtons)
         self.layoutAngsuranBody.addWidget(self.grpFormAngsuran)
         self.layoutAngsuran.addLayout(self.layoutAngsuranBody)
@@ -1203,15 +1208,11 @@ class Ui_PetugasMainWindow(object):
         icon_btnCatatAngsuran.addFile(os.path.join(_IMG, "icon_catat_bayar.png"))
         self.btnCatatAngsuran.setIcon(icon_btnCatatAngsuran)
         self.btnCatatAngsuran.setIconSize(QtCore.QSize(16, 16))
-        icon_btnUbahAngsuran = QtGui.QIcon()
-        icon_btnUbahAngsuran.addFile(os.path.join(_IMG, "icon_ubah.png"))
-        self.btnUbahAngsuran.setIcon(icon_btnUbahAngsuran)
-        self.btnUbahAngsuran.setIconSize(QtCore.QSize(16, 16))
-        icon_btnResetAngsuran = QtGui.QIcon()
-        icon_btnResetAngsuran.addFile(os.path.join(_IMG, "icon_reset.png"))
-        self.btnResetAngsuran.setIcon(icon_btnResetAngsuran)
-        self.btnResetAngsuran.setIconSize(QtCore.QSize(16, 16))
         self.retranslateUi(PetugasMainWindow)
+        for btn in PetugasMainWindow.findChildren(QtWidgets.QPushButton):
+            if btn.property("btnType"):
+                btn.style().unpolish(btn)
+                btn.style().polish(btn)
         self.stackedWidget.setCurrentIndex(0)
         QtCore.QMetaObject.connectSlotsByName(PetugasMainWindow)
 
@@ -1325,6 +1326,10 @@ class Ui_PetugasMainWindow(object):
         item.setText(_translate("PetugasMainWindow", "Tenor"))
         item = self.tblPengajuan.horizontalHeaderItem(5)
         item.setText(_translate("PetugasMainWindow", "Status"))
+        item = self.tblPengajuan.horizontalHeaderItem(6)
+        item.setText(_translate("PetugasMainWindow", "Keperluan"))
+        item = self.tblPengajuan.horizontalHeaderItem(7)
+        item.setText(_translate("PetugasMainWindow", "Catatan Petugas"))
         self.grpDetailPengajuan.setTitle(_translate("PetugasMainWindow", "Detail && Verifikasi Pengajuan"))
         self.lblVerifId.setText(_translate("PetugasMainWindow", "ID Pengajuan"))
         self.txtVerifIdPengajuan.setPlaceholderText(_translate("PetugasMainWindow", "Pilih pengajuan di tabel"))
@@ -1363,24 +1368,25 @@ class Ui_PetugasMainWindow(object):
         item = self.tblTransaksiSimpanan.horizontalHeaderItem(1)
         item.setText(_translate("PetugasMainWindow", "Tanggal"))
         item = self.tblTransaksiSimpanan.horizontalHeaderItem(2)
-        item.setText(_translate("PetugasMainWindow", "Anggota"))
+        item.setText(_translate("PetugasMainWindow", "ID Anggota"))
         item = self.tblTransaksiSimpanan.horizontalHeaderItem(3)
-        item.setText(_translate("PetugasMainWindow", "Jenis"))
+        item.setText(_translate("PetugasMainWindow", "Nama Anggota"))
         item = self.tblTransaksiSimpanan.horizontalHeaderItem(4)
-        item.setText(_translate("PetugasMainWindow", "Nominal"))
+        item.setText(_translate("PetugasMainWindow", "Jenis"))
         item = self.tblTransaksiSimpanan.horizontalHeaderItem(5)
+        item.setText(_translate("PetugasMainWindow", "Nominal"))
+        item = self.tblTransaksiSimpanan.horizontalHeaderItem(6)
         item.setText(_translate("PetugasMainWindow", "Saldo Akhir"))
+        item = self.tblTransaksiSimpanan.horizontalHeaderItem(7)
+        item.setText(_translate("PetugasMainWindow", "Keterangan"))
         self.grpFormSimpanan.setTitle(_translate("PetugasMainWindow", "Catat Setoran / Penarikan"))
         self.lblSimpIdTrx.setText(_translate("PetugasMainWindow", "ID Transaksi"))
         self.txtSimpananIdTrx.setPlaceholderText(_translate("PetugasMainWindow", "Otomatis"))
         self.lblSimpIdAnggota.setText(_translate("PetugasMainWindow", "ID Anggota"))
-        self.txtSimpananIdAnggota.setPlaceholderText(_translate("PetugasMainWindow", "Masukkan ID Anggota"))
+        self.txtSimpananIdAnggota.setPlaceholderText(_translate("PetugasMainWindow", "Otomatis"))
         self.btnCekSaldoAnggota.setText(_translate("PetugasMainWindow", "Cek Saldo"))
         self.btnCekSaldoAnggota.setProperty("btnType", _translate("PetugasMainWindow", "secondary"))
         self.lblSimpNamaAnggota.setText(_translate("PetugasMainWindow", "Nama Anggota"))
-        self.txtSimpananNamaAnggota.setPlaceholderText(_translate("PetugasMainWindow", "-"))
-        self.lblSimpSaldoSaatIni.setText(_translate("PetugasMainWindow", "Saldo Saat Ini"))
-        self.txtSimpananSaldoSaatIni.setPlaceholderText(_translate("PetugasMainWindow", "Rp 0"))
         self.lblSimpJenis.setText(_translate("PetugasMainWindow", "Jenis Transaksi"))
         self.cmbJenisSimpanan.setItemText(0, _translate("PetugasMainWindow", "Setoran"))
         self.cmbJenisSimpanan.setItemText(1, _translate("PetugasMainWindow", "Penarikan"))
@@ -1438,10 +1444,6 @@ class Ui_PetugasMainWindow(object):
         self.chkBayarDenda.setText(_translate("PetugasMainWindow", "Catat pembayaran denda bersamaan"))
         self.btnCatatAngsuran.setText(_translate("PetugasMainWindow", "Catat Bayar"))
         self.btnCatatAngsuran.setProperty("btnType", _translate("PetugasMainWindow", "primary"))
-        self.btnUbahAngsuran.setText(_translate("PetugasMainWindow", "Ubah"))
-        self.btnUbahAngsuran.setProperty("btnType", _translate("PetugasMainWindow", "secondary"))
-        self.btnResetAngsuran.setText(_translate("PetugasMainWindow", "Muat Ulang"))
-        self.btnResetAngsuran.setProperty("btnType", _translate("PetugasMainWindow", "neutral"))
 
 
 if __name__ == "__main__":
