@@ -10,7 +10,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class AnggotaDashboardMixin:
 
     # Inisialisasi tombol profil, simulasi, muat ulang, dan navigasi cepat Dashboard Anggota
-    #Hubungkan tombol-tombol pada halaman Dashboard Anggota.
     def _init_anggota_dashboard(self):
         self.btnProfilAnggota.clicked.connect(self.buka_profil)
         self.btnSimulasiCepat.clicked.connect(self.lihat_saldo)
@@ -20,13 +19,11 @@ class AnggotaDashboardMixin:
         self.btnDashLihatSemuaTransaksi.clicked.connect(self.ke_halaman_transaksi)
 
     # Berpindah ke menu Riwayat Transaksi dari tombol pintas Dashboard
-    #Aktifkan menu sidebar Riwayat Transaksi dan tampilkan halamannya.
     def ke_halaman_transaksi(self):
         self.btnNavTransaksi.setChecked(True)
         self.pindah_halaman(2, "Riwayat Transaksi")
 
     # Berpindah ke menu Jadwal Angsuran dari tombol pintas Dashboard
-    #Aktifkan menu sidebar Jadwal Angsuran dan tampilkan halamannya.
     def ke_halaman_angsuran(self):
         self.btnNavAngsuran.setChecked(True)
         self.pindah_halaman(3, "Jadwal Angsuran")
@@ -37,7 +34,6 @@ class AnggotaDashboardMixin:
         self.pindah_halaman(4, "Jadwal Simpanan Wajib")
 
     # Memuat ringkasan saldo simpanan, sisa pinjaman, angsuran terdekat, dan transaksi terakhir
-    #Ambil data keuangan terkini anggota lalu perbarui kartu dan kedua tabel dashboard.
     def muat_dashboard(self):
         try:
             self.anggota_data = self.anggota_model.get_by_user_id(self.user_data["id_user"])
@@ -127,7 +123,6 @@ class AnggotaDashboardMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat dashboard anggota:\n{exc}")
 
     # Membuka dialog profil anggota beserta form ubah password
-    #Muat profil anggota terbaru dan tampilkan dialog Profil Saya.
     def buka_profil(self):
         self.anggota_data = self.anggota_model.get_by_user_id(self.user_data["id_user"])
         dialog = DialogProfilAnggota(self.anggota_data)

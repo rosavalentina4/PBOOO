@@ -8,7 +8,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class PetugasVerifikasiPinjamanMixin:
 
     # Inisialisasi tanggal mulai angsuran, filter, tabel, dan tombol verifikasi
-    #Hubungkan seluruh kontrol pencarian, filter status, dan aksi verifikasi pinjaman.
     def _init_petugas_verifikasi_pinjaman(self):
         self.dateMulaiAngsuran.setDate(QtCore.QDate.currentDate().addMonths(1))
         self.btnRefreshPengajuan.clicked.connect(self.muat_ulang_pengajuan)
@@ -21,7 +20,6 @@ class PetugasVerifikasiPinjamanMixin:
         self.btnTolakPinjaman.clicked.connect(self.tolak_pengajuan)
 
     # Mengembalikan filter verifikasi pinjaman ke default dan memuat ulang tabel
-    #Reset pencarian & filter status pengajuan ke default lalu muat ulang tabel.
     def muat_ulang_pengajuan(self):
         self.txtCariPengajuan.blockSignals(True)
         self.cmbFilterStatusPengajuan.blockSignals(True)
@@ -32,7 +30,6 @@ class PetugasVerifikasiPinjamanMixin:
         self.muat_tabel_pengajuan()
 
     # Memuat daftar pengajuan pinjaman anggota ke tabel verifikasi
-    #Ambil daftar pengajuan pinjaman sesuai kata kunci & status lalu tampilkan di tabel.
     def muat_tabel_pengajuan(self):
         try:
             keyword = self.txtCariPengajuan.text()
@@ -68,7 +65,6 @@ class PetugasVerifikasiPinjamanMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat data pengajuan:\n{exc}")
 
     # Mengisi panel detail verifikasi dari baris pengajuan yang dipilih
-    #Tampilkan rincian pengajuan pinjaman terpilih pada panel verifikasi.
     def pilih_pengajuan(self):
         row = self.tblPengajuan.currentRow()
         if row < 0 or not self.tblPengajuan.selectionModel().hasSelection():
@@ -94,7 +90,6 @@ class PetugasVerifikasiPinjamanMixin:
         self._atur_mode_verifikasi(read_only=sudah_diverifikasi)
 
     # Mengatur mode read-only pada form detail serta status aktif tombol verifikasi
-    #Kunci input detail & nonaktifkan tombol Setujui/Tolak jika pengajuan sudah diverifikasi/dibatalkan.
     def _atur_mode_verifikasi(self, read_only=False):
         self.dateMulaiAngsuran.setReadOnly(read_only)
         self.dateMulaiAngsuran.setCalendarPopup(not read_only)
@@ -109,7 +104,6 @@ class PetugasVerifikasiPinjamanMixin:
         self.btnTolakPinjaman.setEnabled(not read_only)
 
     # Mengosongkan panel verifikasi pengajuan pinjaman
-    #Bersihkan seluruh field panel verifikasi setelah proses persetujuan/penolakan.
     def _reset_panel_verifikasi(self):
         self.pengajuan_terpilih = None
         self._atur_mode_verifikasi(read_only=False)
@@ -124,7 +118,6 @@ class PetugasVerifikasiPinjamanMixin:
         self.dateMulaiAngsuran.setDate(QtCore.QDate.currentDate().addMonths(1))
 
     # Menampilkan ringkasan profil, simpanan, dan pinjaman aktif pemohon
-    #Buka popup informasi anggota pemohon untuk pertimbangan verifikasi.
     def cek_data_anggota_pengajuan(self):
         if not self.pengajuan_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih pengajuan pinjaman terlebih dahulu!")
@@ -151,7 +144,6 @@ class PetugasVerifikasiPinjamanMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memeriksa data anggota:\n{exc}")
 
     # Menyetujui pengajuan pinjaman dan menghasilkan jadwal angsuran bulanan
-    #Validasi status Menunggu, konfirmasi petugas, lalu setujui pengajuan & buat angsuran.
     def setujui_pengajuan(self):
         if not self.pengajuan_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih pengajuan pada tabel terlebih dahulu!")
@@ -190,7 +182,6 @@ class PetugasVerifikasiPinjamanMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal menyetujui pengajuan:\n{exc}")
 
     # Menolak pengajuan pinjaman beserta alasan penolakan pada catatan petugas
-    #Validasi catatan penolakan, konfirmasi petugas, lalu ubah status menjadi ditolak.
     def tolak_pengajuan(self):
         if not self.pengajuan_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih pengajuan pada tabel terlebih dahulu!")

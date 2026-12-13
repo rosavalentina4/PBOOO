@@ -8,12 +8,10 @@ from model.connectiondb import format_rupiah, format_tanggal
 class AdminDashboardMixin:
 
     # Inisialisasi event dan tombol pada menu Dashboard Admin
-    #Hubungkan tombol Muat Ulang pada halaman Dashboard Admin.
     def _init_admin_dashboard(self):
         self.btnRefreshDashboard.clicked.connect(self.muat_dashboard)
 
     # Memuat data statistik kartu dan tabel ringkasan aktivitas terbaru
-    #Ambil ringkasan statistik koperasi dan tampilkan ke tabel Dashboard Admin.
     def muat_dashboard(self):
         try:
             data = self.pinjaman_model.get_dashboard_admin()

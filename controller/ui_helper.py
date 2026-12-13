@@ -22,8 +22,7 @@ _STATUS_STYLE = {
 }
 
 
-# Tampilkan dialog detail informasi dengan tabel HTML rapi
-#Tampilkan QMessageBox informasi dengan tata letak tabel HTML yang rapi.
+#Menampilkan QMessageBox informasi dengan tata letak tabel HTML yang rapi.
 def tampilkan_pesan_detail(parent, judul, rows):
     trs = []
     for label, nilai in rows:
@@ -50,8 +49,7 @@ def tampilkan_pesan_detail(parent, judul, rows):
     box.exec_()
 
 
-# Beri warna latar belakang dan teks pada sel kolom status
-#Terapkan warna latar belakang dan teks pada item kolom status.
+#Menerapkan warna latar belakang dan teks pada item kolom status.
 def terapkan_warna_status(item, status_text):
     kunci = str(status_text or "").strip().lower().replace("_", " ")
     item.setTextAlignment(QtCore.Qt.AlignCenter)

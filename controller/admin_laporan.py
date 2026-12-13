@@ -11,7 +11,6 @@ from ui.laporan_kolom import ganti_kolom_laporan, kolom_aktif
 class AdminLaporanMixin:
 
     # Inisialisasi filter tanggal, tipe laporan, tombol Muat Ulang, dan ekspor PDF
-    #Hubungkan kontrol filter periode, tipe laporan, Muat Ulang, dan Cetak PDF.
     def _init_admin_laporan(self):
         self.muat_data_laporan = self.muat_laporan
         tahun_ini = QtCore.QDate.currentDate().year()
@@ -28,7 +27,6 @@ class AdminLaporanMixin:
         self.btnCetakPdf.clicked.connect(self.ekspor_pdf)
 
     # Mengembalikan seluruh filter laporan ke setelan default sistem dan memuat ulang data
-    #Reset periode tanggal & tipe laporan ke default sistem lalu perbarui kolom & data.
     def muat_ulang_laporan(self):
         tahun_ini = QtCore.QDate.currentDate().year()
         for widget in (self.dateDari, self.dateSampai, self.cmbTipeLaporan):
@@ -41,7 +39,6 @@ class AdminLaporanMixin:
         ganti_kolom_laporan(self, 0)
 
     # Memuat data laporan keuangan sesuai periode dan tipe laporan yang dipilih
-    #Ambil data laporan dari model dan isi tabel laporan sesuai kolom aktif.
     def muat_laporan(self):
         try:
             tipe = self.cmbTipeLaporan.currentIndex()
@@ -121,7 +118,6 @@ class AdminLaporanMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat laporan:\n{exc}")
 
     # Mengambil daftar header dan seluruh baris tabel laporan untuk keperluan ekspor
-    #Ekstrak header aktif dan isi sel tabel laporan menjadi list 2 dimensi.
     def _ambil_data_tabel_laporan(self):
         headers = kolom_aktif(self)
         data = []
@@ -134,7 +130,6 @@ class AdminLaporanMixin:
         return headers, data
 
     # Mengekspor isi tabel laporan keuangan ke berkas PDF
-    #Render tabel laporan ke dokumen HTML lalu cetak ke file PDF.
     def ekspor_pdf(self):
         headers, rows = self._ambil_data_tabel_laporan()
         if not rows:

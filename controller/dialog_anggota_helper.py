@@ -4,7 +4,6 @@ from model.ParameterPinjaman import ParameterPinjaman
 
 
 # Menghitung rincian simulasi angsuran pinjaman sistem bunga flat
-#Hitung simulasi angsuran flat: (angsuran_bln, total_bunga, total_bayar, jadwal).
 def hitung_simulasi_pinjaman(jumlah, bunga_persen, tenor):
     jumlah = float(jumlah or 0)
     bunga_persen = float(bunga_persen or 0)
@@ -32,7 +31,6 @@ def hitung_simulasi_pinjaman(jumlah, bunga_persen, tenor):
 
 
 # Mengisi daftar pilihan parameter pinjaman aktif ke dalam QComboBox
-#Muat daftar parameter pinjaman aktif ke QComboBox dan pilih item sesuai selected_id.
 def isi_combo_parameter(combo, selected_id=None):
     combo.clear()
     daftar = ParameterPinjaman().get_aktif()
@@ -47,7 +45,6 @@ def isi_combo_parameter(combo, selected_id=None):
 
 
 # Membuka dialog simulasi angsuran dan menerapkan hasilnya ke form pengajuan
-#Buka DialogSimulasiAngsuran dengan nilai awal dari form, lalu terapkan jika user memilih Ajukan.
 def buka_simulasi_untuk_form(cmb_jenis, spn_jumlah, spn_tenor, hitung_callback):
     from controller.dialog_simulasi_angsuran import DialogSimulasiAngsuran
 

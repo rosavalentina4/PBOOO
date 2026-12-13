@@ -8,12 +8,10 @@ from model.connectiondb import format_rupiah, format_tanggal
 class PetugasDashboardMixin:
 
     # Inisialisasi event dan tombol Muat Ulang pada Dashboard Petugas
-    #Hubungkan tombol Muat Ulang pada halaman Dashboard Petugas.
     def _init_petugas_dashboard(self):
         self.btnRefreshDashboard.clicked.connect(self.muat_dashboard)
 
     # Memuat statistik kartu dan ringkasan aktivitas operasional terbaru
-    #Ambil ringkasan operasional koperasi dan tampilkan pada Dashboard Petugas.
     def muat_dashboard(self):
         try:
             data = self.pinjaman_model.get_dashboard_petugas()

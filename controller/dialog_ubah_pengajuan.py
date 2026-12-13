@@ -13,7 +13,6 @@ from ui.ag_dialog_ubah_pengajuan import Ui_DialogUbahPengajuan
 class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
 
     # Inisialisasi form dialog ubah pengajuan dengan data pengajuan yang dipilih
-    #Muat data pengajuan ke form ubah dan hubungkan seluruh event kontrol.
     def __init__(self, pengajuan_data, prefill=None):
         super().__init__()
         self.setupUi(self)
@@ -64,7 +63,6 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
         self._on_jenis_berubah()
 
     # Membuka dialog simulasi angsuran lengkap dari form ubah pengajuan
-    #Tutup sementara dialog ubah pengajuan agar tidak bertumpuk, lalu minta buka Simulasi Angsuran.
     def buka_simulasi_angsuran(self):
         param = self.cmbUbahJenis.currentData()
         self.draft_prefill = {
@@ -77,7 +75,6 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
         self.reject()
 
     # Memperbarui suku bunga dan tenor maksimal saat jenis pinjaman diubah
-    #Perbarui tampilan bunga dan batas tenor maksimal sesuai parameter terpilih.
     def _on_jenis_berubah(self):
         param = self.cmbUbahJenis.currentData()
         if param:
@@ -86,7 +83,6 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
         self.hitung_simulasi()
 
     # Menghitung ulang estimasi angsuran bulanan dan total pengembalian
-    #Hitung estimasi angsuran dan total kembali lalu tampilkan ke form ubah.
     def hitung_simulasi(self):
         param = self.cmbUbahJenis.currentData()
         bunga = float(param["suku_bunga"]) if param else float(self.pengajuan_data.get("suku_bunga") or 0)
@@ -98,7 +94,6 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
         return bunga, angsuran_bln, total_bayar
 
     # Menyimpan perubahan pengajuan pinjaman ke database
-    #Validasi input dan perbarui data pengajuan pinjaman yang masih berstatus Menunggu.
     def simpan_perubahan(self):
         param = self.cmbUbahJenis.currentData()
         if not param:

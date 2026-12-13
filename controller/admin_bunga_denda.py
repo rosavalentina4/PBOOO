@@ -5,7 +5,6 @@ from PyQt5 import QtCore, QtWidgets
 class AdminBungaDendaMixin:
 
     # Inisialisasi event pencarian, tabel, dan tombol CRUD Parameter Bunga & Denda
-    #Hubungkan seluruh kontrol pencarian, tabel, dan form Parameter Pinjaman.
     def _init_admin_bunga_denda(self):
         self.btnRefreshParam.clicked.connect(self.muat_ulang_parameter)
         self.txtCariParam.textChanged.connect(lambda _t: self.muat_tabel_parameter())
@@ -17,7 +16,6 @@ class AdminBungaDendaMixin:
         self.btnResetParam.clicked.connect(self.reset_form_parameter)
 
     # Mengembalikan pencarian parameter ke default dan memuat ulang tabel
-    #Kosongkan kolom pencarian parameter lalu muat ulang daftar parameter.
     def muat_ulang_parameter(self):
         self.txtCariParam.blockSignals(True)
         self.txtCariParam.clear()
@@ -25,7 +23,6 @@ class AdminBungaDendaMixin:
         self.muat_tabel_parameter()
 
     # Memuat data parameter bunga dan denda ke dalam tabel
-    #Ambil daftar parameter pinjaman sesuai kata kunci lalu tampilkan di tabel.
     def muat_tabel_parameter(self):
         try:
             rows = self.param_model.select_data_tabel(self.txtCariParam.text())
@@ -59,7 +56,6 @@ class AdminBungaDendaMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat parameter:\n{exc}")
 
     # Mengisi form parameter berdasarkan baris yang dipilih di tabel
-    #Salin data parameter terpilih ke form input sebelah kanan.
     def pilih_parameter(self):
         row = self.tblParameter.currentRow()
         if row < 0 or not self.tblParameter.selectionModel().hasSelection():
@@ -75,7 +71,6 @@ class AdminBungaDendaMixin:
         self.txtParamKeterangan.setPlainText(data["keterangan"])
 
     # Mengosongkan form parameter bunga & denda
-    #Kembalikan isian form parameter ke nilai awal dan hapus pilihan tabel.
     def reset_form_parameter(self):
         self.txtParamId.clear()
         self.txtParamNama.clear()
@@ -89,7 +84,6 @@ class AdminBungaDendaMixin:
         self.tblParameter.blockSignals(False)
 
     # Menambahkan parameter bunga & denda baru ke database
-    #Validasi input dan simpan parameter pinjaman baru.
     def tambah_parameter(self):
         nama = self.txtParamNama.text().strip()
         if not nama:
@@ -111,7 +105,6 @@ class AdminBungaDendaMixin:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
     # Memperbarui parameter bunga & denda yang sedang dipilih
-    #Validasi dan simpan perubahan parameter pinjaman terpilih.
     def ubah_parameter(self):
         id_param = self.txtParamId.text().strip()
         if not id_param:
@@ -138,7 +131,6 @@ class AdminBungaDendaMixin:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
     # Menghapus parameter bunga & denda terpilih setelah konfirmasi
-    #Hapus parameter terpilih jika tidak sedang direferensikan pengajuan.
     def hapus_parameter(self):
         id_param = self.txtParamId.text().strip()
         if not id_param:

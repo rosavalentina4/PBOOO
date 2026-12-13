@@ -8,7 +8,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class AnggotaRiwayatTransaksiMixin:
 
     # Inisialisasi periode default, filter, live search, dan tombol detail transaksi
-    #Hubungkan seluruh kontrol pencarian, filter tanggal, dan detail riwayat transaksi.
     def _init_anggota_riwayat_transaksi(self):
         tahun_ini = QtCore.QDate.currentDate().year()
         self.dtTransDari.setDate(QtCore.QDate(tahun_ini, 1, 1))
@@ -21,7 +20,6 @@ class AnggotaRiwayatTransaksiMixin:
         self.btnDetailTransaksi.clicked.connect(self.lihat_detail_transaksi)
 
     # Mengembalikan filter Riwayat Transaksi ke default dan memuat ulang tabel
-    #Reset pencarian, jenis transaksi, dan rentang tanggal ke default lalu muat ulang.
     def reset_filter_transaksi(self):
         tahun_ini = QtCore.QDate.currentDate().year()
         for w in (self.txtCariTransaksi, self.cmbJenisTransaksi, self.dtTransDari, self.dtTransSampai):
@@ -35,7 +33,6 @@ class AnggotaRiwayatTransaksiMixin:
         self.muat_riwayat_transaksi()
 
     # Memuat ringkasan simpanan dan daftar riwayat transaksi anggota ke tabel
-    #Ambil ringkasan saldo & riwayat transaksi anggota sesuai filter lalu isi tabel.
     def muat_riwayat_transaksi(self):
         try:
             ringkasan = self.simpanan_model.get_ringkasan_simpanan_anggota(self.id_anggota)
@@ -77,7 +74,6 @@ class AnggotaRiwayatTransaksiMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat riwayat transaksi:\n{exc}")
 
     # Menampilkan popup detail transaksi untuk baris yang dipilih pada tabel
-    #Tampilkan detail lengkap transaksi yang sedang dipilih pada popup informasi.
     def lihat_detail_transaksi(self):
         row = self.tblRiwayatTransaksi.currentRow()
         if row < 0:

@@ -29,7 +29,6 @@ class HalamanAdmin(
     sinyal_logout = QtCore.pyqtSignal()
 
     # Inisialisasi halaman utama Admin beserta model dan setiap menu sidebar
-    #Siapkan UI Admin, inisialisasi model, navigasi sidebar, dan tiap menu.
     def __init__(self, user_data):
         super().__init__()
         self.setupUi(self)
@@ -69,7 +68,6 @@ class HalamanAdmin(
         self.pindah_halaman(0, "Dashboard Admin")
 
     # Berpindah ke halaman menu Admin tertentu dan memuat ulang datanya
-    #Aktifkan halaman stackedWidget sesuai indeks menu dan muat data halaman.
     def pindah_halaman(self, idx, judul):
         self.stackedWidget.setCurrentIndex(idx)
         self.lblPageTitle.setText(judul)
@@ -88,7 +86,6 @@ class HalamanAdmin(
             self.muat_tabel_param_simpanan()
 
     # Konfirmasi logout dan kembali ke halaman login
-    #Tampilkan konfirmasi logout lalu tutup jendela Admin dan pancarkan sinyal_logout.
     def kembali(self):
         reply = QtWidgets.QMessageBox.question(
             self,

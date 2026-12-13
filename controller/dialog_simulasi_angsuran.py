@@ -9,7 +9,6 @@ from ui.ag_dialog_simulasi_angsuran import Ui_DialogSimulasiAngsuran
 class DialogSimulasiAngsuran(QtWidgets.QDialog, Ui_DialogSimulasiAngsuran):
 
     # Inisialisasi dialog simulasi angsuran beserta nilai prefill opsional
-    #Siapkan combo jenis pinjaman, nilai awal nominal/tenor, dan event tombol.
     def __init__(self, prefill=None):
         super().__init__()
         self.setupUi(self)
@@ -37,7 +36,6 @@ class DialogSimulasiAngsuran(QtWidgets.QDialog, Ui_DialogSimulasiAngsuran):
         self._on_jenis_berubah()
 
     # Menyinkronkan suku bunga dan batas tenor maksimal saat jenis pinjaman berubah
-    #Perbarui suku bunga, batas tenor maksimal, dan hitung ulang simulasi.
     def _on_jenis_berubah(self):
         param = self.cmbSimJenis.currentData()
         if param:
@@ -46,7 +44,6 @@ class DialogSimulasiAngsuran(QtWidgets.QDialog, Ui_DialogSimulasiAngsuran):
         self.hitung()
 
     # Menghitung dan menampilkan rincian tabel simulasi angsuran per bulan
-    #Hitung angsuran bulanan, total bunga, total bayar, dan isi tabel jadwal simulasi.
     def hitung(self):
         param = self.cmbSimJenis.currentData()
         bunga = float(param["suku_bunga"]) if param else self.spnSimBunga.value()
@@ -79,7 +76,6 @@ class DialogSimulasiAngsuran(QtWidgets.QDialog, Ui_DialogSimulasiAngsuran):
                 self.tblSimulasiAngsuran.setItem(row, col, item)
 
     # Mengembalikan parameter simulasi ke nilai default awal
-    #Reset jenis, nominal, dan tenor simulasi ke nilai standar lalu hitung ulang.
     def reset_simulasi(self):
         if self.cmbSimJenis.count() > 0:
             self.cmbSimJenis.setCurrentIndex(0)
@@ -88,7 +84,6 @@ class DialogSimulasiAngsuran(QtWidgets.QDialog, Ui_DialogSimulasiAngsuran):
         self._on_jenis_berubah()
 
     # Mengirimkan hasil parameter simulasi ke form pengajuan pinjaman
-    #Simpan parameter simulasi terpilih ke data_ajukan lalu tutup dialog sebagai Accepted.
     def ajukan_dari_simulasi(self):
         param = self.cmbSimJenis.currentData()
         self.data_ajukan = {

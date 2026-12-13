@@ -13,7 +13,6 @@ from ui.ag_dialog_tambah_pengajuan import Ui_DialogTambahPengajuan
 class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
 
     # Inisialisasi form dialog pengajuan pinjaman baru beserta nilai awal
-    #Siapkan UI dialog pengajuan baru, parameter pinjaman aktif, dan event tombol.
     def __init__(self, id_anggota, prefill=None):
         super().__init__()
         self.setupUi(self)
@@ -49,7 +48,6 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         self._on_jenis_berubah()
 
     # Membuka dialog simulasi angsuran lengkap dari form tambah pengajuan
-    #Tutup sementara dialog tambah pengajuan agar tidak bertumpuk, lalu minta buka Simulasi Angsuran.
     def buka_simulasi_angsuran(self):
         param = self.cmbTambahJenis.currentData()
         self.draft_prefill = {
@@ -63,7 +61,6 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         self.reject()
 
     # Memperbarui suku bunga dan batas tenor maksimal saat jenis pinjaman berubah
-    #Sinkronkan suku bunga dan batas tenor sesuai jenis pinjaman terpilih.
     def _on_jenis_berubah(self):
         param = self.cmbTambahJenis.currentData()
         if param:
@@ -74,7 +71,6 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         self.hitung_simulasi()
 
     # Menghitung estimasi angsuran per bulan dan total pengembalian
-    #Hitung estimasi cicilan bulanan dan total pengembalian lalu tampilkan ke form.
     def hitung_simulasi(self):
         param = self.cmbTambahJenis.currentData()
         bunga = float(param["suku_bunga"]) if param else 0.0
@@ -86,7 +82,6 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         return bunga, angsuran_bln, total_bayar
 
     # Memvalidasi dan menyimpan pengajuan pinjaman baru ke database
-    #Validasi jenis, keperluan, dan tenor maksimal lalu kirim pengajuan baru.
     def kirim_pengajuan(self):
         param = self.cmbTambahJenis.currentData()
         if not param:

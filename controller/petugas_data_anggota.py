@@ -10,7 +10,6 @@ from model.connectiondb import format_rupiah
 class PetugasDataAnggotaMixin:
 
     # Inisialisasi event pencarian, filter, tabel, dan tombol CRUD Data Anggota
-    #Hubungkan kontrol pencarian langsung, filter status, tabel, dan form anggota.
     def _init_petugas_data_anggota(self):
         self.btnRefreshAnggota.clicked.connect(self.muat_ulang_anggota)
         self.txtCariAnggota.textChanged.connect(lambda _t: self.muat_tabel_anggota())
@@ -47,7 +46,6 @@ class PetugasDataAnggotaMixin:
             self._act_toggle_pw.setIcon(self._icon_eye_closed)
 
     # Mengunci dropdown status ke Aktif saat tambah baru, dan membuka pilihan saat ubah data anggota
-    #Kunci status ke Aktif untuk pendaftaran anggota baru; izinkan edit untuk anggota terdaftar.
     def _atur_mode_status_anggota(self, tambah_baru=True):
         if tambah_baru:
             self.cmbAnggotaStatus.setCurrentText("Aktif")
@@ -66,7 +64,6 @@ class PetugasDataAnggotaMixin:
         self.muat_tabel_anggota()
 
     # Memuat data seluruh anggota beserta akun dan saldo ke dalam tabel
-    #Ambil daftar anggota sesuai kata kunci & status lalu tampilkan di tabel.
     def muat_tabel_anggota(self):
         try:
             keyword = self.txtCariAnggota.text()
@@ -124,7 +121,6 @@ class PetugasDataAnggotaMixin:
         self.cmbAnggotaStatus.setCurrentText(str(data["status"]).capitalize())
 
     # Mengosongkan form input data anggota dan menghapus pilihan tabel
-    #Reset seluruh isian form data & akun anggota ke kondisi input baru.
     def reset_form_anggota(self):
         self.txtAnggotaId.clear()
         self.txtAnggotaNik.clear()
@@ -148,7 +144,6 @@ class PetugasDataAnggotaMixin:
         self.tblAnggota.blockSignals(False)
 
     # Mengambil ID anggota numerik dari baris terpilih atau kode anggota pada form
-    #Kembalikan id_anggota integer yang sedang aktif dipilih di tabel atau form.
     def _id_anggota_terpilih(self):
         row = self.tblAnggota.currentRow()
         if row >= 0:
@@ -163,7 +158,6 @@ class PetugasDataAnggotaMixin:
         return None
 
     # Menyimpan data anggota baru beserta akun login dan simpanan pokok awal
-    #Validasi isian form (termasuk NIK 16 digit) lalu simpan anggota baru.
     def tambah_anggota(self):
         nik = self.txtAnggotaNik.text().strip()
         nama = self.txtAnggotaNama.text().strip()
@@ -194,7 +188,6 @@ class PetugasDataAnggotaMixin:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
     # Memperbarui profil dan akun anggota yang dipilih
-    #Validasi input dan simpan perubahan data anggota terpilih.
     def ubah_anggota(self):
         id_anggota = self._id_anggota_terpilih()
         if not id_anggota:
@@ -227,7 +220,6 @@ class PetugasDataAnggotaMixin:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
     # Menghapus data & akun anggota terpilih setelah konfirmasi
-    #Hapus anggota terpilih beserta riwayat terkait setelah konfirmasi petugas.
     def hapus_anggota(self):
         id_anggota = self._id_anggota_terpilih()
         if not id_anggota:

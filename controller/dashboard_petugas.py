@@ -28,7 +28,6 @@ class HalamanPetugas(
     sinyal_logout = QtCore.pyqtSignal()
 
     # Inisialisasi halaman utama Petugas beserta model dan setiap menu sidebar
-    #Siapkan UI Petugas, inisialisasi model, navigasi sidebar, dan tiap menu.
     def __init__(self, user_data):
         super().__init__()
         self.setupUi(self)
@@ -70,7 +69,6 @@ class HalamanPetugas(
         self.pindah_halaman(0, "Dashboard Petugas")
 
     # Mengonversi nilai tanggal (date/datetime/string) menjadi objek QDate
-    #Konversi date/datetime/string YYYY-MM-DD menjadi QDate.
     def _to_qdate(self, tgl):
         if hasattr(tgl, "year"):
             return QtCore.QDate(tgl.year, tgl.month, tgl.day)
@@ -78,7 +76,6 @@ class HalamanPetugas(
         return q if q.isValid() else QtCore.QDate.currentDate()
 
     # Berpindah ke halaman menu Petugas tertentu dan memuat ulang datanya
-    #Aktifkan halaman stackedWidget sesuai indeks menu dan muat data halaman.
     def pindah_halaman(self, idx, judul):
         self.stackedWidget.setCurrentIndex(idx)
         self.lblPageTitle.setText(judul)
@@ -96,7 +93,6 @@ class HalamanPetugas(
             self.muat_tabel_angsuran()
 
     # Konfirmasi logout dan kembali ke halaman login
-    #Tampilkan konfirmasi logout lalu tutup jendela Petugas dan pancarkan sinyal_logout.
     def kembali(self):
         reply = QtWidgets.QMessageBox.question(
             self,

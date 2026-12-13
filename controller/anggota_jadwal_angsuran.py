@@ -8,7 +8,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class AnggotaJadwalAngsuranMixin:
 
     # Inisialisasi filter pinjaman, filter status, tombol Muat Ulang, dan detail angsuran
-    #Hubungkan seluruh kontrol filter dan aksi pada menu Jadwal Angsuran Anggota.
     def _init_anggota_jadwal_angsuran(self):
         self.cmbPilihPinjaman.currentIndexChanged.connect(lambda _i: self.muat_jadwal_angsuran())
         self.cmbStatusAngsuran.currentIndexChanged.connect(lambda _i: self.muat_jadwal_angsuran())
@@ -16,7 +15,6 @@ class AnggotaJadwalAngsuranMixin:
         self.btnDetailAngsuran.clicked.connect(self.lihat_detail_angsuran)
 
     # Memuat daftar pinjaman anggota pada dropdown filter dan mereset filter jika diminta
-    #Isi pilihan pinjaman anggota, kembalikan ke default jika reset_filter=True, lalu muat jadwal.
     def muat_halaman_angsuran(self, reset_filter=False):
         try:
             selected_id = None if reset_filter else self.cmbPilihPinjaman.currentData()
@@ -44,7 +42,6 @@ class AnggotaJadwalAngsuranMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat daftar pinjaman:\n{exc}")
 
     # Memuat ringkasan kewajiban dan tabel jadwal angsuran anggota
-    #Ambil ringkasan kewajiban & baris jadwal angsuran sesuai filter pinjaman dan status.
     def muat_jadwal_angsuran(self):
         try:
             id_pinjaman = self.cmbPilihPinjaman.currentData()
@@ -97,7 +94,6 @@ class AnggotaJadwalAngsuranMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat jadwal angsuran:\n{exc}")
 
     # Menampilkan popup detail angsuran dan rincian denda keterlambatan
-    #Tampilkan rincian angsuran & denda untuk baris jadwal angsuran yang dipilih.
     def lihat_detail_angsuran(self):
         row = self.tblJadwalAngsuran.currentRow()
         if row < 0:

@@ -7,7 +7,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class AdminTransaksiSimpananMixin:
 
     # Inisialisasi filter tanggal, jenis transaksi, live search, dan tombol Muat Ulang
-    #Hubungkan seluruh kontrol filter dan pencarian pada menu Transaksi Simpanan Admin.
     def _init_admin_transaksi_simpanan(self):
         tahun_ini = QtCore.QDate.currentDate().year()
         self.dateTransaksiDari.setDate(QtCore.QDate(tahun_ini, 1, 1))
@@ -39,7 +38,6 @@ class AdminTransaksiSimpananMixin:
             self.cmbKategoriTransaksi.blockSignals(False)
 
     # Mengembalikan seluruh filter transaksi simpanan ke setelan default dan memuat ulang data
-    #Reset tanggal, jenis transaksi, dan pencarian ke default lalu muat ulang tabel.
     def muat_ulang_transaksi(self):
         tahun_ini = QtCore.QDate.currentDate().year()
         for w in (self.dateTransaksiDari, self.dateTransaksiSampai, self.cmbJenisTransaksi, self.cmbKategoriTransaksi, self.txtCariTransaksi):
@@ -55,7 +53,6 @@ class AdminTransaksiSimpananMixin:
         self.muat_tabel_transaksi()
 
     # Memuat data riwayat transaksi simpanan dan ringkasan total setoran/penarikan
-    #Ambil riwayat transaksi simpanan sesuai filter lalu tampilkan pada tabel Admin.
     def muat_tabel_transaksi(self):
         try:
             tgl_dari = self.dateTransaksiDari.date().toString("yyyy-MM-dd")

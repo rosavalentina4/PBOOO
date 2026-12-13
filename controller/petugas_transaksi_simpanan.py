@@ -15,7 +15,6 @@ KATEGORI_MAP = {
 class PetugasTransaksiSimpananMixin:
 
     # Inisialisasi filter periode, live search, tombol Muat Ulang, dan form transaksi simpanan
-    #Hubungkan filter periode, pencarian, Muat Ulang, dropdown anggota, cek saldo, dan simpan transaksi.
     def _init_petugas_transaksi_simpanan(self):
         self._denda_simpanan_terakhir = 0.0
         self._kategori_sebelumnya_tetap = False
@@ -114,7 +113,6 @@ class PetugasTransaksiSimpananMixin:
         self._denda_simpanan_terakhir = denda
 
     # Memuat daftar anggota aktif terdaftar ke dropdown Nama Anggota form simpanan
-    #Isi dropdown hanya dengan anggota aktif dan pertahankan pilihan sebelumnya bila masih aktif.
     def muat_dropdown_anggota_simpanan(self):
         try:
             terpilih_sebelumnya = self.cmbSimpananNamaAnggota.currentData()
@@ -142,7 +140,6 @@ class PetugasTransaksiSimpananMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat daftar anggota aktif:\n{exc}")
 
     # Mengisi otomatis ID anggota sesuai pilihan dropdown Nama Anggota
-    #Perbarui state anggota_simpanan_terpilih dan kolom ID Anggota saat dropdown berubah.
     def _on_pilih_anggota_simpanan(self):
         data = self.cmbSimpananNamaAnggota.currentData()
         if not data:
@@ -155,7 +152,6 @@ class PetugasTransaksiSimpananMixin:
         self._perbarui_denda_otomatis_simpanan()
 
     # Mengembalikan seluruh filter Transaksi Simpanan Petugas ke default dan memuat ulang data
-    #Reset tanggal, jenis simpanan, kategori, dan kolom pencarian ke default lalu refresh tabel & dropdown.
     def muat_ulang_simpanan(self):
         tahun_ini = QtCore.QDate.currentDate().year()
         for w in (
@@ -184,7 +180,6 @@ class PetugasTransaksiSimpananMixin:
         self.muat_tabel_simpanan()
 
     # Memuat data riwayat transaksi simpanan ke dalam tabel
-    #Ambil transaksi simpanan sesuai periode, jenis, kategori, & kata kunci lalu isi tabel.
     def muat_tabel_simpanan(self):
         try:
             tgl_dari = self.dateSimpananDari.date().toString("yyyy-MM-dd")
@@ -218,7 +213,6 @@ class PetugasTransaksiSimpananMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat transaksi simpanan:\n{exc}")
 
     # Menampilkan rincian saldo simpanan anggota terpilih (Pokok, Wajib, Sukarela, Total) dalam popup
-    #Ambil saldo terkini anggota dari database lalu tampilkan dialog rincian saldo.
     def cek_saldo_anggota(self):
         dipilih = self.cmbSimpananNamaAnggota.currentData()
         if not dipilih:
@@ -247,7 +241,6 @@ class PetugasTransaksiSimpananMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memeriksa saldo anggota:\n{exc}")
 
     # Mengosongkan seluruh isian form transaksi simpanan
-    #Bersihkan form pencatatan transaksi setoran/penarikan simpanan.
     def reset_form_simpanan(self):
         self.anggota_simpanan_terpilih = None
         self._denda_simpanan_terakhir = 0.0
@@ -267,7 +260,6 @@ class PetugasTransaksiSimpananMixin:
         self.txtSimpananKeterangan.clear()
 
     # Menyimpan transaksi setoran atau penarikan simpanan anggota
-    #Validasi anggota aktif & nominal transaksi lalu catat ke database.
     def simpan_transaksi_simpanan(self):
         dipilih = self.cmbSimpananNamaAnggota.currentData()
         if not dipilih:

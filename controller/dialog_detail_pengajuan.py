@@ -8,7 +8,6 @@ from ui.ag_dialog_detail_pengajuan import Ui_DialogDetailPengajuan
 class DialogDetailPengajuan(QtWidgets.QDialog, Ui_DialogDetailPengajuan):
 
     # Inisialisasi dialog detail pengajuan pinjaman beserta catatan verifikasi
-    #Tampilkan seluruh informasi rincian pengajuan pinjaman ke field read-only.
     def __init__(self, pengajuan_data):
         super().__init__()
         self.setupUi(self)

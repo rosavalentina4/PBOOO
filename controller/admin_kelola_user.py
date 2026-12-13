@@ -9,7 +9,6 @@ from controller.ui_helper import terapkan_warna_status
 class AdminKelolaUserMixin:
 
     # Inisialisasi event filter, tabel, dan tombol CRUD pada menu Kelola User
-    #Hubungkan seluruh kontrol pencarian, filter, tabel, dan form Kelola User.
     def _init_admin_kelola_user(self):
         self.btnRefreshUser.clicked.connect(self.muat_ulang_user)
         self.txtCariUser.textChanged.connect(lambda _t: self.muat_tabel_user())
@@ -41,7 +40,6 @@ class AdminKelolaUserMixin:
             self.cmbUserStatus.setEnabled(True)
 
     # Menampilkan atau menyembunyikan teks password pada input password user Admin
-    #Ubah echo mode input password user dan ikon mata sesuai status toggle.
     def _toggle_password_user(self, checked):
         if checked:
             self.txtUserPassword.setEchoMode(QtWidgets.QLineEdit.Normal)
@@ -51,7 +49,6 @@ class AdminKelolaUserMixin:
             self._act_toggle_pw_user.setIcon(self._icon_eye_closed)
 
     # Mengembalikan filter Kelola User ke setelan default dan memuat ulang tabel
-    #Reset kolom pencarian dan filter role ke nilai awal lalu muat ulang tabel user.
     def muat_ulang_user(self):
         self.txtCariUser.blockSignals(True)
         self.cmbFilterRoleUser.blockSignals(True)
@@ -62,7 +59,6 @@ class AdminKelolaUserMixin:
         self.muat_tabel_user()
 
     # Memuat daftar akun admin dan petugas ke tabel Kelola User
-    #Ambil data user sesuai kata kunci & role lalu tampilkan pada tabel.
     def muat_tabel_user(self):
         try:
             keyword = self.txtCariUser.text()
@@ -88,7 +84,6 @@ class AdminKelolaUserMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat data user:\n{exc}")
 
     # Mengisi form input berdasarkan baris user yang dipilih pada tabel
-    #Tampilkan detail user terpilih ke form edit di sebelah kanan.
     def pilih_user(self):
         row = self.tblUser.currentRow()
         if row < 0 or not self.tblUser.selectionModel().hasSelection():
@@ -104,7 +99,6 @@ class AdminKelolaUserMixin:
         self._atur_mode_status_user(tambah_baru=False)
 
     # Mengosongkan form input user dan menghapus pilihan baris tabel
-    #Bersihkan seluruh isian form user agar siap untuk input baru.
     def reset_form_user(self):
         self.txtUserId.clear()
         self.txtUserNama.clear()
@@ -121,7 +115,6 @@ class AdminKelolaUserMixin:
         self.tblUser.blockSignals(False)
 
     # Menambahkan akun admin atau petugas baru ke database
-    #Validasi input form dan simpan data user baru.
     def tambah_user(self):
         nama = self.txtUserNama.text().strip()
         username = self.txtUserUsername.text().strip()
@@ -142,7 +135,6 @@ class AdminKelolaUserMixin:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
     # Memperbarui data akun user yang sedang dipilih
-    #Validasi input dan perbarui data user terpilih di database.
     def ubah_user(self):
         id_user = self.txtUserId.text().strip()
         if not id_user:
@@ -168,7 +160,6 @@ class AdminKelolaUserMixin:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
     # Menghapus akun user yang dipilih setelah konfirmasi
-    #Hapus user terpilih jika bukan akun yang sedang login.
     def hapus_user(self):
         id_user = self.txtUserId.text().strip()
         if not id_user:

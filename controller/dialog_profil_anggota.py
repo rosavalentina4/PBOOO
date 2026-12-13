@@ -10,7 +10,6 @@ from ui.ag_dialog_profil_anggota import Ui_DialogProfilAnggota
 class DialogProfilAnggota(QtWidgets.QDialog, Ui_DialogProfilAnggota):
 
     # Inisialisasi dialog profil anggota dan pengaturan field password
-    #Tampilkan data profil anggota dan hubungkan tombol simpan password.
     def __init__(self, anggota_data):
         super().__init__()
         self.setupUi(self)
@@ -41,7 +40,6 @@ class DialogProfilAnggota(QtWidgets.QDialog, Ui_DialogProfilAnggota):
         self.btnSimpanPassword.clicked.connect(self.simpan_password)
 
     # Menampilkan atau menyembunyikan teks pada field password profil anggota
-    #Ubah echo mode field password dan ikon mata sesuai status toggle.
     def _toggle_password_field(self, field, action, checked):
         if checked:
             field.setEchoMode(QtWidgets.QLineEdit.Normal)
@@ -51,7 +49,6 @@ class DialogProfilAnggota(QtWidgets.QDialog, Ui_DialogProfilAnggota):
             action.setIcon(self._icon_eye_closed)
 
     # Memvalidasi password lama dan menyimpan password baru anggota
-    #Validasi kecocokan dan panjang password baru lalu perbarui di database.
     def simpan_password(self):
         lama = self.txtPassLama.text()
         baru = self.txtPassBaru.text()

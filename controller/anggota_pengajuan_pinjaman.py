@@ -13,7 +13,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class AnggotaPengajuanPinjamanMixin:
 
     # Inisialisasi pencarian, filter status, tabel, dan tombol aksi pengajuan pinjaman
-    #Hubungkan seluruh kontrol halaman Pengajuan Pinjaman Anggota.
     def _init_anggota_pengajuan_pinjaman(self):
         self.btnRefreshPengajuan.clicked.connect(self.muat_ulang_pengajuan)
         self.txtCariPengajuan.textChanged.connect(lambda _t: self.muat_tabel_pengajuan())
@@ -27,7 +26,6 @@ class AnggotaPengajuanPinjamanMixin:
         self.btnBatalkanPengajuan.clicked.connect(self.buka_batal_pengajuan)
 
     # Mengembalikan pencarian dan filter status pengajuan ke default lalu memuat ulang tabel
-    #Reset kolom pencarian & filter status pengajuan ke awal lalu muat ulang tabel.
     def muat_ulang_pengajuan(self):
         self.txtCariPengajuan.blockSignals(True)
         self.cmbFilterStatusPengajuan.blockSignals(True)
@@ -38,7 +36,6 @@ class AnggotaPengajuanPinjamanMixin:
         self.muat_tabel_pengajuan()
 
     # Memuat daftar pengajuan pinjaman milik anggota ke tabel
-    #Ambil daftar pengajuan milik anggota sesuai filter dan tampilkan di tabel.
     def muat_tabel_pengajuan(self):
         try:
             keyword = self.txtCariPengajuan.text()
@@ -77,7 +74,6 @@ class AnggotaPengajuanPinjamanMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat data pengajuan:\n{exc}")
 
     # Mengosongkan panel ringkasan pengajuan terpilih
-    #Bersihkan seluruh field ringkasan pengajuan di sisi kanan halaman.
     def _kosongkan_info_pengajuan(self):
         self.pengajuan_terpilih = None
         self.txtInfoPengajuanId.clear()
@@ -90,7 +86,6 @@ class AnggotaPengajuanPinjamanMixin:
         self.txtInfoCatatan.clear()
 
     # Menampilkan ringkasan pengajuan pinjaman yang sedang dipilih di tabel
-    #Salin data baris pengajuan terpilih ke panel ringkasan sebelah kanan.
     def pilih_pengajuan(self):
         row = self.tblPengajuan.currentRow()
         if row < 0:
@@ -126,7 +121,6 @@ class AnggotaPengajuanPinjamanMixin:
             return hasil == QtWidgets.QDialog.Accepted
 
     # Membuka dialog pengajuan pinjaman baru
-    #Tampilkan form ajukan pinjaman baru dan segarkan data jika tersimpan.
     def buka_tambah_pengajuan(self, prefill=None):
         if self._jalankan_dialog_dengan_simulasi(
             lambda p: DialogTambahPengajuan(self.id_anggota, prefill=p),
@@ -136,7 +130,6 @@ class AnggotaPengajuanPinjamanMixin:
             self.muat_dashboard()
 
     # Membuka dialog detail pengajuan pinjaman terpilih
-    #Tampilkan rincian lengkap dan hasil verifikasi pengajuan terpilih.
     def buka_detail_pengajuan(self):
         if not self.pengajuan_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih pengajuan di tabel terlebih dahulu!")
@@ -145,7 +138,6 @@ class AnggotaPengajuanPinjamanMixin:
         dialog.exec_()
 
     # Membuka dialog ubah pengajuan pinjaman (khusus status Menunggu)
-    #Validasi status Menunggu lalu buka dialog ubah pengajuan terpilih.
     def buka_ubah_pengajuan(self):
         if not self.pengajuan_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih pengajuan di tabel terlebih dahulu!")
@@ -162,7 +154,6 @@ class AnggotaPengajuanPinjamanMixin:
         ):
             self.muat_tabel_pengajuan()
 
-    # Membuka dialog pembatalan pengajuan pinjaman (khusus status Menunggu)
     #Validasi status Menunggu lalu buka dialog konfirmasi pembatalan pengajuan.
     def buka_batal_pengajuan(self):
         if not self.pengajuan_terpilih:

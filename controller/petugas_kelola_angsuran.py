@@ -8,7 +8,6 @@ from model.connectiondb import format_rupiah, format_tanggal
 class PetugasKelolaAngsuranMixin:
 
     # Inisialisasi filter, perhitungan denda otomatis, dan tombol Kelola Angsuran
-    #Hubungkan seluruh kontrol pencarian, denda otomatis, dan pembayaran angsuran.
     def _init_petugas_kelola_angsuran(self):
         self.dateBayarAngsuran.setDate(QtCore.QDate.currentDate())
         self.btnRefreshAngsuran.clicked.connect(self.muat_ulang_angsuran)
@@ -23,7 +22,6 @@ class PetugasKelolaAngsuranMixin:
         self.btnCatatAngsuran.clicked.connect(self.catat_bayar_angsuran)
 
     # Mengembalikan filter Kelola Angsuran ke setelan default dan memuat ulang tabel
-    #Reset pencarian & filter status angsuran ke default lalu muat ulang tabel.
     def muat_ulang_angsuran(self):
         self.txtCariAngsuran.blockSignals(True)
         self.cmbFilterStatusAngsuran.blockSignals(True)
@@ -34,7 +32,6 @@ class PetugasKelolaAngsuranMixin:
         self.muat_tabel_angsuran()
 
     # Memuat data jadwal angsuran pinjaman ke tabel Kelola Angsuran
-    #Ambil daftar angsuran sesuai status & kata kunci lalu tampilkan pada tabel.
     def muat_tabel_angsuran(self):
         try:
             keyword = self.txtCariAngsuran.text()
@@ -76,7 +73,6 @@ class PetugasKelolaAngsuranMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat data angsuran:\n{exc}")
 
     # Mengisi form pembayaran angsuran dari baris terpilih dan menghitung denda
-    #Tampilkan data angsuran terpilih ke form pembayaran dan hitung denda keterlambatan.
     def pilih_angsuran(self):
         row = self.tblAngsuran.currentRow()
         if row < 0 or not self.tblAngsuran.selectionModel().hasSelection():
@@ -125,7 +121,6 @@ class PetugasKelolaAngsuranMixin:
             self.hitung_otomatis_denda()
 
     # Mengatur status aktif/nonaktif kontrol form pembayaran angsuran berdasarkan status lunas
-    #Nonaktifkan input & tombol Catat Bayar saat angsuran sudah lunas.
     def _atur_mode_form_angsuran(self, lunas=False):
         self.txtAngsuranIdPinjaman.setReadOnly(lunas)
         self.dateBayarAngsuran.setEnabled(not lunas)
@@ -135,14 +130,12 @@ class PetugasKelolaAngsuranMixin:
         self.btnCatatAngsuran.setEnabled(not lunas)
 
     # Menghitung ulang total bayar (pokok + bunga + denda)
-    #Perbarui tampilan total bayar berdasarkan nominal angsuran dan denda.
     def perbarui_total_bayar(self):
         pokok_bunga = self.spnNominalPokokBunga.value()
         denda = self.spnNominalDenda.value()
         self.txtTotalBayarAngsuran.setText(format_rupiah(pokok_bunga + denda))
 
     # Mengambil persentase tarif denda dari pinjaman aktif terkait
-    #Ambil tarif denda (%) dari angsuran terpilih atau ID Pinjaman yang diinput.
     def _ambil_tarif_denda_aktif(self):
         if self.angsuran_terpilih and self.angsuran_terpilih.get("tarif_denda") is not None:
             return float(self.angsuran_terpilih.get("tarif_denda") or 0)
@@ -153,7 +146,6 @@ class PetugasKelolaAngsuranMixin:
         return None
 
     # Menghitung jumlah hari keterlambatan otomatis berdasarkan tanggal bayar dan jatuh tempo
-    #Hitung hari terlambat dan denda otomatis saat tanggal bayar berubah.
     def hitung_otomatis_denda(self):
         if self.angsuran_terpilih and self.angsuran_terpilih.get("tgl_jatuh_tempo"):
             q_jt = self._to_qdate(self.angsuran_terpilih["tgl_jatuh_tempo"])
@@ -164,7 +156,6 @@ class PetugasKelolaAngsuranMixin:
         self._perbarui_denda_dari_hari()
 
     # Menghitung nominal denda dari jumlah hari keterlambatan dan tarif denda
-    #Perbarui nominal denda, checkbox denda, dan total bayar otomatis.
     def _perbarui_denda_dari_hari(self):
         tarif_denda = self._ambil_tarif_denda_aktif()
         if tarif_denda is None:
@@ -182,7 +173,6 @@ class PetugasKelolaAngsuranMixin:
         self.perbarui_total_bayar()
 
     # Mengosongkan form pembayaran angsuran dan menghapus pilihan tabel
-    #Kembalikan form pembayaran angsuran ke keadaan kosong awal.
     def reset_form_angsuran(self):
         self.angsuran_terpilih = None
         self._atur_mode_form_angsuran(lunas=False)
@@ -204,7 +194,6 @@ class PetugasKelolaAngsuranMixin:
         self.tblAngsuran.blockSignals(False)
 
     # Mencatat pelunasan pembayaran angsuran terpilih ke database
-    #Validasi angsuran belum lunas dan urutan angsuran lalu simpan pembayaran.
     def catat_bayar_angsuran(self):
         if not self.angsuran_terpilih:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih jadwal angsuran pada tabel terlebih dahulu!")

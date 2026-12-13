@@ -9,7 +9,6 @@ from ui.ag_dialog_batal_pengajuan import Ui_DialogBatalPengajuan
 class DialogBatalPengajuan(QtWidgets.QDialog, Ui_DialogBatalPengajuan):
 
     # Inisialisasi dialog konfirmasi pembatalan pengajuan pinjaman
-    #Tampilkan informasi pengajuan yang akan dibatalkan dan hubungkan tombol aksi.
     def __init__(self, pengajuan_data):
         super().__init__()
         self.setupUi(self)
@@ -23,7 +22,6 @@ class DialogBatalPengajuan(QtWidgets.QDialog, Ui_DialogBatalPengajuan):
         self.btnKonfirmasiBatal.clicked.connect(self.konfirmasi_batal)
 
     # Memproses pembatalan pengajuan pinjaman di database
-    #Batalkan pengajuan pinjaman beserta alasan pembatalan dari anggota.
     def konfirmasi_batal(self):
         alasan = self.txtBatalAlasan.toPlainText().strip()
         try:

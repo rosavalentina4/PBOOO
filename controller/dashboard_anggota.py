@@ -27,7 +27,6 @@ class HalamanAnggota(
     sinyal_logout = QtCore.pyqtSignal()
 
     # Inisialisasi halaman utama Anggota beserta profil anggota, model, dan tiap menu sidebar
-    #Siapkan UI Anggota, validasi profil anggota, navigasi sidebar, dan tiap menu.
     def __init__(self, user_data):
         super().__init__()
         self.setupUi(self)
@@ -70,7 +69,6 @@ class HalamanAnggota(
         self.pindah_halaman(0, "Dashboard & Informasi Keuangan Anggota")
 
     # Berpindah ke halaman menu Anggota tertentu dan memuat ulang datanya
-    #Aktifkan halaman stackedAnggota sesuai indeks menu dan muat data halaman.
     def pindah_halaman(self, idx, judul):
         self.stackedAnggota.setCurrentIndex(idx)
         self.lblPageTitle.setText(judul)
@@ -86,7 +84,6 @@ class HalamanAnggota(
             self.muat_jadwal_simpanan_wajib()
 
     # Konfirmasi logout dan kembali ke halaman login
-    #Tampilkan konfirmasi logout lalu tutup jendela Anggota dan pancarkan sinyal_logout.
     def kembali(self):
         reply = QtWidgets.QMessageBox.question(
             self,
