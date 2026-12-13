@@ -243,7 +243,7 @@ class Ui_DialogSimulasiAngsuran(object):
         self.spnSimNominal = QtWidgets.QDoubleSpinBox(self.grpParameterSimulasi)
         self.spnSimNominal.setDecimals(0)
         self.spnSimNominal.setMinimum(100000.0)
-        self.spnSimNominal.setMaximum(500000000.0)
+        self.spnSimNominal.setMaximum(100000000.0)
         self.spnSimNominal.setSingleStep(500000.0)
         self.spnSimNominal.setProperty("value", 5000000.0)
         self.spnSimNominal.setObjectName("spnSimNominal")

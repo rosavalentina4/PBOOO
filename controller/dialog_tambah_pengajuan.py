@@ -75,6 +75,14 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         param = self.cmbTambahJenis.currentData()
         bunga = float(param["suku_bunga"]) if param else 0.0
         jumlah = self.spnTambahJumlah.value()
+        if jumlah <= 0 or jumlah < 100000 or jumlah > 100000000:
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Validasi",
+                "Jumlah pengajuan pinjaman minimal Rp 100.000 dan maksimal Rp 100.000.000!",
+            )
+            return
+
         tenor = self.spnTambahTenor.value()
         angsuran_bln, _tb, total_bayar, _jadwal = hitung_simulasi_pinjaman(jumlah, bunga, tenor)
         self.txtTambahEstAngsuran.setText(format_rupiah(angsuran_bln))
@@ -94,6 +102,14 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
             return
 
         jumlah = self.spnTambahJumlah.value()
+        if jumlah <= 0 or jumlah < 100000 or jumlah > 100000000:
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Validasi",
+                "Jumlah pengajuan pinjaman minimal Rp 100.000 dan maksimal Rp 100.000.000!",
+            )
+            return
+
         tenor = self.spnTambahTenor.value()
         if tenor > int(param["tenor_maks"]):
             QtWidgets.QMessageBox.warning(

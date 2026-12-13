@@ -6,7 +6,6 @@ def get_connection():
     return mysql.connector.connect(
         host="localhost",
         user="root",
-        port=3307,
         password="",
         database="koperasi_simpan_pinjam",
         use_pure=True,

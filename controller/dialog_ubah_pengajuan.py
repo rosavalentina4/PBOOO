@@ -105,6 +105,15 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
             QtWidgets.QMessageBox.warning(self, "Validasi", "Keperluan pinjaman tidak boleh kosong!")
             return
 
+        jumlah = self.spnUbahJumlah.value()
+        if jumlah <= 0 or jumlah < 100000 or jumlah > 100000000:
+            QtWidgets.QMessageBox.warning(
+                self,
+                "Validasi",
+                "Jumlah pengajuan pinjaman minimal Rp 100.000 dan maksimal Rp 100.000.000!",
+            )
+            return
+
         bunga, angsuran_bln, total_bayar = self.hitung_simulasi()
         try:
             self.pengajuan_model.update_data(

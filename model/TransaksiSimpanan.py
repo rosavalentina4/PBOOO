@@ -127,7 +127,7 @@ class TransaksiSimpanan:
         nom = float(nominal or 0)
         dnd = float(denda or 0)
         if nom <= 0:
-            raise ValueError("Nominal transaksi harus lebih dari 0.")
+            raise ValueError("Nominal transaksi tidak boleh 0 rupiah.")
         if dnd < 0:
             raise ValueError("Nominal denda tidak boleh negatif.")
 
@@ -140,6 +140,8 @@ class TransaksiSimpanan:
 
         if jns == "penarikan":
             dnd = 0.0
+            if nom < 50000:
+                raise ValueError("Nominal penarikan minimal Rp 50.000.")
         elif nom <= dnd:
             raise ValueError("Nominal total setoran harus lebih besar dari nominal denda.")
 
@@ -175,6 +177,16 @@ class TransaksiSimpanan:
                     )
                 saldo_sesudah = saldo_sebelum - nom
             else:
+                cursor.execute(
+                    "SELECT tipe_nominal, nominal_minimal FROM parameter_simpanan "
+                    "WHERE LOWER(kode_kategori) = %s LIMIT 1",
+                    (kat,),
+                )
+                param_row = cursor.fetchone()
+                tipe_nom = str((param_row or {}).get("tipe_nominal") or "bebas").strip().lower()
+                nom_min_param = float((param_row or {}).get("nominal_minimal") or 0)
+                if kat != "pokok" and tipe_nom != "tetap" and nom_min_param <= 0 and (nom - dnd) < 50000:
+                    raise ValueError("Nominal setoran minimal Rp 50.000.")
                 saldo_sesudah = saldo_sebelum + (nom - dnd)
 
             cursor.execute(

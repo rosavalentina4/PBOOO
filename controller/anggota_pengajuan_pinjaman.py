@@ -1,7 +1,6 @@
 from PyQt5 import QtCore, QtWidgets
 
 from controller.dialog_batal_pengajuan import DialogBatalPengajuan
-from controller.dialog_detail_pengajuan import DialogDetailPengajuan
 from controller.dialog_simulasi_angsuran import DialogSimulasiAngsuran
 from controller.dialog_tambah_pengajuan import DialogTambahPengajuan
 from controller.dialog_ubah_pengajuan import DialogUbahPengajuan
@@ -21,7 +20,6 @@ class AnggotaPengajuanPinjamanMixin:
         self.btnBukaSimulasi.clicked.connect(self.buka_simulasi)
         self.btnTambahPengajuan.clicked.connect(lambda: self.buka_tambah_pengajuan())
         self.tblPengajuan.itemSelectionChanged.connect(self.pilih_pengajuan)
-        self.btnDetailPengajuan.clicked.connect(self.buka_detail_pengajuan)
         self.btnUbahPengajuan.clicked.connect(self.buka_ubah_pengajuan)
         self.btnBatalkanPengajuan.clicked.connect(self.buka_batal_pengajuan)
 
@@ -128,14 +126,6 @@ class AnggotaPengajuanPinjamanMixin:
         ):
             self.muat_tabel_pengajuan()
             self.muat_dashboard()
-
-    # Membuka dialog detail pengajuan pinjaman terpilih
-    def buka_detail_pengajuan(self):
-        if not self.pengajuan_terpilih:
-            QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih pengajuan di tabel terlebih dahulu!")
-            return
-        dialog = DialogDetailPengajuan(self.pengajuan_terpilih)
-        dialog.exec_()
 
     # Membuka dialog ubah pengajuan pinjaman (khusus status Menunggu)
     def buka_ubah_pengajuan(self):

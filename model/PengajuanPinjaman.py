@@ -11,8 +11,21 @@ def _tambah_bulan(tgl_awal, jumlah_bulan):
     hari = min(tgl_awal.day, hari_maks)
     return date(tahun, bulan, hari)
 
+MIN_PINJAMAN = 100000.0
+MAX_PINJAMAN = 100000000.0
+
+
 #Model untuk tabel pengajuan_pinjaman serta proses persetujuan menjadi pinjaman + jadwal angsuran
 class PengajuanPinjaman:
+
+    @staticmethod
+    def _validasi_jumlah(jumlah):
+        nom = float(jumlah or 0)
+        if nom <= 0:
+            raise ValueError("Jumlah pengajuan pinjaman tidak boleh 0 rupiah.")
+        if nom < MIN_PINJAMAN or nom > MAX_PINJAMAN:
+            raise ValueError("Jumlah pengajuan pinjaman minimal Rp 100.000 dan maksimal Rp 100.000.000.")
+        return nom
 
     #Ambil daftar pengajuan pinjaman untuk Petugas atau Anggota tertentu
     def select_data_tabel(self, status="Semua Status", keyword="", id_anggota=None):
@@ -98,6 +111,7 @@ class PengajuanPinjaman:
 
     #Ajukan pinjaman baru dengan status awal menunggu
     def insert_data(self, id_anggota, id_parameter, tanggal_pengajuan, jumlah, tenor, suku_bunga, est_angsuran, est_total_kembali, keperluan):
+        nom_pinjaman = self._validasi_jumlah(jumlah)
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -113,7 +127,7 @@ class PengajuanPinjaman:
                     int(id_anggota),
                     int(id_parameter),
                     tanggal_pengajuan,
-                    float(jumlah),
+                    nom_pinjaman,
                     int(tenor),
                     float(suku_bunga),
                     float(est_angsuran),
@@ -134,6 +148,7 @@ class PengajuanPinjaman:
 
     #Ubah pengajuan pinjaman (hanya jika status masih menunggu)
     def update_data(self, id_pengajuan, id_parameter, jumlah, tenor, suku_bunga, est_angsuran, est_total_kembali, keperluan):
+        nom_pinjaman = self._validasi_jumlah(jumlah)
         conn = get_connection()
         cursor = conn.cursor()
         try:
@@ -156,7 +171,7 @@ class PengajuanPinjaman:
                 sql,
                 (
                     int(id_parameter),
-                    float(jumlah),
+                    nom_pinjaman,
                     int(tenor),
                     float(suku_bunga),
                     float(est_angsuran),

@@ -192,7 +192,7 @@ class Ui_DialogUbahPengajuan(object):
         self.spnUbahJumlah = QtWidgets.QDoubleSpinBox(self.grpUbahDataPengajuan)
         self.spnUbahJumlah.setDecimals(0)
         self.spnUbahJumlah.setMinimum(100000.0)
-        self.spnUbahJumlah.setMaximum(500000000.0)
+        self.spnUbahJumlah.setMaximum(100000000.0)
         self.spnUbahJumlah.setSingleStep(500000.0)
         self.spnUbahJumlah.setObjectName("spnUbahJumlah")
         self.formUbahPengajuan.setWidget(4, QtWidgets.QFormLayout.FieldRole, self.spnUbahJumlah)

@@ -192,7 +192,7 @@ class Ui_DialogTambahPengajuan(object):
         self.spnTambahJumlah = QtWidgets.QDoubleSpinBox(self.grpDataPengajuan)
         self.spnTambahJumlah.setDecimals(0)
         self.spnTambahJumlah.setMinimum(100000.0)
-        self.spnTambahJumlah.setMaximum(500000000.0)
+        self.spnTambahJumlah.setMaximum(100000000.0)
         self.spnTambahJumlah.setSingleStep(500000.0)
         self.spnTambahJumlah.setProperty("value", 5000000.0)
         self.spnTambahJumlah.setObjectName("spnTambahJumlah")

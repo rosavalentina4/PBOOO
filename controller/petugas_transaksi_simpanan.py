@@ -99,16 +99,23 @@ class PetugasTransaksiSimpananMixin:
         if jenis == "setoran" and tipe_nominal == "tetap":
             self.spnNominalSimpanan.setReadOnly(True)
             self.spnNominalSimpanan.setButtonSymbols(QtWidgets.QAbstractSpinBox.NoButtons)
+            self.spnNominalSimpanan.setMinimum(0.0)
             self.spnNominalSimpanan.setValue(nominal_min + denda)
             self._kategori_sebelumnya_tetap = True
         else:
             self.spnNominalSimpanan.setReadOnly(False)
             self.spnNominalSimpanan.setButtonSymbols(QtWidgets.QAbstractSpinBox.UpDownArrows)
-            if self._kategori_sebelumnya_tetap:
-                base_nom = 0.0
+            if jenis == "setoran" and nominal_min > 0:
+                batas_min = nominal_min
             else:
-                base_nom = max(0.0, float(self.spnNominalSimpanan.value()) - float(self._denda_simpanan_terakhir))
-            self.spnNominalSimpanan.setValue(base_nom + denda)
+                batas_min = 50000.0
+            min_total = batas_min + (denda if jenis == "setoran" else 0.0)
+            self.spnNominalSimpanan.setMinimum(min_total)
+            if self._kategori_sebelumnya_tetap:
+                base_nom = batas_min
+            else:
+                base_nom = max(batas_min, float(self.spnNominalSimpanan.value()) - float(self._denda_simpanan_terakhir))
+            self.spnNominalSimpanan.setValue(base_nom + (denda if jenis == "setoran" else 0.0))
             self._kategori_sebelumnya_tetap = False
         self._denda_simpanan_terakhir = denda
 
@@ -252,7 +259,8 @@ class PetugasTransaksiSimpananMixin:
         self.dateSimpananBayar.blockSignals(True)
         self.dateSimpananBayar.setDate(QtCore.QDate.currentDate())
         self.dateSimpananBayar.blockSignals(False)
-        self.spnNominalSimpanan.setValue(0)
+        self.spnNominalSimpanan.setMinimum(50000.0)
+        self.spnNominalSimpanan.setValue(50000.0)
         self.muat_dropdown_kategori_simpanan()
         if self.cmbKategoriSimpanan.count() > 0:
             self.cmbKategoriSimpanan.setCurrentIndex(0)
@@ -282,7 +290,7 @@ class PetugasTransaksiSimpananMixin:
 
         nominal = self.spnNominalSimpanan.value()
         if nominal <= 0:
-            QtWidgets.QMessageBox.warning(self, "Validasi", "Nominal transaksi harus lebih dari Rp 0!")
+            QtWidgets.QMessageBox.warning(self, "Validasi", "Nominal transaksi tidak boleh Rp 0!")
             return
 
         jenis = self.cmbJenisSimpanan.currentText().strip().lower()
@@ -292,7 +300,11 @@ class PetugasTransaksiSimpananMixin:
             return
         tgl_bayar = self.dateSimpananBayar.date().toString("yyyy-MM-dd")
         denda = float(self.spnSimpananDenda.value() or 0)
-        if jenis == "setoran":
+        if jenis == "penarikan":
+            if nominal < 50000:
+                QtWidgets.QMessageBox.warning(self, "Validasi", "Nominal penarikan minimal Rp 50.000!")
+                return
+        elif jenis == "setoran":
             param = self._param_simpanan_map.get(str(kategori), {})
             tipe_nominal = str(param.get("tipe_nominal") or "bebas").strip().lower()
             nominal_min = float(param.get("nominal_minimal") or 0)
@@ -306,13 +318,15 @@ class PetugasTransaksiSimpananMixin:
                     + (f" (ditambah denda {format_rupiah(denda)})." if denda > 0 else "."),
                 )
                 return
-            if tipe_nominal == "bebas" and nominal_min > 0 and net_setoran < nominal_min:
-                QtWidgets.QMessageBox.warning(
-                    self,
-                    "Validasi",
-                    f"Nominal setoran minimal untuk {nama_kat} adalah {format_rupiah(nominal_min)}.",
-                )
-                return
+            if tipe_nominal == "bebas":
+                batas_min = nominal_min if nominal_min > 0 else 50000.0
+                if net_setoran < batas_min:
+                    QtWidgets.QMessageBox.warning(
+                        self,
+                        "Validasi",
+                        f"Nominal setoran minimal untuk {nama_kat} adalah {format_rupiah(batas_min)}.",
+                    )
+                    return
         keterangan = self.txtSimpananKeterangan.text().strip()
 
         try:
