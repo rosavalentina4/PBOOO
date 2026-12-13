@@ -15,6 +15,7 @@ class AdminKelolaSimpananMixin:
         self.tblParamSimpanan.itemSelectionChanged.connect(self.pilih_param_simpanan)
         self.btnTambahParamSimp.clicked.connect(self.tambah_param_simpanan)
         self.btnUbahParamSimp.clicked.connect(self.ubah_param_simpanan)
+        self.btnHapusParamSimp.clicked.connect(self.hapus_param_simpanan)
         self.btnResetParamSimp.clicked.connect(self.reset_form_param_simpanan)
         self.cmbParamSimpTempo.currentIndexChanged.connect(self._on_tempo_simpanan_berubah)
         self.reset_form_param_simpanan()
@@ -82,6 +83,13 @@ class AdminKelolaSimpananMixin:
         self.cmbParamSimpStatus.setEnabled(True)
         self.txtParamSimpKeterangan.setPlainText(str(data.get("keterangan") or ""))
 
+        try:
+            bisa_hapus, alasan = self.param_simpanan_model.cek_bisa_hapus(data["id_parameter"])
+        except Exception:
+            bisa_hapus, alasan = False, "Gagal memeriksa keterkaitan transaksi parameter simpanan."
+        self.btnHapusParamSimp.setEnabled(bisa_hapus)
+        self.btnHapusParamSimp.setToolTip("" if bisa_hapus else alasan)
+
     def reset_form_param_simpanan(self):
         self.txtParamSimpId.clear()
         self.txtParamSimpNama.clear()
@@ -92,6 +100,8 @@ class AdminKelolaSimpananMixin:
         self.cmbParamSimpStatus.setCurrentText("Aktif")
         self.cmbParamSimpStatus.setEnabled(False)
         self.txtParamSimpKeterangan.clear()
+        self.btnHapusParamSimp.setEnabled(False)
+        self.btnHapusParamSimp.setToolTip("Pilih parameter simpanan pada tabel terlebih dahulu.")
         self.tblParamSimpanan.blockSignals(True)
         self.tblParamSimpanan.clearSelection()
         self.tblParamSimpanan.setCurrentCell(-1, -1)
@@ -118,6 +128,37 @@ class AdminKelolaSimpananMixin:
         except Exception as exc:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
+    def hapus_param_simpanan(self):
+        id_param = self.txtParamSimpId.text().strip()
+        if not id_param:
+            QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih parameter simpanan pada tabel terlebih dahulu!")
+            return
+        try:
+            bisa_hapus, alasan = self.param_simpanan_model.cek_bisa_hapus(id_param)
+        except Exception as exc:
+            QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memeriksa keterkaitan transaksi:\n{exc}")
+            return
+        if not bisa_hapus:
+            self.btnHapusParamSimp.setEnabled(False)
+            self.btnHapusParamSimp.setToolTip(alasan)
+            QtWidgets.QMessageBox.warning(self, "Tidak Dapat Dihapus", alasan)
+            return
+
+        reply = QtWidgets.QMessageBox.question(
+            self,
+            "Konfirmasi",
+            "Yakin akan menghapus parameter simpanan ini?",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+        )
+        if reply == QtWidgets.QMessageBox.Yes:
+            try:
+                self.param_simpanan_model.delete_data(id_param)
+                QtWidgets.QMessageBox.information(self, "Berhasil", "Parameter simpanan berhasil dihapus.")
+                self.reset_form_param_simpanan()
+                self.muat_tabel_param_simpanan()
+            except Exception as exc:
+                QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
+
     def ubah_param_simpanan(self):
         id_param = self.txtParamSimpId.text().strip()
         if not id_param:
@@ -143,3 +184,34 @@ class AdminKelolaSimpananMixin:
             self.muat_tabel_param_simpanan()
         except Exception as exc:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
+
+    def hapus_param_simpanan(self):
+        id_param = self.txtParamSimpId.text().strip()
+        if not id_param:
+            QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih parameter simpanan pada tabel terlebih dahulu!")
+            return
+        try:
+            bisa_hapus, alasan = self.param_simpanan_model.cek_bisa_hapus(id_param)
+        except Exception as exc:
+            QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memeriksa keterkaitan transaksi:\n{exc}")
+            return
+        if not bisa_hapus:
+            self.btnHapusParamSimp.setEnabled(False)
+            self.btnHapusParamSimp.setToolTip(alasan)
+            QtWidgets.QMessageBox.warning(self, "Tidak Dapat Dihapus", alasan)
+            return
+
+        reply = QtWidgets.QMessageBox.question(
+            self,
+            "Konfirmasi",
+            "Yakin akan menghapus parameter simpanan ini?",
+            QtWidgets.QMessageBox.Yes | QtWidgets.QMessageBox.No,
+        )
+        if reply == QtWidgets.QMessageBox.Yes:
+            try:
+                self.param_simpanan_model.delete_data(id_param)
+                QtWidgets.QMessageBox.information(self, "Berhasil", "Parameter simpanan berhasil dihapus.")
+                self.reset_form_param_simpanan()
+                self.muat_tabel_param_simpanan()
+            except Exception as exc:
+                QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))

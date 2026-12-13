@@ -449,7 +449,7 @@ class Ui_TransaksiSimpananWindow(object):
         self.lblAppSubtitle.setText(_translate("TransaksiSimpananWindow", "Simpan Pinjam • Admin"))
         self.btnNavDashboard.setText(_translate("TransaksiSimpananWindow", "Dashboard"))
         self.btnNavUser.setText(_translate("TransaksiSimpananWindow", "Kelola User"))
-        self.btnNavParameter.setText(_translate("TransaksiSimpananWindow", "Bunga && Denda"))
+        self.btnNavParameter.setText(_translate("TransaksiSimpananWindow", "Bunga & Denda"))
         self.btnNavLaporan.setText(_translate("TransaksiSimpananWindow", "Laporan"))
         self.btnNavTransaksi.setText(_translate("TransaksiSimpananWindow", "Transaksi Simpanan"))
         self.lblUserInfo.setText(_translate("TransaksiSimpananWindow", "Login sebagai: Admin"))

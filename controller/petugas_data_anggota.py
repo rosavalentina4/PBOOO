@@ -38,7 +38,6 @@ class PetugasDataAnggotaMixin:
         self.spnSimpananPokok.setValue(50000)
 
     # Menampilkan atau menyembunyikan teks password pada input password anggota
-    #Ubah echo mode input password dan ikon mata sesuai status toggle.
     def _toggle_password_anggota(self, checked):
         if checked:
             self.txtAnggotaPassword.setEchoMode(QtWidgets.QLineEdit.Normal)
@@ -57,7 +56,6 @@ class PetugasDataAnggotaMixin:
             self.cmbAnggotaStatus.setEnabled(True)
 
     # Mengembalikan filter Data Anggota ke setelan default dan memuat ulang tabel
-    #Reset pencarian & filter status anggota ke awal lalu muat ulang tabel anggota.
     def muat_ulang_anggota(self):
         self.txtCariAnggota.blockSignals(True)
         self.cmbFilterStatusAnggota.blockSignals(True)
@@ -103,7 +101,6 @@ class PetugasDataAnggotaMixin:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat data anggota:\n{exc}")
 
     # Mengisi form data & akun anggota berdasarkan baris terpilih pada tabel
-    #Salin data anggota yang dipilih di tabel ke form input sebelah kanan.
     def pilih_anggota(self):
         row = self.tblAnggota.currentRow()
         if row < 0 or not self.tblAnggota.selectionModel().hasSelection():

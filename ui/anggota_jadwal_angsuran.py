@@ -474,7 +474,7 @@ class Ui_AnggotaJadwalAngsuranWindow(object):
         AnggotaJadwalAngsuranWindow.setWindowTitle(_translate("AnggotaJadwalAngsuranWindow", "Sistem Informasi Koperasi Simpan Pinjam - Jadwal Angsuran"))
         self.lblAppTitle.setText(_translate("AnggotaJadwalAngsuranWindow", "KOPERASI"))
         self.lblAppSubtitle.setText(_translate("AnggotaJadwalAngsuranWindow", "Simpan Pinjam • Anggota"))
-        self.btnNavDashboard.setText(_translate("AnggotaJadwalAngsuranWindow", "Dashboard && Saldo"))
+        self.btnNavDashboard.setText(_translate("AnggotaJadwalAngsuranWindow", "Dashboard & Saldo"))
         self.btnNavPengajuan.setText(_translate("AnggotaJadwalAngsuranWindow", "Pengajuan Pinjaman"))
         self.btnNavRiwayat.setText(_translate("AnggotaJadwalAngsuranWindow", "Riwayat Transaksi"))
         self.btnNavJadwal.setText(_translate("AnggotaJadwalAngsuranWindow", "Jadwal Angsuran"))

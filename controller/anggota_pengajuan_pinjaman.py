@@ -2,6 +2,7 @@ from PyQt5 import QtCore, QtWidgets
 
 from controller.dialog_batal_pengajuan import DialogBatalPengajuan
 from controller.dialog_detail_pengajuan import DialogDetailPengajuan
+from controller.dialog_simulasi_angsuran import DialogSimulasiAngsuran
 from controller.dialog_tambah_pengajuan import DialogTambahPengajuan
 from controller.dialog_ubah_pengajuan import DialogUbahPengajuan
 from controller.ui_helper import terapkan_warna_status
@@ -111,11 +112,26 @@ class AnggotaPengajuanPinjamanMixin:
             catatan = data.get("alasan_batal")
         self.txtInfoCatatan.setPlainText(str(catatan or ""))
 
+    # Menjalankan dialog pengajuan yang dapat berpindah ke simulasi tanpa menumpuk jendela
+    def _jalankan_dialog_dengan_simulasi(self, buat_dialog, prefill=None):
+        while True:
+            dialog = buat_dialog(prefill)
+            hasil = dialog.exec_()
+            if dialog.simulasi_diminta:
+                prefill = dict(dialog.draft_prefill or {})
+                sim_dialog = DialogSimulasiAngsuran(prefill=prefill)
+                if sim_dialog.exec_() == QtWidgets.QDialog.Accepted and sim_dialog.data_ajukan:
+                    prefill.update(sim_dialog.data_ajukan)
+                continue
+            return hasil == QtWidgets.QDialog.Accepted
+
     # Membuka dialog pengajuan pinjaman baru
     #Tampilkan form ajukan pinjaman baru dan segarkan data jika tersimpan.
     def buka_tambah_pengajuan(self, prefill=None):
-        dialog = DialogTambahPengajuan(self.id_anggota, prefill=prefill)
-        if dialog.exec_() == QtWidgets.QDialog.Accepted:
+        if self._jalankan_dialog_dengan_simulasi(
+            lambda p: DialogTambahPengajuan(self.id_anggota, prefill=p),
+            prefill=prefill,
+        ):
             self.muat_tabel_pengajuan()
             self.muat_dashboard()
 
@@ -141,8 +157,9 @@ class AnggotaPengajuanPinjamanMixin:
                 "Hanya pengajuan dengan status Menunggu yang dapat diubah.",
             )
             return
-        dialog = DialogUbahPengajuan(self.pengajuan_terpilih)
-        if dialog.exec_() == QtWidgets.QDialog.Accepted:
+        if self._jalankan_dialog_dengan_simulasi(
+            lambda p: DialogUbahPengajuan(self.pengajuan_terpilih, prefill=p),
+        ):
             self.muat_tabel_pengajuan()
 
     # Membuka dialog pembatalan pengajuan pinjaman (khusus status Menunggu)

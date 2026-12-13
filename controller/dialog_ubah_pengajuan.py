@@ -1,7 +1,6 @@
 from PyQt5 import QtWidgets
 
 from controller.dialog_anggota_helper import (
-    buka_simulasi_untuk_form,
     hitung_simulasi_pinjaman,
     isi_combo_parameter,
 )
@@ -15,22 +14,45 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
 
     # Inisialisasi form dialog ubah pengajuan dengan data pengajuan yang dipilih
     #Muat data pengajuan ke form ubah dan hubungkan seluruh event kontrol.
-    def __init__(self, pengajuan_data):
+    def __init__(self, pengajuan_data, prefill=None):
         super().__init__()
         self.setupUi(self)
         self.pengajuan_data = pengajuan_data
         self.pengajuan_model = PengajuanPinjaman()
+        self.simulasi_diminta = False
+        self.draft_prefill = None
 
         self.txtUbahId.setText(str(pengajuan_data.get("kode_pengajuan", "")))
         self.txtUbahTanggal.setText(format_tanggal(pengajuan_data.get("tanggal_pengajuan")))
-        isi_combo_parameter(self.cmbUbahJenis, selected_id=pengajuan_data.get("id_parameter"))
+        prefill_param_id = (
+            prefill.get("id_parameter", pengajuan_data.get("id_parameter"))
+            if prefill
+            else pengajuan_data.get("id_parameter")
+        )
+        isi_combo_parameter(self.cmbUbahJenis, selected_id=prefill_param_id)
         param_awal = self.cmbUbahJenis.currentData()
         if param_awal:
             self.spnUbahTenor.setMaximum(int(param_awal["tenor_maks"]))
 
-        self.spnUbahJumlah.setValue(float(pengajuan_data.get("jumlah") or 100000))
-        self.spnUbahTenor.setValue(int(pengajuan_data.get("tenor") or 1))
-        self.txtUbahKeperluan.setPlainText(str(pengajuan_data.get("keperluan") or ""))
+        jumlah_awal = (
+            prefill["jumlah"]
+            if prefill and "jumlah" in prefill
+            else (pengajuan_data.get("jumlah") or 100000)
+        )
+        tenor_awal = (
+            prefill["tenor"]
+            if prefill and "tenor" in prefill
+            else (pengajuan_data.get("tenor") or 1)
+        )
+        keperluan_awal = (
+            prefill["keperluan"]
+            if prefill and "keperluan" in prefill
+            else (pengajuan_data.get("keperluan") or "")
+        )
+
+        self.spnUbahJumlah.setValue(float(jumlah_awal))
+        self.spnUbahTenor.setValue(int(tenor_awal))
+        self.txtUbahKeperluan.setPlainText(str(keperluan_awal))
 
         self.cmbUbahJenis.currentIndexChanged.connect(self._on_jenis_berubah)
         self.spnUbahJumlah.valueChanged.connect(lambda _v: self.hitung_simulasi())
@@ -42,11 +64,17 @@ class DialogUbahPengajuan(QtWidgets.QDialog, Ui_DialogUbahPengajuan):
         self._on_jenis_berubah()
 
     # Membuka dialog simulasi angsuran lengkap dari form ubah pengajuan
-    #Arahkan ke dialog Hitung Simulasi dengan parameter dari form ubah pengajuan.
+    #Tutup sementara dialog ubah pengajuan agar tidak bertumpuk, lalu minta buka Simulasi Angsuran.
     def buka_simulasi_angsuran(self):
-        buka_simulasi_untuk_form(
-            self.cmbUbahJenis, self.spnUbahJumlah, self.spnUbahTenor, self.hitung_simulasi
-        )
+        param = self.cmbUbahJenis.currentData()
+        self.draft_prefill = {
+            "id_parameter": param["id_parameter"] if param else None,
+            "jumlah": self.spnUbahJumlah.value(),
+            "tenor": self.spnUbahTenor.value(),
+            "keperluan": self.txtUbahKeperluan.toPlainText(),
+        }
+        self.simulasi_diminta = True
+        self.reject()
 
     # Memperbarui suku bunga dan tenor maksimal saat jenis pinjaman diubah
     #Perbarui tampilan bunga dan batas tenor maksimal sesuai parameter terpilih.

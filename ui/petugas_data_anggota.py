@@ -570,7 +570,7 @@ class Ui_PetugasDataAnggotaWindow(object):
         item.setText(_translate("PetugasDataAnggotaWindow", "Saldo"))
         item = self.tblAnggota.horizontalHeaderItem(5)
         item.setText(_translate("PetugasDataAnggotaWindow", "Status"))
-        self.grpFormAnggota.setTitle(_translate("PetugasDataAnggotaWindow", "Form Data && Akun Anggota"))
+        self.grpFormAnggota.setTitle(_translate("PetugasDataAnggotaWindow", "Form Data & Akun Anggota"))
         self.lblAnggotaId.setText(_translate("PetugasDataAnggotaWindow", "ID Anggota"))
         self.txtAnggotaId.setPlaceholderText(_translate("PetugasDataAnggotaWindow", "Otomatis"))
         self.lblAnggotaNik.setText(_translate("PetugasDataAnggotaWindow", "NIK"))

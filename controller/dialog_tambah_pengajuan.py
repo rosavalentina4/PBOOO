@@ -1,7 +1,6 @@
 from PyQt5 import QtCore, QtWidgets
 
 from controller.dialog_anggota_helper import (
-    buka_simulasi_untuk_form,
     hitung_simulasi_pinjaman,
     isi_combo_parameter,
 )
@@ -20,6 +19,8 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         self.setupUi(self)
         self.id_anggota = int(id_anggota)
         self.pengajuan_model = PengajuanPinjaman()
+        self.simulasi_diminta = False
+        self.draft_prefill = None
 
         self.dtTambahTanggal.setDate(QtCore.QDate.currentDate())
         prefill_param_id = prefill.get("id_parameter") if prefill else None
@@ -29,10 +30,14 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
             self.spnTambahTenor.setMaximum(int(param_awal["tenor_maks"]))
 
         if prefill:
+            if "tanggal" in prefill and isinstance(prefill["tanggal"], QtCore.QDate):
+                self.dtTambahTanggal.setDate(prefill["tanggal"])
             if "jumlah" in prefill:
                 self.spnTambahJumlah.setValue(float(prefill["jumlah"]))
             if "tenor" in prefill:
                 self.spnTambahTenor.setValue(int(prefill["tenor"]))
+            if "keperluan" in prefill:
+                self.txtTambahKeperluan.setPlainText(str(prefill["keperluan"]))
 
         self.cmbTambahJenis.currentIndexChanged.connect(self._on_jenis_berubah)
         self.spnTambahJumlah.valueChanged.connect(lambda _v: self.hitung_simulasi())
@@ -44,11 +49,18 @@ class DialogTambahPengajuan(QtWidgets.QDialog, Ui_DialogTambahPengajuan):
         self._on_jenis_berubah()
 
     # Membuka dialog simulasi angsuran lengkap dari form tambah pengajuan
-    #Buka dialog Simulasi Angsuran Pinjaman dengan parameter dari form pengajuan.
+    #Tutup sementara dialog tambah pengajuan agar tidak bertumpuk, lalu minta buka Simulasi Angsuran.
     def buka_simulasi_angsuran(self):
-        buka_simulasi_untuk_form(
-            self.cmbTambahJenis, self.spnTambahJumlah, self.spnTambahTenor, self.hitung_simulasi
-        )
+        param = self.cmbTambahJenis.currentData()
+        self.draft_prefill = {
+            "id_parameter": param["id_parameter"] if param else None,
+            "jumlah": self.spnTambahJumlah.value(),
+            "tenor": self.spnTambahTenor.value(),
+            "tanggal": self.dtTambahTanggal.date(),
+            "keperluan": self.txtTambahKeperluan.toPlainText(),
+        }
+        self.simulasi_diminta = True
+        self.reject()
 
     # Memperbarui suku bunga dan batas tenor maksimal saat jenis pinjaman berubah
     #Sinkronkan suku bunga dan batas tenor sesuai jenis pinjaman terpilih.

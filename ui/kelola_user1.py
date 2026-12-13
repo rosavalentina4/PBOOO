@@ -523,7 +523,7 @@ class Ui_KelolaUserWindow(object):
         self.lblAppSubtitle.setText(_translate("KelolaUserWindow", "Simpan Pinjam • Admin"))
         self.btnNavDashboard.setText(_translate("KelolaUserWindow", "Dashboard"))
         self.btnNavUser.setText(_translate("KelolaUserWindow", "Kelola User"))
-        self.btnNavParameter.setText(_translate("KelolaUserWindow", "Bunga && Denda"))
+        self.btnNavParameter.setText(_translate("KelolaUserWindow", "Bunga & Denda"))
         self.btnNavLaporan.setText(_translate("KelolaUserWindow", "Laporan"))
         self.btnNavTransaksi.setText(_translate("KelolaUserWindow", "Transaksi Simpanan"))
         self.lblUserInfo.setText(_translate("KelolaUserWindow", "Login sebagai: Admin"))

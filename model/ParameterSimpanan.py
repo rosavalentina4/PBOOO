@@ -2,18 +2,16 @@ import re
 
 from model.connectiondb import get_connection
 
-
+#Hasilkan kode_kategori singkat dari nama parameter simpanan
 def _buat_kode_kategori(nama):
-    """Hasilkan kode_kategori singkat dari nama parameter simpanan."""
     teks = str(nama or "").strip().lower()
     if teks.startswith("simpanan "):
         teks = teks[len("simpanan "):].strip()
     kode = re.sub(r"[^a-z0-9]+", "_", teks).strip("_")
     return kode[:50] or "simpanan"
 
-
+#Model untuk tabel parameter_simpanan (Kelola Simpanan Admin & aturan tempo/denda)
 class ParameterSimpanan:
-    """Model untuk tabel parameter_simpanan (Kelola Simpanan Admin & aturan tempo/denda)."""
 
     _schema_checked = False
 
@@ -366,6 +364,79 @@ class ParameterSimpanan:
             cursor.execute(
                 "UPDATE parameter_simpanan SET status = %s WHERE id_parameter = %s",
                 (st, int(id_parameter)),
+            )
+            conn.commit()
+            return cursor.rowcount > 0
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            cursor.close()
+            conn.close()
+
+    def _cek_keterkaitan_hapus(self, cursor, id_parameter):
+        cursor.execute(
+            "SELECT id_parameter, nama_parameter, kode_kategori "
+            "FROM parameter_simpanan WHERE id_parameter = %s",
+            (int(id_parameter),),
+        )
+        row = cursor.fetchone()
+        if not row:
+            return False, "Parameter simpanan tidak ditemukan."
+
+        _, nama, kode = row
+        kode_kat = str(kode or "").strip().lower()
+        cursor.execute(
+            "SELECT COUNT(*) AS jml_trx, "
+            "COALESCE(SUM(IF(jenis = 'setoran', nominal - COALESCE(denda, 0), -nominal)), 0) AS saldo "
+            "FROM transaksi_simpanan WHERE LOWER(kategori) = %s",
+            (kode_kat,),
+        )
+        trx_row = cursor.fetchone()
+        jml_trx = int((trx_row or (0, 0))[0] or 0)
+        saldo = float((trx_row or (0, 0))[1] or 0)
+
+        if jml_trx > 0 and abs(saldo) > 0:
+            return (
+                False,
+                f"Parameter '{nama}' tidak dapat dihapus karena sudah digunakan pada {jml_trx} "
+                "transaksi dan masih memiliki saldo simpanan.",
+            )
+        if jml_trx > 0:
+            return (
+                False,
+                f"Parameter '{nama}' tidak dapat dihapus karena sudah pernah digunakan atau "
+                f"memiliki keterkaitan dengan {jml_trx} data transaksi.",
+            )
+        if abs(saldo) > 0:
+            return (
+                False,
+                f"Parameter '{nama}' tidak dapat dihapus karena masih memiliki saldo simpanan.",
+            )
+        return True, ""
+
+    def cek_bisa_hapus(self, id_parameter):
+        self.ensure_schema()
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            return self._cek_keterkaitan_hapus(cursor, id_parameter)
+        finally:
+            cursor.close()
+            conn.close()
+
+    def delete_data(self, id_parameter):
+        self.ensure_schema()
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            bisa_hapus, alasan = self._cek_keterkaitan_hapus(cursor, id_parameter)
+            if not bisa_hapus:
+                raise ValueError(alasan)
+
+            cursor.execute(
+                "DELETE FROM parameter_simpanan WHERE id_parameter = %s",
+                (int(id_parameter),),
             )
             conn.commit()
             return cursor.rowcount > 0
