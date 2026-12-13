@@ -3,7 +3,6 @@ from PyQt5 import QtCore, QtWidgets
 from controller.ui_helper import terapkan_warna_status
 from model.connectiondb import format_rupiah, format_tanggal
 
-
 #Controller menu Dashboard pada halaman Admin.
 class AdminDashboardMixin:
 

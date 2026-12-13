@@ -1,11 +1,8 @@
 import os
 
 from PyQt5 import QtGui, QtWidgets
-
 from controller.ui_helper import terapkan_warna_status
 
-
-#Controller menu Kelola User pada halaman Admin.
 class AdminKelolaUserMixin:
 
     # Inisialisasi event filter, tabel, dan tombol CRUD pada menu Kelola User

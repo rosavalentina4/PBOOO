@@ -1,7 +1,5 @@
 from PyQt5 import QtCore, QtWidgets
 
-
-#Controller menu Bunga & Denda pada halaman Admin.
 class AdminBungaDendaMixin:
 
     # Inisialisasi event pencarian, tabel, dan tombol CRUD Parameter Bunga & Denda

@@ -2,7 +2,6 @@ from PyQt5 import QtCore, QtWidgets
 
 from model.connectiondb import format_rupiah, format_tanggal
 
-
 #Controller menu Transaksi Simpanan (Mode Lihat) pada halaman Admin.
 class AdminTransaksiSimpananMixin:
 

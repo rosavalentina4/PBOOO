@@ -5,7 +5,6 @@ from controller.dialog_simulasi_angsuran import DialogSimulasiAngsuran
 from controller.ui_helper import tampilkan_pesan_detail, terapkan_warna_status
 from model.connectiondb import format_rupiah, format_tanggal
 
-
 #Controller menu Dashboard & Saldo pada halaman Anggota.
 class AnggotaDashboardMixin:
 

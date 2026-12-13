@@ -3,8 +3,6 @@ from PyQt5 import QtCore, QtWidgets
 from controller.ui_helper import terapkan_warna_status
 from model.connectiondb import format_rupiah
 
-
-#Controller menu Kelola Simpanan pada halaman Admin.
 class AdminKelolaSimpananMixin:
 
     #Sambungkan tombol dan siapkan form simpanan.
