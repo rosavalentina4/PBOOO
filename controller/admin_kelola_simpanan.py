@@ -7,7 +7,7 @@ from model.connectiondb import format_rupiah
 #Controller menu Kelola Simpanan pada halaman Admin.
 class AdminKelolaSimpananMixin:
 
-    #Hubungkan kontrol pencarian, tabel, dan form Parameter Simpanan.
+    #Sambungkan tombol dan siapkan form simpanan.
     def _init_admin_kelola_simpanan(self):
         self.btnRefreshParamSimpanan.clicked.connect(self.muat_ulang_param_simpanan)
         self.txtCariParamSimpanan.textChanged.connect(lambda _t: self.muat_tabel_param_simpanan())
@@ -20,18 +20,21 @@ class AdminKelolaSimpananMixin:
         self.cmbParamSimpTempo.currentIndexChanged.connect(self._on_tempo_simpanan_berubah)
         self.reset_form_param_simpanan()
 
+    #Atur denda saat pilihan tempo berubah.
     def _on_tempo_simpanan_berubah(self):
         punya_tempo = self.cmbParamSimpTempo.currentIndex() == 1
         self.spnParamSimpDenda.setEnabled(True)
         if not punya_tempo and not self.txtParamSimpId.text().strip():
             self.spnParamSimpDenda.setValue(0)
 
+    #Kosongkan pencarian lalu muat ulang tabel.
     def muat_ulang_param_simpanan(self):
         self.txtCariParamSimpanan.blockSignals(True)
         self.txtCariParamSimpanan.clear()
         self.txtCariParamSimpanan.blockSignals(False)
         self.muat_tabel_param_simpanan()
 
+    #Tampilkan daftar simpanan sesuai pencarian.
     def muat_tabel_param_simpanan(self):
         try:
             rows = self.param_simpanan_model.select_data_tabel(self.txtCariParamSimpanan.text())
@@ -64,6 +67,7 @@ class AdminKelolaSimpananMixin:
         except Exception as exc:
             QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memuat parameter simpanan:\n{exc}")
 
+    #Isi form dari baris yang dipilih.
     def pilih_param_simpanan(self):
         row = self.tblParamSimpanan.currentRow()
         if row < 0 or not self.tblParamSimpanan.selectionModel().hasSelection():
@@ -90,6 +94,7 @@ class AdminKelolaSimpananMixin:
         self.btnHapusParamSimp.setEnabled(bisa_hapus)
         self.btnHapusParamSimp.setToolTip("" if bisa_hapus else alasan)
 
+    #Kembalikan form ke kondisi awal.
     def reset_form_param_simpanan(self):
         self.txtParamSimpId.clear()
         self.txtParamSimpNama.clear()
@@ -107,6 +112,7 @@ class AdminKelolaSimpananMixin:
         self.tblParamSimpanan.setCurrentCell(-1, -1)
         self.tblParamSimpanan.blockSignals(False)
 
+    #Simpan jenis simpanan baru dari form.
     def tambah_param_simpanan(self):
         nama = self.txtParamSimpNama.text().strip()
         if not nama:
@@ -128,6 +134,7 @@ class AdminKelolaSimpananMixin:
         except Exception as exc:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
+    #Hapus simpanan setelah mengecek keterkaitannya
     def hapus_param_simpanan(self):
         id_param = self.txtParamSimpId.text().strip()
         if not id_param:
@@ -159,6 +166,7 @@ class AdminKelolaSimpananMixin:
             except Exception as exc:
                 QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
+    #Simpan perubahan pada simpanan yang dipilih.
     def ubah_param_simpanan(self):
         id_param = self.txtParamSimpId.text().strip()
         if not id_param:
@@ -185,6 +193,7 @@ class AdminKelolaSimpananMixin:
         except Exception as exc:
             QtWidgets.QMessageBox.warning(self, "Gagal", str(exc))
 
+    #Hapus simpanan setelah mengecek keterkaitannya.
     def hapus_param_simpanan(self):
         id_param = self.txtParamSimpId.text().strip()
         if not id_param:
