@@ -30,6 +30,15 @@ class AdminKelolaUserMixin:
         self._act_toggle_pw_user.setCheckable(True)
         self._act_toggle_pw_user.setToolTip("Tampilkan / sembunyikan password")
         self._act_toggle_pw_user.toggled.connect(self._toggle_password_user)
+        self._atur_mode_status_user(tambah_baru=True)
+
+    # Kunci dropdown status ke Aktif saat tambah baru, dan buka pilihan saat ubah user
+    def _atur_mode_status_user(self, tambah_baru=True):
+        if tambah_baru:
+            self.cmbUserStatus.setCurrentText("Aktif")
+            self.cmbUserStatus.setEnabled(False)
+        else:
+            self.cmbUserStatus.setEnabled(True)
 
     # Menampilkan atau menyembunyikan teks password pada input password user Admin
     #Ubah echo mode input password user dan ikon mata sesuai status toggle.
@@ -92,6 +101,7 @@ class AdminKelolaUserMixin:
         self._act_toggle_pw_user.setChecked(False)
         self.cmbUserRole.setCurrentText(self.tblUser.item(row, 3).text())
         self.cmbUserStatus.setCurrentText(self.tblUser.item(row, 4).text())
+        self._atur_mode_status_user(tambah_baru=False)
 
     # Mengosongkan form input user dan menghapus pilihan baris tabel
     #Bersihkan seluruh isian form user agar siap untuk input baru.
@@ -104,6 +114,7 @@ class AdminKelolaUserMixin:
         self._act_toggle_pw_user.setChecked(False)
         self.cmbUserRole.setCurrentIndex(0)
         self.cmbUserStatus.setCurrentIndex(0)
+        self._atur_mode_status_user(tambah_baru=True)
         self.tblUser.blockSignals(True)
         self.tblUser.clearSelection()
         self.tblUser.setCurrentCell(-1, -1)

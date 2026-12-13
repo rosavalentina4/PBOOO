@@ -47,7 +47,8 @@ class PetugasVerifikasiPinjamanMixin:
                 vals = [
                     str(r["kode_pengajuan"]),
                     format_tanggal(r["tanggal_pengajuan"]),
-                    f"{r['kode_anggota']} - {r['nama_anggota']}",
+                    str(r["kode_anggota"]),
+                    str(r["nama_anggota"]),
                     format_rupiah(r["jumlah"]),
                     f"{int(r['tenor'])} bln",
                     str(r["status"]).capitalize(),
@@ -58,9 +59,9 @@ class PetugasVerifikasiPinjamanMixin:
                     item = QtWidgets.QTableWidgetItem(text)
                     if col == 0:
                         item.setData(QtCore.Qt.UserRole, r)
-                    elif col == 3:
+                    elif col == 4:
                         item.setTextAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter)
-                    elif col == 5:
+                    elif col == 6:
                         terapkan_warna_status(item, text)
                     self.tblPengajuan.setItem(row, col, item)
         except Exception as exc:
@@ -77,7 +78,8 @@ class PetugasVerifikasiPinjamanMixin:
             return
         self.pengajuan_terpilih = data
         self.txtVerifIdPengajuan.setText(str(data["kode_pengajuan"]))
-        self.txtVerifAnggota.setText(f"{data['kode_anggota']} - {data['nama_anggota']}")
+        self.txtVerifAnggota.setText(str(data["kode_anggota"]))
+        self.txtVerifNamaAnggota.setText(str(data["nama_anggota"]))
         self.txtVerifNominal.setText(format_rupiah(data["jumlah"]))
         self.txtVerifTenor.setText(f"{int(data['tenor'])} bulan • {float(data['suku_bunga']):.2f}%")
         self.txtVerifAngsuranEst.setText(format_rupiah(data["est_angsuran"]))
@@ -113,6 +115,7 @@ class PetugasVerifikasiPinjamanMixin:
         self._atur_mode_verifikasi(read_only=False)
         self.txtVerifIdPengajuan.clear()
         self.txtVerifAnggota.clear()
+        self.txtVerifNamaAnggota.clear()
         self.txtVerifNominal.clear()
         self.txtVerifTenor.clear()
         self.txtVerifAngsuranEst.clear()

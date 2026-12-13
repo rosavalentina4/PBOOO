@@ -33,6 +33,9 @@ class PetugasDataAnggotaMixin:
         self._act_toggle_pw.toggled.connect(self._toggle_password_anggota)
 
         self._atur_mode_status_anggota(tambah_baru=True)
+        self.spnSimpananPokok.setReadOnly(True)
+        self.spnSimpananPokok.setButtonSymbols(QtWidgets.QAbstractSpinBox.NoButtons)
+        self.spnSimpananPokok.setValue(50000)
 
     # Menampilkan atau menyembunyikan teks password pada input password anggota
     #Ubah echo mode input password dan ikon mata sesuai status toggle.
@@ -118,6 +121,7 @@ class PetugasDataAnggotaMixin:
         self.txtAnggotaPassword.setPlaceholderText("Kosongkan jika tidak diubah")
         self._act_toggle_pw.setChecked(False)
         self.spnSimpananPokok.setValue(float(data.get("saldo_pokok") or 0))
+        self.spnSimpananPokok.setReadOnly(True)
         self.spnSimpananPokok.setEnabled(False)
         self._atur_mode_status_anggota(tambah_baru=False)
         self.cmbAnggotaStatus.setCurrentText(str(data["status"]).capitalize())
@@ -134,9 +138,13 @@ class PetugasDataAnggotaMixin:
         self.txtAnggotaPassword.clear()
         self.txtAnggotaPassword.setPlaceholderText("Password awal akun")
         self._act_toggle_pw.setChecked(False)
-        self.spnSimpananPokok.setValue(0)
+        self.spnSimpananPokok.setValue(50000)
+        self.spnSimpananPokok.setReadOnly(True)
         self.spnSimpananPokok.setEnabled(True)
         self._atur_mode_status_anggota(tambah_baru=True)
+        self.spnSimpananPokok.setReadOnly(True)
+        self.spnSimpananPokok.setButtonSymbols(QtWidgets.QAbstractSpinBox.NoButtons)
+        self.spnSimpananPokok.setValue(50000)
         self.tblAnggota.blockSignals(True)
         self.tblAnggota.clearSelection()
         self.tblAnggota.setCurrentCell(-1, -1)
@@ -227,6 +235,18 @@ class PetugasDataAnggotaMixin:
         id_anggota = self._id_anggota_terpilih()
         if not id_anggota:
             QtWidgets.QMessageBox.warning(self, "Peringatan", "Pilih anggota pada tabel terlebih dahulu!")
+            return
+
+        try:
+            if self.anggota_model.masih_punya_angsuran(id_anggota):
+                QtWidgets.QMessageBox.warning(
+                    self,
+                    "Tidak Dapat Dihapus",
+                    "Anggota ini masih memiliki angsuran yang belum lunas sehingga tidak dapat dihapus.",
+                )
+                return
+        except Exception as exc:
+            QtWidgets.QMessageBox.critical(self, "Error", f"Gagal memeriksa status angsuran anggota:\n{exc}")
             return
 
         reply = QtWidgets.QMessageBox.question(

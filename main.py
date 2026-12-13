@@ -43,6 +43,11 @@ class AppController:
     #Inisialisasi aplikasi utama
     def __init__(self):
         self.app = QtWidgets.QApplication(sys.argv)
+        self.app.setStyleSheet(
+            "QMessageBox { font-size: 15px; } "
+            "QMessageBox QLabel { font-size: 15px; color: #1E2D2B; } "
+            "QMessageBox QPushButton { font-size: 14px; min-width: 80px; padding: 6px 16px; }"
+        )
         self.login = None
         self.window = None
 

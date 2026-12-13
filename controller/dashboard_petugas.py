@@ -7,6 +7,7 @@ from controller.petugas_transaksi_simpanan import PetugasTransaksiSimpananMixin
 from controller.petugas_verifikasi_pinjaman import PetugasVerifikasiPinjamanMixin
 from model.Anggota import Anggota
 from model.Angsuran import Angsuran
+from model.ParameterSimpanan import ParameterSimpanan
 from model.PengajuanPinjaman import PengajuanPinjaman
 from model.Pinjaman import Pinjaman
 from model.TransaksiSimpanan import TransaksiSimpanan
@@ -38,6 +39,7 @@ class HalamanPetugas(
         self.pengajuan_model = PengajuanPinjaman()
         self.pinjaman_model = Pinjaman()
         self.simpanan_model = TransaksiSimpanan()
+        self.param_simpanan_model = ParameterSimpanan()
         self.angsuran_model = Angsuran()
 
         self.anggota_simpanan_terpilih = None
@@ -87,6 +89,7 @@ class HalamanPetugas(
         elif idx == 2:
             self.muat_tabel_pengajuan()
         elif idx == 3:
+            self.muat_dropdown_kategori_simpanan()
             self.muat_dropdown_anggota_simpanan()
             self.muat_tabel_simpanan()
         elif idx == 4:

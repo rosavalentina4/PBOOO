@@ -132,6 +132,18 @@ class Anggota:
                 raise ValueError(f"NIK '{nik}' sudah terdaftar.")
 
             st = status.strip().lower()
+            if st == "nonaktif":
+                cursor.execute(
+                    "SELECT COUNT(*) AS jml FROM angsuran g "
+                    "JOIN pinjaman p ON p.id_pinjaman = g.id_pinjaman "
+                    "WHERE p.id_anggota = %s AND g.status <> 'lunas'",
+                    (int(id_anggota),),
+                )
+                if (cursor.fetchone() or {}).get("jml", 0) > 0:
+                    raise ValueError(
+                        "Anggota ini masih memiliki angsuran yang belum lunas sehingga tidak dapat dinonaktifkan."
+                    )
+
             cursor.execute(
                 "INSERT INTO users (nama_lengkap, username, password, role, status) "
                 "VALUES (%s, %s, %s, 'anggota', %s)",
@@ -194,6 +206,18 @@ class Anggota:
                 raise ValueError(f"NIK '{nik}' sudah terdaftar pada anggota lain.")
 
             st = status.strip().lower()
+            if st == "nonaktif":
+                cursor.execute(
+                    "SELECT COUNT(*) AS jml FROM angsuran g "
+                    "JOIN pinjaman p ON p.id_pinjaman = g.id_pinjaman "
+                    "WHERE p.id_anggota = %s AND g.status <> 'lunas'",
+                    (int(id_anggota),),
+                )
+                if (cursor.fetchone() or {}).get("jml", 0) > 0:
+                    raise ValueError(
+                        "Anggota ini masih memiliki angsuran yang belum lunas sehingga tidak dapat dinonaktifkan."
+                    )
+
             cursor.execute(
                 "UPDATE anggota SET nik = %s, no_hp = %s, alamat = %s, status = %s WHERE id_anggota = %s",
                 (nik.strip(), no_hp.strip(), alamat.strip() or None, st, int(id_anggota)),
@@ -224,6 +248,17 @@ class Anggota:
         cursor = conn.cursor(dictionary=True)
         try:
             id_agt = int(id_anggota)
+            cursor.execute(
+                "SELECT COUNT(*) AS jml FROM angsuran g "
+                "JOIN pinjaman p ON p.id_pinjaman = g.id_pinjaman "
+                "WHERE p.id_anggota = %s AND g.status <> 'lunas'",
+                (id_agt,),
+            )
+            if (cursor.fetchone() or {}).get("jml", 0) > 0:
+                raise ValueError(
+                    "Anggota ini masih memiliki angsuran yang belum lunas sehingga tidak dapat dihapus."
+                )
+
             cursor.execute("SELECT id_user FROM anggota WHERE id_anggota = %s", (id_agt,))
             row = cursor.fetchone()
             if not row:
@@ -286,6 +321,22 @@ class Anggota:
                 (int(id_anggota),),
             )
             return cursor.fetchone()
+        finally:
+            cursor.close()
+            conn.close()
+
+    #Cek apakah anggota masih memiliki angsuran yang belum lunas.
+    def masih_punya_angsuran(self, id_anggota):
+        conn = get_connection()
+        cursor = conn.cursor()
+        try:
+            cursor.execute(
+                "SELECT COUNT(*) FROM angsuran g "
+                "JOIN pinjaman p ON p.id_pinjaman = g.id_pinjaman "
+                "WHERE p.id_anggota = %s AND g.status <> 'lunas'",
+                (int(id_anggota),),
+            )
+            return cursor.fetchone()[0] > 0
         finally:
             cursor.close()
             conn.close()

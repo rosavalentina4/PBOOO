@@ -2,10 +2,12 @@ from PyQt5 import QtCore, QtWidgets
 
 from controller.admin_bunga_denda import AdminBungaDendaMixin
 from controller.admin_dashboard import AdminDashboardMixin
+from controller.admin_kelola_simpanan import AdminKelolaSimpananMixin
 from controller.admin_kelola_user import AdminKelolaUserMixin
 from controller.admin_laporan import AdminLaporanMixin
 from controller.admin_transaksi_simpanan import AdminTransaksiSimpananMixin
 from model.ParameterPinjaman import ParameterPinjaman
+from model.ParameterSimpanan import ParameterSimpanan
 from model.Pinjaman import Pinjaman
 from model.TransaksiSimpanan import TransaksiSimpanan
 from model.User import User
@@ -18,6 +20,7 @@ class HalamanAdmin(
     Ui_AdminMainWindow,
     AdminDashboardMixin,
     AdminKelolaUserMixin,
+    AdminKelolaSimpananMixin,
     AdminBungaDendaMixin,
     AdminLaporanMixin,
     AdminTransaksiSimpananMixin,
@@ -34,6 +37,7 @@ class HalamanAdmin(
 
         self.user_model = User()
         self.param_model = ParameterPinjaman()
+        self.param_simpanan_model = ParameterSimpanan()
         self.pinjaman_model = Pinjaman()
         self.simpanan_model = TransaksiSimpanan()
 
@@ -43,6 +47,7 @@ class HalamanAdmin(
         halaman_map = [
             (self.btnNavDashboard, 0, "Dashboard Admin"),
             (self.btnNavUser, 1, "Kelola User"),
+            (self.btnNavKelolaSimpanan, 5, "Kelola Parameter Simpanan"),
             (self.btnNavParameter, 2, "Kelola Parameter Bunga & Denda"),
             (self.btnNavLaporan, 3, "Laporan Keuangan"),
             (self.btnNavTransaksi, 4, "Transaksi Simpanan"),
@@ -55,6 +60,7 @@ class HalamanAdmin(
         # Inisialisasi masing-masing menu Admin
         self._init_admin_dashboard()
         self._init_admin_kelola_user()
+        self._init_admin_kelola_simpanan()
         self._init_admin_bunga_denda()
         self._init_admin_laporan()
         self._init_admin_transaksi_simpanan()
@@ -76,7 +82,10 @@ class HalamanAdmin(
         elif idx == 3:
             self.muat_laporan()
         elif idx == 4:
+            self.muat_dropdown_kategori_admin()
             self.muat_tabel_transaksi()
+        elif idx == 5:
+            self.muat_tabel_param_simpanan()
 
     # Konfirmasi logout dan kembali ke halaman login
     #Tampilkan konfirmasi logout lalu tutup jendela Admin dan pancarkan sinyal_logout.

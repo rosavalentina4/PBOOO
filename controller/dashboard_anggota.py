@@ -4,6 +4,7 @@ from controller.anggota_dashboard import AnggotaDashboardMixin
 from controller.anggota_jadwal_angsuran import AnggotaJadwalAngsuranMixin
 from controller.anggota_pengajuan_pinjaman import AnggotaPengajuanPinjamanMixin
 from controller.anggota_riwayat_transaksi import AnggotaRiwayatTransaksiMixin
+from controller.anggota_simpanan_wajib import AnggotaSimpananWajibMixin
 from model.Anggota import Anggota
 from model.Angsuran import Angsuran
 from model.PengajuanPinjaman import PengajuanPinjaman
@@ -20,6 +21,7 @@ class HalamanAnggota(
     AnggotaPengajuanPinjamanMixin,
     AnggotaRiwayatTransaksiMixin,
     AnggotaJadwalAngsuranMixin,
+    AnggotaSimpananWajibMixin,
 ):
 
     sinyal_logout = QtCore.pyqtSignal()
@@ -52,6 +54,7 @@ class HalamanAnggota(
             (self.btnNavPengajuan, 1, "Pengajuan Pinjaman"),
             (self.btnNavTransaksi, 2, "Riwayat Transaksi"),
             (self.btnNavAngsuran, 3, "Jadwal Angsuran"),
+            (self.btnNavSimpananWajib, 4, "Jadwal Simpanan Wajib"),
         ]
         for btn, idx, judul in halaman_map:
             btn.clicked.connect(lambda _c, i=idx, j=judul: self.pindah_halaman(i, j))
@@ -62,6 +65,7 @@ class HalamanAnggota(
         self._init_anggota_pengajuan_pinjaman()
         self._init_anggota_riwayat_transaksi()
         self._init_anggota_jadwal_angsuran()
+        self._init_anggota_simpanan_wajib()
 
         self.pindah_halaman(0, "Dashboard & Informasi Keuangan Anggota")
 
@@ -78,6 +82,8 @@ class HalamanAnggota(
             self.muat_riwayat_transaksi()
         elif idx == 3:
             self.muat_halaman_angsuran()
+        elif idx == 4:
+            self.muat_jadwal_simpanan_wajib()
 
     # Konfirmasi logout dan kembali ke halaman login
     #Tampilkan konfirmasi logout lalu tutup jendela Anggota dan pancarkan sinyal_logout.

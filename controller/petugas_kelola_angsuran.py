@@ -20,7 +20,6 @@ class PetugasKelolaAngsuranMixin:
         self.spnHariTerlambat.valueChanged.connect(lambda _v: self._perbarui_denda_dari_hari())
         self.spnNominalPokokBunga.valueChanged.connect(lambda _v: self._perbarui_denda_dari_hari())
         self.spnNominalDenda.valueChanged.connect(lambda _v: self.perbarui_total_bayar())
-        self.chkBayarDenda.toggled.connect(lambda _c: self.perbarui_total_bayar())
         self.btnCatatAngsuran.clicked.connect(self.catat_bayar_angsuran)
 
     # Mengembalikan filter Kelola Angsuran ke setelan default dan memuat ulang tabel
@@ -58,6 +57,7 @@ class PetugasKelolaAngsuranMixin:
                     str(r["nama_anggota"]),
                     str(r["angsuran_ke"]),
                     format_tanggal(r["tgl_jatuh_tempo"]),
+                    format_tanggal(r.get("tanggal_bayar")),
                     format_rupiah(total_tampil),
                     str(r["status"]).replace("_", " ").title(),
                 ]
@@ -67,9 +67,9 @@ class PetugasKelolaAngsuranMixin:
                         item.setData(QtCore.Qt.UserRole, r)
                     elif col == 3:
                         item.setTextAlignment(QtCore.Qt.AlignCenter)
-                    elif col == 5:
-                        item.setTextAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter)
                     elif col == 6:
+                        item.setTextAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter)
+                    elif col == 7:
                         terapkan_warna_status(item, text)
                     self.tblAngsuran.setItem(row, col, item)
         except Exception as exc:
@@ -91,7 +91,6 @@ class PetugasKelolaAngsuranMixin:
             self.spnNominalPokokBunga,
             self.spnHariTerlambat,
             self.spnNominalDenda,
-            self.chkBayarDenda,
         )
         for w in widgets:
             w.blockSignals(True)
@@ -100,6 +99,7 @@ class PetugasKelolaAngsuranMixin:
         self.txtAngsuranIdPinjaman.setText(str(data["kode_pinjaman"]))
         self.txtAngsuranNamaAnggota.setText(str(data["nama_anggota"]))
         self.spnAngsuranKe.setValue(int(data["angsuran_ke"]))
+        self.txtAngsuranTempo.setText(format_tanggal(data.get("tgl_jatuh_tempo")))
 
         if data.get("tanggal_bayar"):
             self.dateBayarAngsuran.setDate(self._to_qdate(data["tanggal_bayar"]))
@@ -112,7 +112,6 @@ class PetugasKelolaAngsuranMixin:
         if data["status"] == "lunas":
             self.spnHariTerlambat.setValue(int(data["hari_terlambat"] or 0))
             self.spnNominalDenda.setValue(float(data["nominal_denda"] or 0))
-            self.chkBayarDenda.setChecked(bool(data["denda_dibayar"]))
 
         for w in widgets:
             w.blockSignals(False)
@@ -133,14 +132,13 @@ class PetugasKelolaAngsuranMixin:
         self.spnNominalPokokBunga.setReadOnly(lunas)
         self.spnHariTerlambat.setReadOnly(lunas)
         self.spnNominalDenda.setReadOnly(lunas)
-        self.chkBayarDenda.setEnabled(not lunas)
         self.btnCatatAngsuran.setEnabled(not lunas)
 
-    # Menghitung ulang total bayar (pokok + bunga + denda jika dicentang)
-    #Perbarui tampilan total bayar berdasarkan nominal angsuran dan status checkbox denda.
+    # Menghitung ulang total bayar (pokok + bunga + denda)
+    #Perbarui tampilan total bayar berdasarkan nominal angsuran dan denda.
     def perbarui_total_bayar(self):
         pokok_bunga = self.spnNominalPokokBunga.value()
-        denda = self.spnNominalDenda.value() if self.chkBayarDenda.isChecked() else 0.0
+        denda = self.spnNominalDenda.value()
         self.txtTotalBayarAngsuran.setText(format_rupiah(pokok_bunga + denda))
 
     # Mengambil persentase tarif denda dari pinjaman aktif terkait
@@ -181,10 +179,6 @@ class PetugasKelolaAngsuranMixin:
         self.spnNominalDenda.setValue(denda)
         self.spnNominalDenda.blockSignals(False)
 
-        self.chkBayarDenda.blockSignals(True)
-        self.chkBayarDenda.setChecked(denda > 0)
-        self.chkBayarDenda.blockSignals(False)
-
         self.perbarui_total_bayar()
 
     # Mengosongkan form pembayaran angsuran dan menghapus pilihan tabel
@@ -196,6 +190,7 @@ class PetugasKelolaAngsuranMixin:
         self.txtAngsuranIdPinjaman.clear()
         self.txtAngsuranNamaAnggota.clear()
         self.spnAngsuranKe.setValue(1)
+        self.txtAngsuranTempo.clear()
         self.dateBayarAngsuran.blockSignals(True)
         self.dateBayarAngsuran.setDate(QtCore.QDate.currentDate())
         self.dateBayarAngsuran.blockSignals(False)
@@ -203,7 +198,6 @@ class PetugasKelolaAngsuranMixin:
         self.spnHariTerlambat.setValue(0)
         self.spnNominalDenda.setValue(0)
         self.txtTotalBayarAngsuran.setText("Rp 0")
-        self.chkBayarDenda.setChecked(False)
         self.tblAngsuran.blockSignals(True)
         self.tblAngsuran.clearSelection()
         self.tblAngsuran.setCurrentCell(-1, -1)
@@ -240,7 +234,7 @@ class PetugasKelolaAngsuranMixin:
         nominal = self.spnNominalPokokBunga.value()
         hari = self.spnHariTerlambat.value()
         denda = self.spnNominalDenda.value()
-        bayar_denda = self.chkBayarDenda.isChecked()
+        bayar_denda = denda > 0
 
         try:
             self.angsuran_model.catat_bayar(

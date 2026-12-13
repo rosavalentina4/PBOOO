@@ -28,6 +28,7 @@ DROP TABLE IF EXISTS `angsuran`;
 DROP TABLE IF EXISTS `pinjaman`;
 DROP TABLE IF EXISTS `pengajuan_pinjaman`;
 DROP TABLE IF EXISTS `transaksi_simpanan`;
+DROP TABLE IF EXISTS `parameter_simpanan`;
 DROP TABLE IF EXISTS `anggota`;
 DROP TABLE IF EXISTS `parameter_pinjaman`;
 DROP TABLE IF EXISTS `users`;
@@ -211,6 +212,29 @@ INSERT INTO `angsuran` (`id_angsuran`, `kode_angsuran`, `id_pinjaman`, `angsuran
 (12, 'ANG-00012', 1, 12, '2027-12-03', 416666.63, 75000.00, 0, 0.00, 0, NULL, NULL, 'belum_lunas', NULL, '2026-12-03 11:33:12', '2026-12-03 11:33:12');
 
 -- --------------------------------------------------------
+-- Table structure for table `parameter_simpanan`
+-- --------------------------------------------------------
+CREATE TABLE `parameter_simpanan` (
+  `id_parameter` int(10) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `nama_parameter` varchar(100) NOT NULL,
+  `kode_kategori` varchar(50) NOT NULL,
+  `tipe_nominal` enum('bebas','tetap') NOT NULL DEFAULT 'bebas',
+  `nominal_minimal` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `punya_tempo` tinyint(1) NOT NULL DEFAULT 0,
+  `nominal_denda` decimal(15,2) NOT NULL DEFAULT 0.00,
+  `status` enum('aktif','nonaktif') NOT NULL DEFAULT 'aktif',
+  `keterangan` text DEFAULT NULL,
+  PRIMARY KEY (`id_parameter`),
+  UNIQUE KEY `uq_param_simpanan_nama` (`nama_parameter`),
+  UNIQUE KEY `uq_param_simpanan_kode` (`kode_kategori`)
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `parameter_simpanan` (`id_parameter`, `nama_parameter`, `kode_kategori`, `tipe_nominal`, `nominal_minimal`, `punya_tempo`, `nominal_denda`, `status`, `keterangan`) VALUES
+(1, 'Simpanan Pokok', 'pokok', 'tetap', 50000.00, 0, 0.00, 'aktif', 'Simpanan pokok awal saat pendaftaran anggota'),
+(2, 'Simpanan Wajib', 'wajib', 'tetap', 50000.00, 1, 5000.00, 'aktif', 'Simpanan wajib bulanan (tempo akhir bulan berjalan)'),
+(3, 'Simpanan Sukarela', 'sukarela', 'bebas', 0.00, 0, 0.00, 'aktif', 'Simpanan sukarela anggota tanpa tempo dan denda');
+
+-- --------------------------------------------------------
 -- Table structure for table `transaksi_simpanan`
 -- --------------------------------------------------------
 CREATE TABLE `transaksi_simpanan` (
@@ -220,8 +244,9 @@ CREATE TABLE `transaksi_simpanan` (
   `id_petugas` int(10) UNSIGNED NOT NULL,
   `tanggal` date NOT NULL,
   `jenis` enum('setoran','penarikan') NOT NULL,
-  `kategori` enum('pokok','wajib','sukarela') NOT NULL,
+  `kategori` varchar(50) NOT NULL,
   `nominal` decimal(15,2) NOT NULL,
+  `denda` decimal(15,2) NOT NULL DEFAULT 0.00,
   `saldo_sebelum` decimal(15,2) NOT NULL,
   `saldo_sesudah` decimal(15,2) NOT NULL,
   `keterangan` varchar(255) DEFAULT NULL,
@@ -255,13 +280,15 @@ SELECT
     WHEN `t`.`jenis` = 'penarikan' THEN 'Penarikan Simpanan'
     WHEN `t`.`kategori` = 'pokok' THEN 'Simpanan Pokok'
     WHEN `t`.`kategori` = 'wajib' THEN 'Simpanan Wajib'
-    ELSE 'Simpanan Sukarela'
+    WHEN `t`.`kategori` = 'sukarela' THEN 'Simpanan Sukarela'
+    ELSE COALESCE(`ps`.`nama_parameter`, CONCAT('Simpanan ', `t`.`kategori`))
   END AS `jenis_transaksi`,
   `t`.`nominal` AS `nominal`,
   `t`.`saldo_sebelum` AS `saldo_sebelum`,
   `t`.`saldo_sesudah` AS `saldo_sesudah`,
   `t`.`keterangan` AS `keterangan`
 FROM `transaksi_simpanan` `t`
+LEFT JOIN `parameter_simpanan` `ps` ON `ps`.`kode_kategori` = `t`.`kategori`
 UNION ALL
 SELECT
   `p`.`id_anggota` AS `id_anggota`,
@@ -310,10 +337,10 @@ SELECT
   `a`.`id_anggota` AS `id_anggota`,
   `a`.`kode_anggota` AS `kode_anggota`,
   `u`.`nama_lengkap` AS `nama_lengkap`,
-  COALESCE(SUM(CASE WHEN `t`.`kategori` = 'pokok' THEN IF(`t`.`jenis` = 'setoran', `t`.`nominal`, -`t`.`nominal`) END), 0) AS `saldo_pokok`,
-  COALESCE(SUM(CASE WHEN `t`.`kategori` = 'wajib' THEN IF(`t`.`jenis` = 'setoran', `t`.`nominal`, -`t`.`nominal`) END), 0) AS `saldo_wajib`,
-  COALESCE(SUM(CASE WHEN `t`.`kategori` = 'sukarela' THEN IF(`t`.`jenis` = 'setoran', `t`.`nominal`, -`t`.`nominal`) END), 0) AS `saldo_sukarela`,
-  COALESCE(SUM(IF(`t`.`jenis` = 'setoran', `t`.`nominal`, -`t`.`nominal`)), 0) AS `saldo_total`
+  COALESCE(SUM(CASE WHEN `t`.`kategori` = 'pokok' THEN IF(`t`.`jenis` = 'setoran', (`t`.`nominal` - COALESCE(`t`.`denda`, 0)), -`t`.`nominal`) END), 0) AS `saldo_pokok`,
+  COALESCE(SUM(CASE WHEN `t`.`kategori` = 'wajib' THEN IF(`t`.`jenis` = 'setoran', (`t`.`nominal` - COALESCE(`t`.`denda`, 0)), -`t`.`nominal`) END), 0) AS `saldo_wajib`,
+  COALESCE(SUM(CASE WHEN `t`.`kategori` = 'sukarela' THEN IF(`t`.`jenis` = 'setoran', (`t`.`nominal` - COALESCE(`t`.`denda`, 0)), -`t`.`nominal`) END), 0) AS `saldo_sukarela`,
+  COALESCE(SUM(IF(`t`.`jenis` = 'setoran', (`t`.`nominal` - COALESCE(`t`.`denda`, 0)), -`t`.`nominal`)), 0) AS `saldo_total`
 FROM `anggota` `a`
 JOIN `users` `u` ON `u`.`id_user` = `a`.`id_user`
 LEFT JOIN `transaksi_simpanan` `t` ON `t`.`id_anggota` = `a`.`id_anggota`
