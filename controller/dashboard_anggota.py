@@ -45,7 +45,7 @@ class HalamanAnggota(
         self.id_anggota = int(self.anggota_data["id_anggota"])
         self.pengajuan_terpilih = None
 
-        self.lblUserInfo.setText(f"Login sebagai: {self.anggota_data['nama_lengkap']} (Anggota)")
+        self.lblUserInfo.setText(f"Login sebagai: {self.anggota_data['nama_lengkap']}")
 
         # Navigasi sidebar
         halaman_map = [

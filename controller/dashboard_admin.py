@@ -39,7 +39,7 @@ class HalamanAdmin(
         self.pinjaman_model = Pinjaman()
         self.simpanan_model = TransaksiSimpanan()
 
-        self.lblUserInfo.setText(f"Login sebagai: {user_data['nama_lengkap']} (Admin)")
+        self.lblUserInfo.setText(f"Login sebagai: {user_data['nama_lengkap']}")
 
         # Navigasi sidebar
         halaman_map = [

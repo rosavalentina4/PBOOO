@@ -45,7 +45,7 @@ class HalamanPetugas(
         self.pengajuan_terpilih = None
         self.angsuran_terpilih = None
 
-        self.lblUserInfo.setText(f"Login sebagai: {user_data['nama_lengkap']} (Petugas)")
+        self.lblUserInfo.setText(f"Login sebagai: {user_data['nama_lengkap']}")
 
         # Navigasi sidebar
         halaman_map = [

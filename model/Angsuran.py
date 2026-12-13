@@ -11,6 +11,7 @@ class Angsuran:
             sql = (
                 "SELECT g.id_angsuran, g.kode_angsuran, g.id_pinjaman, p.kode_pinjaman, "
                 "p.id_anggota, a.kode_anggota, u.nama_lengkap AS nama_anggota, "
+                "COALESCE(pr.nama_parameter, '-') AS nama_parameter, "
                 "p.tarif_denda, g.angsuran_ke, g.tgl_jatuh_tempo, "
                 "g.nominal_pokok, g.nominal_bunga, g.hari_terlambat, g.nominal_denda, "
                 "g.denda_dibayar, g.total_bayar, g.tanggal_bayar, g.status "
@@ -18,6 +19,8 @@ class Angsuran:
                 "JOIN pinjaman p ON p.id_pinjaman = g.id_pinjaman "
                 "JOIN anggota a ON a.id_anggota = p.id_anggota "
                 "JOIN users u ON u.id_user = a.id_user "
+                "LEFT JOIN pengajuan_pinjaman pg ON pg.id_pengajuan = p.id_pengajuan "
+                "LEFT JOIN parameter_pinjaman pr ON pr.id_parameter = pg.id_parameter "
                 "WHERE 1=1"
             )
             params = []

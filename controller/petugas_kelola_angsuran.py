@@ -52,6 +52,7 @@ class PetugasKelolaAngsuranMixin:
                     str(r["kode_angsuran"]),
                     str(r["kode_pinjaman"]),
                     str(r["nama_anggota"]),
+                    str(r.get("nama_parameter") or "-"),
                     str(r["angsuran_ke"]),
                     format_tanggal(r["tgl_jatuh_tempo"]),
                     format_tanggal(r.get("tanggal_bayar")),
@@ -62,11 +63,11 @@ class PetugasKelolaAngsuranMixin:
                     item = QtWidgets.QTableWidgetItem(text)
                     if col == 0:
                         item.setData(QtCore.Qt.UserRole, r)
-                    elif col == 3:
+                    elif col == 4:
                         item.setTextAlignment(QtCore.Qt.AlignCenter)
-                    elif col == 6:
-                        item.setTextAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter)
                     elif col == 7:
+                        item.setTextAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignVCenter)
+                    elif col == 8:
                         terapkan_warna_status(item, text)
                     self.tblAngsuran.setItem(row, col, item)
         except Exception as exc:
@@ -94,6 +95,7 @@ class PetugasKelolaAngsuranMixin:
         self.txtAngsuranId.setText(str(data["kode_angsuran"]))
         self.txtAngsuranIdPinjaman.setText(str(data["kode_pinjaman"]))
         self.txtAngsuranNamaAnggota.setText(str(data["nama_anggota"]))
+        self.txtAngsuranJenisPinjaman.setText(str(data.get("nama_parameter") or "-"))
         self.spnAngsuranKe.setValue(int(data["angsuran_ke"]))
         self.txtAngsuranTempo.setText(format_tanggal(data.get("tgl_jatuh_tempo")))
 
@@ -124,9 +126,9 @@ class PetugasKelolaAngsuranMixin:
     def _atur_mode_form_angsuran(self, lunas=False):
         self.txtAngsuranIdPinjaman.setReadOnly(lunas)
         self.dateBayarAngsuran.setEnabled(not lunas)
-        self.spnNominalPokokBunga.setReadOnly(lunas)
-        self.spnHariTerlambat.setReadOnly(lunas)
-        self.spnNominalDenda.setReadOnly(lunas)
+        self.spnNominalPokokBunga.setReadOnly(True)
+        self.spnHariTerlambat.setReadOnly(True)
+        self.spnNominalDenda.setReadOnly(True)
         self.btnCatatAngsuran.setEnabled(not lunas)
 
     # Menghitung ulang total bayar (pokok + bunga + denda)
@@ -179,6 +181,7 @@ class PetugasKelolaAngsuranMixin:
         self.txtAngsuranId.clear()
         self.txtAngsuranIdPinjaman.clear()
         self.txtAngsuranNamaAnggota.clear()
+        self.txtAngsuranJenisPinjaman.clear()
         self.spnAngsuranKe.setValue(1)
         self.txtAngsuranTempo.clear()
         self.dateBayarAngsuran.blockSignals(True)
