@@ -1,13 +1,10 @@
 import html
 
 from PyQt5 import QtCore, QtGui, QtPrintSupport, QtWidgets
-
 from controller.ui_helper import terapkan_warna_status
 from model.connectiondb import format_rupiah, format_tanggal
 from ui.laporan_kolom import ganti_kolom_laporan, kolom_aktif
 
-
-#Controller menu Laporan Keuangan pada halaman Admin.
 class AdminLaporanMixin:
 
     # Inisialisasi filter tanggal, tipe laporan, tombol Muat Ulang, dan ekspor PDF

@@ -13,7 +13,6 @@ from model.TransaksiSimpanan import TransaksiSimpanan
 from model.User import User
 from ui.admin_main import Ui_AdminMainWindow
 
-
 #Controller utama halaman Admin yang menggabungkan seluruh menu peran Admin.
 class HalamanAdmin(
     QtWidgets.QMainWindow,
